@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<!-- The quests page is absent; Challenges remains as an empty page. -->
+	<remove xpath="/windows/window[@name='windowPagingHeader']/iconbutton[@name='Quests']" />
+	<setattribute xpath="/windows/window[@name='windowPagingHeader']/iconbutton[@name='Challenges']" name="pos">490,-24</setattribute>
+	<setattribute xpath="/windows/window[@name='windowPagingHeader']/iconbutton[@name='Challenges']" name="visible">true</setattribute>
+	<setattribute xpath="/windows/window[@name='windowPagingHeader']/iconbutton[@name='Players']" name="pos">542,-24</setattribute>
+	<setattribute xpath="/windows/window[@name='windowPagingHeader']/iconbutton[@name='Creative']" name="pos">594,-24</setattribute>
+
+	<!-- CharacterFrameWindow's controller requires these nodes during Init. Keep them
+	     alive but invisible because universal level is not part of profession progression. -->
+	<setattribute xpath="/windows/window[@name='CharacterFrameWindow']/rect[@name='header']/sprite[@name='windowIcon'][2]" name="visible">false</setattribute>
+	<setattribute xpath="/windows/window[@name='CharacterFrameWindow']/rect[@name='header']/sprite[@name='windowIcon'][2]" name="pos">-2000,-2000</setattribute>
+	<setattribute xpath="/windows/window[@name='CharacterFrameWindow']/rect[@name='header']/label[@name='levelNumber']" name="visible">false</setattribute>
+	<setattribute xpath="/windows/window[@name='CharacterFrameWindow']/rect[@name='header']/label[@name='levelNumber']" name="pos">-2000,-2000</setattribute>
+	<setattribute xpath="/windows/window[@name='CharacterFrameWindow']/rect[@name='header']/label[@name='characterName']" name="width">270</setattribute>
+
+	<!-- Direct profession dashboard, loaded after the standalone Modern UI. -->
+	<remove xpath="/windows/window[@name='windowSkillList']" />
+	<append xpath="/windows">
+		<window name="windowSkillList" panel="Center" width="662" height="730" controller="SkillListWindow" cursor_area="true">
+			<rect name="header" height="46" depth="1">
+				<headerbg />
+				<sprite pos="8,-7" depth="2" name="windowIcon" style="icon32px" sprite="ui_game_symbol_skills" />
+				<label style="header.name" pos="50,-7" text_key="xuiSkills" />
+			</rect>
+
+			<rect name="content" pos="0,-50" width="662" height="680" depth="1">
+				<sprite depth="0" name="background" sprite="menu_empty" width="662" height="680" color="12,16,17,244" type="sliced" />
+
+				<rect name="categoryHeader" pos="-2000,-2000" width="1" height="1" visible="false">
+					<grid name="categories" rows="1" cols="8" width="1" height="1" cell_width="1" cell_height="1" repeat_content="true" controller="CategoryList">
+						<category_icon />
+					</grid>
+					<textfield name="searchInput" width="1" height="1" search_field="true" />
+				</rect>
+
+				<grid name="skills" rows="6" cols="5" pos="8,-8" width="646" height="672" cell_width="129" cell_height="112" controller="SkillList" repeat_content="true" arrangement="horizontal">
+					<fp_profession_entry />
+				</grid>
+			</rect>
+		</window>
+
+		<window name="fpEmptyChallenges" panel="Center" width="1320" height="730" cursor_area="true">
+			<rect name="header" height="46" depth="1">
+				<headerbg />
+				<sprite pos="8,-7" depth="2" name="windowIcon" atlas="UIAtlas" sprite="fp_ui_trophy" size="32,32" foregroundlayer="true" />
+				<label style="header.name" pos="50,-7" text_key="xuiChallenges" />
+			</rect>
+			<rect name="content" pos="0,-50" width="1320" height="680" depth="1">
+				<sprite depth="0" name="background" sprite="menu_empty" width="1320" height="680" color="12,16,17,238" type="sliced" />
+			</rect>
+		</window>
+	</append>
+</configs>

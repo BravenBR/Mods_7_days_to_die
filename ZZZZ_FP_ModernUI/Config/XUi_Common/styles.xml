@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<!-- Shared palette: every vanilla window, workstation and modal inherits this theme. -->
+	<setattribute xpath="/styles/global/style_entry[@name='darkestGrey']" name="value">12,16,17,255</setattribute>
+	<setattribute xpath="/styles/global/style_entry[@name='darkGrey']" name="value">18,24,25,255</setattribute>
+	<setattribute xpath="/styles/global/style_entry[@name='mediumGrey']" name="value">24,31,34,255</setattribute>
+	<setattribute xpath="/styles/global/style_entry[@name='lightGrey']" name="value">52,64,66,255</setattribute>
+	<setattribute xpath="/styles/global/style_entry[@name='lightestGrey']" name="value">151,166,165,255</setattribute>
+	<setattribute xpath="/styles/global/style_entry[@name='white']" name="value">229,237,236,255</setattribute>
+	<setattribute xpath="/styles/global/style_entry[@name='black']" name="value">8,11,12,255</setattribute>
+	<setattribute xpath="/styles/global/style_entry[@name='red']" name="value">205,63,76,255</setattribute>
+	<setattribute xpath="/styles/global/style_entry[@name='green']" name="value">103,210,151,255</setattribute>
+	<setattribute xpath="/styles/global/style_entry[@name='gold']" name="value">231,196,103,255</setattribute>
+	<setattribute xpath="/styles/global/style_entry[@name='beige']" name="value">231,196,103,255</setattribute>
+	<setattribute xpath="/styles/global/style_entry[@name='limeGreen']" name="value">103,210,151,255</setattribute>
+	<setattribute xpath="/styles/global/style_entry[@name='iconColor']" name="value">229,237,236,255</setattribute>
+	<setattribute xpath="/styles/global/style_entry[@name='labelColor']" name="value">229,237,236,255</setattribute>
+	<setattribute xpath="/styles/global/style_entry[@name='selectedColor']" name="value">103,210,151,255</setattribute>
+	<setattribute xpath="/styles/global/style_entry[@name='hoverColor']" name="value">151,235,188,255</setattribute>
+	<setattribute xpath="/styles/global/style_entry[@name='disabledColor']" name="value">105,118,118,255</setattribute>
+	<setattribute xpath="/styles/global/style_entry[@name='disabledLabelColor']" name="value">105,118,118,255</setattribute>
+
+	<setattribute xpath="/styles/style[@name='listentry.background']/style_entry[@name='color']" name="value">{% !hasentry ? color(0,0,0,0) : (isselected ? color(103,210,151,170) : (hovered ? color(53,69,68,235) : color(0,0,0,0) ) ) }</setattribute>
+	<setattribute xpath="/styles/style[@name='listentry.border']/style_entry[@name='color']" name="value">{% !hasentry ? color(0,0,0,0) : (isselected ? color(103,210,151,255) : (hovered ? color(151,235,188,255) : color(54,67,68,255) ) ) }</setattribute>
+
+	<setattribute xpath="/styles/style[@name='itemStack']/style_entry[@name='select_color']" name="value">[selectedColor]</setattribute>
+	<setattribute xpath="/styles/style[@name='itemStack']/style_entry[@name='press_color']" name="value">[hoverColor]</setattribute>
+	<setattribute xpath="/styles/style[@name='itemStack']/style_entry[@name='background_color']" name="value">[darkGrey]</setattribute>
+	<setattribute xpath="/styles/style[@name='itemStack']/style_entry[@name='highlight_color']" name="value">[selectedColor]</setattribute>
+	<setattribute xpath="/styles/style[@name='itemStack']/style_entry[@name='hover_icon_grow']" name="value">1.12</setattribute>
+
+	<setattribute xpath="/styles/style[@name='header.name']/style_entry[@name='font_size']" name="value">30</setattribute>
+	<setattribute xpath="/styles/style[@name='header.name.shrink']/style_entry[@name='font_size']" name="value">28</setattribute>
+	<setattribute xpath="/styles/style[@name='header.name.iconright']/style_entry[@name='font_size']" name="value">28</setattribute>
+
+	<setattribute xpath="/styles/style[@name='paging.window']/style_entry[@name='pos']" name="value">-340,-10</setattribute>
+	<setattribute xpath="/styles/style[@name='paging.window']/style_entry[@name='size']" name="value">680,48</setattribute>
+	<setattribute xpath="/styles/style[@name='paging.window.name']/style_entry[@name='pos']" name="value">340,-25</setattribute>
+	<setattribute xpath="/styles/style[@name='paging.window.name']/style_entry[@name='font_size']" name="value">32</setattribute>
+	<setattribute xpath="/styles/style[@name='paging.window.background']/style_entry[@name='size']" name="value">674,42</setattribute>
+	<setattribute xpath="/styles/style[@name='paging.window.background']/style_entry[@name='color']" name="value">[darkGrey]</setattribute>
+	<setattribute xpath="/styles/style[@name='paging.window.name.background']/style_entry[@name='size']" name="value">224,42</setattribute>
+	<setattribute xpath="/styles/style[@name='paging.window.name.background']/style_entry[@name='pos']" name="value">340,-23</setattribute>
+	<setattribute xpath="/styles/style[@name='paging.window.name.foreground']/style_entry[@name='size']" name="value">224,42</setattribute>
+	<setattribute xpath="/styles/style[@name='paging.window.name.foreground']/style_entry[@name='pos']" name="value">340,-23</setattribute>
+	<setattribute xpath="/styles/style[@name='paging.window.name.foreground']/style_entry[@name='color']" name="value">48,64,61,220</setattribute>
+	<setattribute xpath="/styles/style[@name='paging.window.icon']/style_entry[@name='hoverscale']" name="value">1.12</setattribute>
+
+	<setattribute xpath="/styles/style[@name='nonpaging.window.background']/style_entry[@name='color']" name="value">[darkGrey]</setattribute>
+	<setattribute xpath="/styles/style[@name='nonpaging.window.name.foreground']/style_entry[@name='color']" name="value">48,64,61,220</setattribute>
+</configs>

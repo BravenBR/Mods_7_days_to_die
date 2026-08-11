@@ -1,0 +1,19 @@
+FP REALISTIC SURVIVAL - PERFIL SANDBOX 3.0
+
+Codigo para importar:
+AASJATDENABADAMLBRBBUEGCEBFKBGBBHBAQCBJABKABLABNBBPABOACIEBXCBZFCCDCOFCPFDABFAJFFAEOAEPAEQAEUAEVAERA
+
+Principais regras incluidas:
+- Missoes de comerciante, introducao e POI desativadas.
+- Finalizacao de zumbis pela cabeca.
+- Tier maximo de inimigos em Fortes, sem os tiers especiais, ferozes, radioativos ou elites.
+- Barras de vida de inimigos e XP universal ocultas.
+- Pontos de habilidade por nivel e pontos iniciais definidos como zero.
+- XP global em 300%; o sistema de oficios aplica seu proprio balanceamento sobre esse valor.
+- Preco pago pelo comerciante ao jogador em 300% e preco cobrado do jogador em 100%.
+- Ciclo de 24 horas em 60 minutos, com 12 horas de luz do dia.
+- Abundancia de saque em 25% e reembolso de jarra em 100%.
+- Dano de IA contra blocos em 25%, o menor valor oficial nao nulo da versao 3.0.
+- Morte permanente, velocidades de zumbi em caminhada e furia desativada.
+
+O mod tambem registra este codigo como o preset "FP Realistic Survival" na tela do Sandbox.

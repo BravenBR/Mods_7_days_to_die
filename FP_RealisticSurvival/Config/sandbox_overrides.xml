@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<append xpath="/sandbox_overrides">
+		<preset
+			name="FP Realistic Survival"
+			localized_name="fpSandboxPresetName"
+			description_key="fpSandboxPresetDesc"
+			code="AASJATDENABADAMLBRBBUEGCEBFKBGBBHBAQCBJABKABLABNBBPABOACIEBXCBZFCCDCOFCPFDABFAJFFAEOAEPAEQAEUAEVAERA"
+			default="true" />
+	</append>
+</configs>

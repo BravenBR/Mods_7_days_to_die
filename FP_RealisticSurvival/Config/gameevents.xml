@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<remove xpath="/gameevents/action_sequence//action[@class='AddXPDeficit']" />
+
+	<append xpath="/gameevents">
+		<action_sequence name="fp_rs_trader_sales_reward_1">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddXP">
+				<property name="xp_amount" value="2000" />
+			</action>
+		</action_sequence>
+
+		<action_sequence name="fp_rs_trader_sales_reward_2">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddXP">
+				<property name="xp_amount" value="6000" />
+			</action>
+		</action_sequence>
+
+		<action_sequence name="fp_rs_trader_sales_reward_3">
+			<property name="allow_user_trigger" value="false" />
+			<property name="action_type" value="Game" />
+			<action class="AddXP">
+				<property name="xp_amount" value="12000" />
+			</action>
+		</action_sequence>
+
+		<action_sequence name="fp_rs_walker_reward_1"><property name="allow_user_trigger" value="false" /><property name="action_type" value="Game" /><action class="AddXP"><property name="xp_amount" value="1000" /></action></action_sequence>
+		<action_sequence name="fp_rs_walker_reward_2"><property name="allow_user_trigger" value="false" /><property name="action_type" value="Game" /><action class="AddXP"><property name="xp_amount" value="2000" /></action></action_sequence>
+		<action_sequence name="fp_rs_walker_reward_3"><property name="allow_user_trigger" value="false" /><property name="action_type" value="Game" /><action class="AddXP"><property name="xp_amount" value="3000" /></action></action_sequence>
+		<action_sequence name="fp_rs_walker_reward_4"><property name="allow_user_trigger" value="false" /><property name="action_type" value="Game" /><action class="AddXP"><property name="xp_amount" value="4000" /></action></action_sequence>
+		<action_sequence name="fp_rs_walker_reward_5"><property name="allow_user_trigger" value="false" /><property name="action_type" value="Game" /><action class="AddXP"><property name="xp_amount" value="5000" /></action></action_sequence>
+		<action_sequence name="fp_rs_walker_reward_6"><property name="allow_user_trigger" value="false" /><property name="action_type" value="Game" /><action class="AddXP"><property name="xp_amount" value="6000" /></action></action_sequence>
+		<action_sequence name="fp_rs_walker_reward_7"><property name="allow_user_trigger" value="false" /><property name="action_type" value="Game" /><action class="AddXP"><property name="xp_amount" value="7000" /></action></action_sequence>
+		<action_sequence name="fp_rs_walker_reward_8"><property name="allow_user_trigger" value="false" /><property name="action_type" value="Game" /><action class="AddXP"><property name="xp_amount" value="8000" /></action></action_sequence>
+		<action_sequence name="fp_rs_walker_reward_9"><property name="allow_user_trigger" value="false" /><property name="action_type" value="Game" /><action class="AddXP"><property name="xp_amount" value="9000" /></action></action_sequence>
+		<action_sequence name="fp_rs_walker_reward_10"><property name="allow_user_trigger" value="false" /><property name="action_type" value="Game" /><action class="AddXP"><property name="xp_amount" value="10000" /></action></action_sequence>
+	</append>
+</configs>

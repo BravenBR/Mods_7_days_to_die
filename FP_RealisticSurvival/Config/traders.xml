@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<!-- Vanilla is 0.2. This makes selling loot more viable after removing job income. -->
+	<set xpath="/traders/@sell_markdown">0.35</set>
+
+	<!-- No books, magazines, schematics or obsolete anti-radiation weapon mod in trader stock. -->
+	<remove xpath="/traders//item[starts-with(@name,'book') or contains(@name,'SkillMagazine') or contains(@name,'Schematic') or contains(@name,'BookBundle') or @name='modGunMeleeRadRemover' or @name='drinkJarGrandpasForgettingElixir']" />
+	<remove xpath="/traders//item[@group and (contains(@group,'perkBooks') or contains(@group,'SkillMagazine') or contains(@group,'skillMagazine') or contains(@group,'schematic') or contains(@group,'Schematic') or contains(@group,'book') or contains(@group,'Book'))]" />
+
+	<!-- Each trader restock keeps exactly one profession-memory scroll available. -->
+	<append xpath="/traders/trader_item_groups/trader_item_group[@name='traderAlways']">
+		<item name="fpProfessionMemoryScroll" count="1" />
+	</append>
+</configs>

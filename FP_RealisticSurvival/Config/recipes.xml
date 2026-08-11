@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<!-- This mod has no valid target after special regenerating zombies were removed. -->
+	<remove xpath="/recipes/recipe[@name='modGunMeleeRadRemover']" />
+</configs>

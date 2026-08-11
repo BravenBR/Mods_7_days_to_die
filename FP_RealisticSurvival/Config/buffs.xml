@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<!-- FP Realistic Survival removes vanilla universal XP debt/protection entirely. -->
+	<remove xpath="/buffs/buff[@name='buffStatusCheck01']//triggered_effect[@action='AddBuff' and contains(@buff,'buffNewbieCoat')]" />
+	<remove xpath="/buffs/buff[@name='buffNewbieCoat']//passive_effect[@name='ExpDeficitPerDeathPercentage']" />
+	<remove xpath="/buffs/buff[@name='buffNewbieCoat']//passive_effect[@name='ExpDeficitMaxPercentage']" />
+	<remove xpath="/buffs/buff[@name='buffNearDeathTraumaTrigger']//triggered_effect[@action='AddBuff']" />
+	<setattribute xpath="/buffs/buff[@name='buffNewbieCoat']" name="hidden">true</setattribute>
+	<setattribute xpath="/buffs/buff[@name='buffNearDeathTrauma']" name="hidden">true</setattribute>
+	<setattribute xpath="/buffs/buff[@name='buffNearDeathRegen']" name="hidden">true</setattribute>
+	<setattribute xpath="/buffs/buff[@name='buffNearDeathProtection']" name="hidden">true</setattribute>
+
+	<!-- The starter Duke note no longer creates a status reminder. -->
+	<remove xpath="/buffs//triggered_effect[@action='PinToolbeltMessage' and @message_key='buffDukeNoteToolTip']" />
+	<remove xpath="/buffs//triggered_effect[@action='RemoveToolbeltMessage' and @message_key='buffDukeNoteToolTip']" />
+	<setattribute xpath="/buffs/buff[@name='buffDukeNote']" name="hidden">true</setattribute>
+
+	<append xpath="/buffs">
+		<buff name="buffFPProfessionLevelUpSound" hidden="true" remove_on_death="true">
+			<stack_type value="replace" />
+			<duration value=".25" />
+			<effect_group>
+				<triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="fp_profession_level_up" play_in_head="true" />
+				<triggered_effect trigger="onSelfBuffUpdate" action="RemoveBuff" buff="buffFPProfessionLevelUpSound" />
+			</effect_group>
+		</buff>
+	</append>
+</configs>

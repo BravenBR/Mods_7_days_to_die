@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<setattribute xpath="/templates/textfield/rect/button[@name='btnClearInput']" name="sprite">fp_ui_close</setattribute>
+	<!-- Shared controls affect crafting, forge, workbench, campfire, chemistry, vehicles, traders and system dialogs. -->
+	<setattribute xpath="/templates/labeledbutton" name="border_color">70,92,89,255</setattribute>
+	<setattribute xpath="/templates/labeledbutton" name="bg_color_default">18,24,25,248</setattribute>
+	<setattribute xpath="/templates/labeledbutton" name="bg_color_hovered">48,64,61,255</setattribute>
+	<setattribute xpath="/templates/labeledbutton" name="bg_color_selected">39,91,68,255</setattribute>
+	<setattribute xpath="/templates/labeledbutton" name="bg_color_disabled">12,16,17,235</setattribute>
+	<setattribute xpath="/templates/labeledglyphbutton" name="border_color">70,92,89,255</setattribute>
+	<setattribute xpath="/templates/labeledglyphbutton" name="bg_color_default">18,24,25,248</setattribute>
+	<setattribute xpath="/templates/labeledglyphbutton" name="bg_color_hovered">48,64,61,255</setattribute>
+	<setattribute xpath="/templates/labeledglyphbutton" name="bg_color_selected">39,91,68,255</setattribute>
+	<setattribute xpath="/templates/simplebutton" name="defaultcolor">34,44,45,255</setattribute>
+	<setattribute xpath="/templates/simplebutton" name="hovercolor">103,210,151,255</setattribute>
+	<setattribute xpath="/templates/simplebutton" name="selectedcolor">48,96,75,255</setattribute>
+	<setattribute xpath="/templates/simplebutton" name="bordercolor">12,16,17,255</setattribute>
+	<setattribute xpath="/templates/textfield" name="backgroundcolor">12,16,17,245</setattribute>
+	<setattribute xpath="/templates/textfield" name="bordercolor">70,92,89,255</setattribute>
+	<setattribute xpath="/templates/boxbg" name="backcolor">18,24,25,245</setattribute>
+	<setattribute xpath="/templates/boxbg" name="bordercolor">12,16,17,255</setattribute>
+	<setattribute xpath="/templates/headerbg" name="backcolor">34,44,45,255</setattribute>
+	<setattribute xpath="/templates/headerbox" name="backcolor">12,16,17,250</setattribute>
+	<setattribute xpath="/templates/headerbox" name="bordercolor">103,210,151,255</setattribute>
+	<setattribute xpath="/templates/headerbox" name="textcolor">229,237,236,255</setattribute>
+	<setattribute xpath="/templates/headerboxicon" name="backcolor">12,16,17,250</setattribute>
+	<setattribute xpath="/templates/headerboxicon" name="bordercolor">103,210,151,255</setattribute>
+	<setattribute xpath="/templates/headerboxicon" name="textcolor">229,237,236,255</setattribute>
+	<setattribute xpath="/templates/boxshadow_new" name="color">103,210,151,120</setattribute>
+	<setattribute xpath="/templates/boxcaption" name="color">[selectedColor]</setattribute>
+	<setattribute xpath="/templates/boxcaption" name="backgroundcolor">[darkGrey]</setattribute>
+	<setattribute xpath="/templates/list_header_column/sprite" name="color">103,210,151,255</setattribute>
+	<setattribute xpath="/templates/list_header_column_sortable/rect/iconbutton" name="color_selected">103,210,151,180</setattribute>
+	<setattribute xpath="/templates/list_header_column_sortable/rect/sprite" name="color">103,210,151,255</setattribute>
+</configs>

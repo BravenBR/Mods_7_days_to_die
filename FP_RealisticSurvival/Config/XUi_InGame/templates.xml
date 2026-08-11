@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<append xpath="/templates">
+		<fp_profession_entry>
+			<rect depth="2" width="127" height="112" controller="SkillEntry" style="press, hover, scroll"
+				enabled_color="[white]" disabled_color="140,150,153,255" row_color="24,30,31,245"
+				hover_color="48,64,61,255" sound="[recipe_click]" sound_play_on_hover="[default_hover]">
+				<sprite depth="1" name="panel" sprite="menu_empty" width="127" height="112" color="18,23,24,245" type="sliced" />
+				<sprite depth="2" name="selection" sprite="{rowstatesprite}" width="127" height="112" color="{rowstatecolor}" type="sliced" fillcenter="false" />
+				<sprite depth="3" name="groupIcon" atlas="UIAtlas" sprite="{groupicon}" size="52,52" pos="63,-30" pivot="center" color="{statuscolor}" foregroundlayer="true" />
+				<label depth="4" name="groupName" pos="5,-59" width="117" height="26" font_size="17" max_line_count="2" overflow="shrinkcontent" text="{groupname}" justify="center" pivot="topleft" color="{statuscolor}" />
+				<label depth="4" name="groupLevel" pos="7,-86" width="113" height="18" font_size="16" text="{grouplevel}" justify="center" pivot="topleft" color="214,223,222,255" />
+				<sprite depth="3" name="xpTrack" pos="9,-105" width="109" height="5" sprite="menu_empty" color="7,10,10,230" type="sliced" />
+				<sprite depth="4" name="xpFill" pos="9,-105" width="109" height="5" sprite="menu_empty" color="103,210,151,255" type="filled" fill="{skillpercentthislevel}" />
+			</rect>
+		</fp_profession_entry>
+	</append>
+
+	<!-- PlayersListEntry requires gamestage even when it is not displayed. Keep the
+	     controller contract intact and move the visual out of the layout. -->
+	<setattribute xpath="/templates/players_header/rect[@name='header']/rect[@name='steamId']" name="width">350</setattribute>
+	<setattribute xpath="/templates/players_header/rect[@name='header']/rect[@name='level']" name="pos">355,-3</setattribute>
+	<setattribute xpath="/templates/players_header/rect[@name='header']/rect[@name='gamestage']" name="visible">false</setattribute>
+	<setattribute xpath="/templates/players_header/rect[@name='header']/rect[@name='gamestage']" name="pos">-2000,-2000</setattribute>
+	<setattribute xpath="/templates/players_header/rect[@name='header']/rect[@name='gamestage']" name="width">1</setattribute>
+	<setattribute xpath="/templates/players_entry/rect/rect[@name='playerDetails']" name="width">350</setattribute>
+	<setattribute xpath="/templates/players_entry/rect/rect[@name='playerDetails']/player_name" name="width">275</setattribute>
+	<setattribute xpath="/templates/players_entry/rect/rect[@name='playerDetails']/grid" name="pos">285,-13</setattribute>
+	<setattribute xpath="/templates/players_entry/rect/rect[@name='level']" name="pos">355,-6</setattribute>
+	<setattribute xpath="/templates/players_entry/rect/rect[@name='gamestage']" name="visible">false</setattribute>
+	<setattribute xpath="/templates/players_entry/rect/rect[@name='gamestage']" name="pos">-2000,-2000</setattribute>
+	<setattribute xpath="/templates/players_entry/rect/rect[@name='gamestage']" name="width">1</setattribute>
+</configs>

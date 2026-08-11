@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<!-- Remove every book, crafting magazine and schematic from direct loot. -->
+	<remove xpath="/lootcontainers//item[starts-with(@name,'book') or contains(@name,'SkillMagazine') or contains(@name,'Schematic') or contains(@name,'BookBundle') or @name='modGunMeleeRadRemover' or @name='drinkJarGrandpasForgettingElixir']" />
+	<remove xpath="/lootcontainers//item[@group and (contains(@group,'perkBooks') or contains(@group,'SkillMagazine') or contains(@group,'skillMagazine') or contains(@group,'schematic') or contains(@group,'Schematic') or contains(@group,'book') or contains(@group,'Book'))]" />
+
+	<!-- Book-oriented containers still produce useful paper instead of becoming empty. -->
+	<append xpath="/lootcontainers/lootgroup[contains(@name,'book') or contains(@name,'Book') or contains(@name,'schematic') or contains(@name,'Schematic')]">
+		<item name="resourcePaper" count="2,8" />
+	</append>
+</configs>

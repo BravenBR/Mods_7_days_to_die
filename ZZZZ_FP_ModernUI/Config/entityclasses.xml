@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<!-- The redesigned backpack exposes exactly 27 slots; keep the entity container in sync. -->
+	<setattribute xpath="/entity_classes/entity_class[@name='playerMale']//passive_effect[@name='BagSize' and @operation='base_set']" name="value">27</setattribute>
+</configs>

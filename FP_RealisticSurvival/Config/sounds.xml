@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<append xpath="/Sounds">
+		<SoundDataNode name="fp_profession_level_up">
+			<AudioSource name="@:Sounds/Prefabs/AudioSource_Notifications.prefab" />
+			<AudioClip ClipName="@modfolder:Sounds/fp_profession_level_up.wav" />
+			<LocalCrouchVolumeScale value="1" />
+			<CrouchNoiseScale value="0" />
+			<NoiseScale value="0" />
+			<MaxVoices value="2" />
+			<MaxRepeatRate value=".25" />
+		</SoundDataNode>
+	</append>
+</configs>

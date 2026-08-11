@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<!-- Attachment mods inherit from this master unless they override their own value. -->
+	<set xpath="/item_modifiers/item_modifier[@name='modGeneralMaster']/property[@name='EconomicValue']/@value">650</set>
+
+	<remove xpath="/item_modifiers/item_modifier[@name='modGunMeleeRadRemover']" />
+
+	<!-- Biome radiation is disabled, so this filter now protects against infection and disease. -->
+	<remove xpath="/item_modifiers/item_modifier[@name='modRadiationReady']/effect_group/*" />
+	<append xpath="/item_modifiers/item_modifier[@name='modRadiationReady']/effect_group">
+		<passive_effect name="BuffResistance" operation="base_add" value=".35" tags="buffInfectionCatch,buffDiseaseCatch,buffDysenteryCatchDrink" />
+	</append>
+
+	<!-- Attribute implants are repurposed because the five vanilla attributes no longer exist. -->
+	<remove xpath="/item_modifiers/item_modifier[@name='modArmorPerception']/effect_group/*" />
+	<append xpath="/item_modifiers/item_modifier[@name='modArmorPerception']/effect_group">
+		<passive_effect name="WeaponHandling" operation="perc_add" value=".10" tags="ranged" />
+		<passive_effect name="LootStage" operation="base_add" value="5" />
+	</append>
+
+	<remove xpath="/item_modifiers/item_modifier[@name='modArmorStrength']/effect_group/*" />
+	<append xpath="/item_modifiers/item_modifier[@name='modArmorStrength']/effect_group">
+		<passive_effect name="BlockDamage" operation="perc_add" value=".15" tags="melee,tool" />
+	</append>
+
+	<remove xpath="/item_modifiers/item_modifier[@name='modArmorFortitude']/effect_group/*" />
+	<append xpath="/item_modifiers/item_modifier[@name='modArmorFortitude']/effect_group">
+		<passive_effect name="HealthMax" operation="base_add" value="10" />
+		<passive_effect name="PhysicalDamageResist" operation="base_add" value="2" />
+	</append>
+
+	<remove xpath="/item_modifiers/item_modifier[@name='modArmorAgility']/effect_group/*" />
+	<append xpath="/item_modifiers/item_modifier[@name='modArmorAgility']/effect_group">
+		<passive_effect name="RunSpeed" operation="perc_add" value=".05" />
+		<passive_effect name="NoiseMultiplier" operation="perc_add" value="-.10" />
+	</append>
+
+	<remove xpath="/item_modifiers/item_modifier[@name='modArmorIntellect']/effect_group/*" />
+	<append xpath="/item_modifiers/item_modifier[@name='modArmorIntellect']/effect_group">
+		<passive_effect name="CraftingTime" operation="perc_add" value="-.10" />
+		<passive_effect name="BarteringBuying" operation="base_add" value=".05" />
+		<passive_effect name="BarteringSelling" operation="base_add" value=".05" />
+	</append>
+
+	<remove xpath="/item_modifiers/item_modifier[@name='modArmorCigar']/effect_group/*" />
+	<append xpath="/item_modifiers/item_modifier[@name='modArmorCigar']/effect_group">
+		<passive_effect name="BarteringBuying" operation="base_add" value=".10" />
+		<passive_effect name="BarteringSelling" operation="base_add" value=".10" />
+	</append>
+
+	<remove xpath="/item_modifiers/item_modifier[@name='modArmorTreasureHunter']/effect_group/*" />
+	<append xpath="/item_modifiers/item_modifier[@name='modArmorTreasureHunter']/effect_group">
+		<passive_effect name="ModSlots" operation="base_set" value="0" />
+		<passive_effect name="LootStage" operation="base_add" value="8" />
+		<passive_effect name="LootQuantity" operation="perc_add" value=".10" />
+		<passive_effect name="ScavengingTime" operation="perc_add" value="-.10" />
+	</append>
+</configs>

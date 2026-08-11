@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<!-- Recipe rows are rebuilt instead of repainting the vanilla grey strip. -->
+	<remove xpath="/templates/recipe_entry" />
+	<append xpath="/templates">
+		<recipe_entry>
+			<rect width="413" height="43" style="press, hover, scroll" controller="RecipeEntry" disabled_font_color="105,118,118,255" enabled_font_color="229,237,236,255" sound="[recipe_click]" sound_play_on_hover="[default_hover]">
+				<sprite depth="1" name="background" width="413" height="43" color="16,23,27,252" type="sliced" />
+				<sprite depth="2" name="separator" pos="0,-42" width="413" height="1" color="52,67,72,255" type="sliced" />
+				<sprite depth="4" name="Icon" atlas="ItemIconAtlas" sprite="{recipeicon}" color="{recipeicontint}" size="38,38" pos="25,-21" pivot="center" foregroundlayer="true" />
+				<sprite depth="8" name="itemtypeicon" width="12" height="12" sprite="ui_game_symbol_{itemtypeicon}" pos="2,-2" foregroundlayer="true" visible="{hasitemtypeicon}" color="{itemtypeicontint}" />
+				<label depth="4" name="Name" pos="53,-7" width="320" height="29" text="{recipename}" font_size="26" color="{hasingredientsstatecolor}" justify="left" pivot="topleft" effect="outline" />
+				<sprite depth="5" name="Favorite" sprite="fp_ui_favorite" size="14,14" pos="4,-3" visible="{isfavorite}" foregroundlayer="true" />
+				<sprite depth="5" name="Unlocked" sprite="{unlockicon}" size="23,23" pos="384,-10" visible="{isunlockable}" color="{unlockstatecolor}" foregroundlayer="true" />
+			</rect>
+		</recipe_entry>
+	</append>
+
+	<!-- One square per slot: no outer frame plus inset frame plus highlight frame. -->
+	<remove xpath="/templates/item_stack" />
+	<append xpath="/templates">
+		<item_stack controller="ItemStack" on_scroll="false" allow_dropping="true" prefix_id="false" show_favorites="false" cell_size="[itemStack:width]">
+			<rect controller="${controller}" style="itemStack, hover" width="${cell_size}" height="${cell_size}" on_scroll="${on_scroll}" allow_dropping="${allow_dropping}" prefix_id="${prefix_id}" show_favorites="${show_favorites}" tooltip="{tooltip}" enabled="{# !defined('userlockmode') or !userlockmode}" visible="{# !defined('container_slots') or (int(${repeat_i}) &lt; int(container_slots)) }">
+				<sprite depth="1" name="backgroundMain" sprite="menu_empty" color="{backgroundcolor}" type="sliced" width="${cell_size}" height="${cell_size}" />
+				<sprite depth="2" name="background" sprite="menu_empty3px" color="{selectionbordercolor}" type="sliced" fillcenter="false" width="${cell_size}" height="${cell_size}" />
+				<texture depth="3" name="backgroundTexture" material="Materials/Transparent Colored" size="${cell_size},${cell_size}" />
+				<sprite depth="8" name="favoriteIcon" width="22" height="22" sprite="fp_ui_favorite" pos="2,-2" foregroundlayer="true" visible="{isfavorite}" />
+				<sprite depth="7" name="itemIcon" width="${-10+cell_size}" height="${-10+cell_size}" atlas="ItemIconAtlas" sprite="{itemicon}" pivot="center" foregroundlayer="true" color="{iconcolor}" globalopacitymod="0" pos="${Floor(cell_size/2)},${-Floor(cell_size/2)}" />
+				<sprite depth="8" name="lockTypeIcon" width="22" height="22" sprite="{locktypeicon}" pos="2,-2" foregroundlayer="true" />
+				<sprite depth="8" name="itemtypeicon" width="22" height="22" sprite="ui_game_symbol_{itemtypeicon}" pos="2,-2" foregroundlayer="true" visible="{hasitemtypeicon}" color="{itemtypeicontint}" />
+				<sprite depth="2" name="durabilityBackground" color="96,26,30,255" type="sliced" globalopacitymod="0" visible="{haspermadurability}" width="${-4+cell_size}" height="8" pos="2,${-Floor(4*cell_size/5)}" />
+				<sprite depth="4" name="durability" color="18,24,25,255" fill="{removeddurabilityfill}" type="filled" fillspritepad="true" globalopacitymod="0" visible="{hasdurability}" width="${-4+cell_size}" height="8" pos="2,${-Floor(4*cell_size/5)}" />
+				<filledsprite depth="5" name="durability" color="{durabilitycolor}" fill="{durabilityfill}" type="filled" globalopacitymod="0" visible="{hasdurability}" width="${-4+cell_size}" height="8" pos="2,${-Floor(4*cell_size/5)}" />
+				<label depth="8" name="stackValue" height="27" text="{itemcount}" font_size="25" effect="outline" justify="Right" pos="-2,${-Floor(3*cell_size/5)}" width="${-4+cell_size}" />
+				<label depth="8" name="timer" height="24" font_size="23" justify="center" pivot="center" color="[beige]" effect="outline" pos="${Floor(cell_size/2)},${-Floor(cell_size/2)}" width="${-4+cell_size}" />
+				<sprite depth="9" name="cancel" sprite="ui_game_symbol_x" color="205,63,76,255" visible="{# ishovered and islocked}" foregroundlayer="true" width="${cell_size}" height="${cell_size}" />
+				<sprite depth="13" name="assembleIcon" sprite="{stacklockicon}" color="{stacklockcolor}" visible="{isassemblelocked}" pos="14,-14" foregroundlayer="true" size="${-35+cell_size},${-35+cell_size}" />
+				<sprite depth="14" name="quickswapIcon" size="28,28" sprite="server_refresh" pos="38,-2" foregroundlayer="true" visible="{isQuickSwap}" />
+				<button name="rectSlotLock" depth="15" style="press, hover" width="${cell_size}" height="${cell_size}" visible="{# defined('userlockmode') and userlockmode}" sprite="" hoverscale="1" use_selection_box="true">
+					<sprite depth="16" name="slotLockIcon" width="22" height="22" sprite="{# !defined('userlockmode') ? '' : (userlockedslot ? 'ui_game_symbol_lock' : 'ui_game_symbol_unlock') }" pos="${-16+cell_size},-14" pivot="center" color="[lightGrey]" />
+				</button>
+				<sprite depth="15" name="iconSlotLock" width="20" height="20" sprite="ui_game_symbol_lock" pos="${-16+cell_size},-14" pivot="center" visible="{# defined('userlockmode') and !userlockmode and userlockedslot }" color="[lightGrey]" />
+			</rect>
+		</item_stack>
+	</append>
+
+	<!-- Armor slots use the same single-square treatment. -->
+	<setattribute xpath="/templates/equipment_stack_sdcs/rect/sprite[@name='backgroundMain']" name="sprite">menu_empty</setattribute>
+	<setattribute xpath="/templates/equipment_stack_sdcs/rect/sprite[@name='backgroundMain']" name="color">17,24,28,255</setattribute>
+	<setattribute xpath="/templates/equipment_stack_sdcs/rect/sprite[@name='backgroundMain']" name="fillcenter">true</setattribute>
+	<setattribute xpath="/templates/equipment_stack_sdcs/rect/sprite[@name='background']" name="pos">0,0</setattribute>
+	<setattribute xpath="/templates/equipment_stack_sdcs/rect/sprite[@name='background']" name="width">83</setattribute>
+	<setattribute xpath="/templates/equipment_stack_sdcs/rect/sprite[@name='background']" name="height">83</setattribute>
+	<setattribute xpath="/templates/equipment_stack_sdcs/rect/sprite[@name='highlightOverlay']" name="visible">false</setattribute>
+
+	<!-- Dark map rows even when the current palette is not yet initialized. -->
+	<setattribute xpath="/templates/waypoint_entry/rect/sprite[@name='backgroundMain']" name="color">8,12,14,255</setattribute>
+	<setattribute xpath="/templates/waypoint_entry/rect/sprite[@name='background']" name="color">16,23,27,252</setattribute>
+	<setattribute xpath="/templates/invites_entry/rect/sprite[@name='backgroundMain']" name="color">8,12,14,255</setattribute>
+	<setattribute xpath="/templates/invites_entry/rect/sprite[@name='background']" name="color">16,23,27,252</setattribute>
+
+	<!-- Controllers still find level/gamestage, but neither field occupies the table. -->
+	<setattribute xpath="/templates/players_header/rect[@name='header']/rect[@name='level']" name="visible">false</setattribute>
+	<setattribute xpath="/templates/players_header/rect[@name='header']/rect[@name='level']" name="pos">-2000,-2000</setattribute>
+	<setattribute xpath="/templates/players_header/rect[@name='header']/rect[@name='gamestage']" name="visible">false</setattribute>
+	<setattribute xpath="/templates/players_header/rect[@name='header']/rect[@name='gamestage']" name="pos">-2000,-2000</setattribute>
+	<setattribute xpath="/templates/players_header/rect[@name='header']/rect[@name='steamId']" name="width">425</setattribute>
+	<setattribute xpath="/templates/players_header/rect[@name='header']/rect[@name='party']" name="pos">430,-3</setattribute>
+	<setattribute xpath="/templates/players_header/rect[@name='header']/rect[@name='allies']" name="pos">503,-3</setattribute>
+	<setattribute xpath="/templates/players_header/rect[@name='header']/rect[@name='voice']" name="pos">576,-3</setattribute>
+	<setattribute xpath="/templates/players_header/rect[@name='header']/rect[@name='km']" name="pos">659,-3</setattribute>
+	<setattribute xpath="/templates/players_header/rect[@name='header']/rect[@name='map']" name="pos">711,-3</setattribute>
+	<setattribute xpath="/templates/players_header/rect[@name='header']/rect[@name='zombieKills']" name="pos">795,-3</setattribute>
+	<setattribute xpath="/templates/players_header/rect[@name='header']/rect[@name='playerKills']" name="pos">933,-3</setattribute>
+	<setattribute xpath="/templates/players_header/rect[@name='header']/rect[@name='deaths']" name="pos">1071,-3</setattribute>
+	<setattribute xpath="/templates/players_header/rect[@name='header']/rect[@name='ping']" name="pos">1163,-3</setattribute>
+	<setattribute xpath="/templates/players_header/rect[@name='header']/rect[@name='reportheader']" name="pos">1245,-3</setattribute>
+
+	<setattribute xpath="/templates/players_entry/rect/rect[@name='level']" name="visible">false</setattribute>
+	<setattribute xpath="/templates/players_entry/rect/rect[@name='level']" name="pos">-2000,-2000</setattribute>
+	<setattribute xpath="/templates/players_entry/rect/rect[@name='gamestage']" name="visible">false</setattribute>
+	<setattribute xpath="/templates/players_entry/rect/rect[@name='gamestage']" name="pos">-2000,-2000</setattribute>
+	<setattribute xpath="/templates/players_entry/rect/rect[@name='playerDetails']" name="width">425</setattribute>
+	<setattribute xpath="/templates/players_entry/rect/rect[@name='playerDetails']/player_name" name="width">350</setattribute>
+	<setattribute xpath="/templates/players_entry/rect/rect[@name='playerDetails']/grid" name="pos">360,-13</setattribute>
+	<setattribute xpath="/templates/players_entry/rect/rect[@name='party']" name="pos">430,-6</setattribute>
+	<setattribute xpath="/templates/players_entry/rect/rect[@name='allies']" name="pos">503,-6</setattribute>
+	<setattribute xpath="/templates/players_entry/rect/rect[@name='voice']" name="pos">576,-6</setattribute>
+	<setattribute xpath="/templates/players_entry/rect/rect[@name='km']" name="pos">659,-6</setattribute>
+	<setattribute xpath="/templates/players_entry/rect/rect[@name='map']" name="pos">711,-6</setattribute>
+	<setattribute xpath="/templates/players_entry/rect/rect[@name='zombieKills']" name="pos">795,-6</setattribute>
+	<setattribute xpath="/templates/players_entry/rect/rect[@name='playerKills']" name="pos">933,-6</setattribute>
+	<setattribute xpath="/templates/players_entry/rect/rect[@name='deaths']" name="pos">1071,-6</setattribute>
+	<setattribute xpath="/templates/players_entry/rect/rect[@name='ping']" name="pos">1163,-6</setattribute>
+	<setattribute xpath="/templates/players_entry/rect/rect[@name='reportPlayer']" name="pos">1245,-6</setattribute>
+</configs>

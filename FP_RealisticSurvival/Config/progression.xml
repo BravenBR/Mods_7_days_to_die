@@ -1,0 +1,1143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<!-- Only the independent profession tree remains visible and functional. -->
+	<set xpath="/progression/level/@skill_points_per_level">0</set>
+	<setattribute xpath="/progression/attributes/attribute[not(@name='attCrafting')]" name="hidden">true</setattribute>
+	<setattribute xpath="/progression/attributes/attribute[@name='attCrafting']" name="name_key">fpProfessionsCategory</setattribute>
+	<setattribute xpath="/progression/attributes/attribute[@name='attCrafting']" name="desc_key">fpProfessionsCategoryDesc</setattribute>
+	<setattribute xpath="/progression/skills/skill" name="hidden">true</setattribute>
+	<setattribute xpath="/progression/skills/book_group" name="hidden">true</setattribute>
+	<setattribute xpath="/progression/perks/perk" name="hidden">true</setattribute>
+	<setattribute xpath="/progression/crafting_skills/crafting_skill" name="hidden">true</setattribute>
+	<setattribute xpath="/progression/perks/book" name="hidden">true</setattribute>
+	<remove xpath="/progression/attributes/attribute[not(@name='attCrafting')]/effect_group/*" />
+	<remove xpath="/progression/perks/perk/effect_group/*" />
+	<remove xpath="/progression/perks/book/effect_group/*" />
+	<append xpath="/progression/crafting_skills">
+		<crafting_skill name="fpMiner" max_level="6" parent="attCrafting" name_key="fpMinerName" desc_key="fpMinerDesc" long_desc_key="fpMinerLongDesc" icon="fp_profession_miner">
+			<display_entry item="fpBonus_fpMiner_1" has_quality="false" unlock_level="1" />
+			<display_entry item="meleeToolShovelT0StoneShovel" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpMiner_2" has_quality="false" unlock_level="2" />
+			<display_entry item="meleeToolPickT1IronPickaxe" has_quality="false" unlock_level="2" />
+			<display_entry item="meleeToolShovelT1IronShovel" has_quality="false" unlock_level="2" />
+			<display_entry item="modMeleeGraveDigger" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpMiner_3" has_quality="false" unlock_level="3" />
+			<display_entry item="meleeToolPickT2SteelPickaxe" has_quality="false" unlock_level="3" />
+			<display_entry item="meleeToolShovelT2SteelShovel" has_quality="false" unlock_level="3" />
+			<display_entry item="modMeleeBunkerBuster" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpMiner_4" has_quality="false" unlock_level="4" />
+			<display_entry item="modMeleeIronBreaker" has_quality="false" unlock_level="4" />
+			<display_entry item="resourceRockSmallBundle" has_quality="false" unlock_level="4" />
+			<display_entry item="resourceScrapIronBundle" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpMiner_5" has_quality="false" unlock_level="5" />
+			<display_entry item="meleeToolPickT3Auger" has_quality="false" unlock_level="5" />
+			<display_entry item="resourceOilShaleBundle" has_quality="false" unlock_level="5" />
+			<display_entry item="resourcePotassiumNitratePowderBundle" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpMiner_6" has_quality="false" unlock_level="6" />
+			<display_entry item="resourceLeadBundle" has_quality="false" unlock_level="6" />
+			<display_entry item="resourceCoalBundle" has_quality="false" unlock_level="6" />
+			<display_entry item="resourceScrapBrassBundle" has_quality="false" unlock_level="6" />
+			<display_entry item="modMeleeDiamondTip" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,6" value="1" tags="meleeToolShovelT0StoneShovel" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="meleeToolPickT1IronPickaxe,meleeToolShovelT1IronShovel,modMeleeGraveDigger" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="meleeToolPickT2SteelPickaxe,meleeToolShovelT2SteelShovel,modMeleeBunkerBuster" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,6" value="1" tags="modMeleeIronBreaker,resourceRockSmallBundle,resourceScrapIronBundle" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="5,6" value="1" tags="meleeToolPickT3Auger,resourceOilShaleBundle,resourcePotassiumNitratePowderBundle" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="6" value="1" tags="resourceLeadBundle,resourceCoalBundle,resourceScrapBrassBundle,modMeleeDiamondTip" />
+				<passive_effect name="CraftingTier" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="meleeToolShovelT0StoneShovel,meleeToolPickT1IronPickaxe,meleeToolShovelT1IronShovel,meleeToolPickT2SteelPickaxe,meleeToolShovelT2SteelShovel,meleeToolPickT3Auger" />
+				<passive_effect name="BlockDamage" operation="perc_add" level="2,3,4,5,6" value=".10,.20,.30,.40,.50" tags="miningTool" />
+				<passive_effect name="HarvestCount" operation="perc_add" level="2,3,4,5,6" value=".05,.10,.15,.20,.25" tags="miningTool" />
+				<effect_description level="1" desc_key="fpMinerRank1Desc" long_desc_key="fpMinerRank1LongDesc" />
+				<effect_description level="2" desc_key="fpMinerRank2Desc" long_desc_key="fpMinerRank2LongDesc" />
+				<effect_description level="3" desc_key="fpMinerRank3Desc" long_desc_key="fpMinerRank3LongDesc" />
+				<effect_description level="4" desc_key="fpMinerRank4Desc" long_desc_key="fpMinerRank4LongDesc" />
+				<effect_description level="5" desc_key="fpMinerRank5Desc" long_desc_key="fpMinerRank5LongDesc" />
+				<effect_description level="6" desc_key="fpMinerRank6Desc" long_desc_key="fpMinerRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpLumberjack" max_level="6" parent="attCrafting" name_key="fpLumberjackName" desc_key="fpLumberjackDesc" long_desc_key="fpLumberjackLongDesc" icon="fp_profession_lumberjack">
+			<display_entry item="fpBonus_fpLumberjack_1" has_quality="false" unlock_level="1" />
+			<display_entry item="meleeToolRepairT0StoneAxe" has_quality="false" unlock_level="1" />
+			<display_entry item="resourceWoodBundle" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpLumberjack_2" has_quality="false" unlock_level="2" />
+			<display_entry item="meleeToolAxeT1IronFireaxe" has_quality="false" unlock_level="2" />
+			<display_entry item="modMeleeWoodSplitter" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpLumberjack_3" has_quality="false" unlock_level="3" />
+			<display_entry item="meleeToolAxeT2SteelAxe" has_quality="false" unlock_level="3" />
+			<display_entry item="modMeleeFiremansAxeMod" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpLumberjack_4" has_quality="false" unlock_level="4" />
+			<display_entry item="modFuelTankSmall" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpLumberjack_5" has_quality="false" unlock_level="5" />
+			<display_entry item="meleeToolAxeT3Chainsaw" has_quality="false" unlock_level="5" />
+			<display_entry item="modFuelTankLarge" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpLumberjack_6" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,6" value="1" tags="meleeToolRepairT0StoneAxe,resourceWoodBundle" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="meleeToolAxeT1IronFireaxe,modMeleeWoodSplitter" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="meleeToolAxeT2SteelAxe,modMeleeFiremansAxeMod" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,6" value="1" tags="modFuelTankSmall" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="5,6" value="1" tags="meleeToolAxeT3Chainsaw,modFuelTankLarge" />
+				<passive_effect name="CraftingTier" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="meleeToolRepairT0StoneAxe,meleeToolAxeT1IronFireaxe,meleeToolAxeT2SteelAxe,meleeToolAxeT3Chainsaw" />
+				<passive_effect name="BlockDamage" operation="perc_add" level="2,3,4,5,6" value=".10,.20,.30,.40,.50" tags="axe,chainsaw" />
+				<passive_effect name="HarvestCount" operation="perc_add" level="2,3,4,5,6" value=".05,.10,.15,.20,.25" tags="axe,chainsaw" />
+				<effect_description level="1" desc_key="fpLumberjackRank1Desc" long_desc_key="fpLumberjackRank1LongDesc" />
+				<effect_description level="2" desc_key="fpLumberjackRank2Desc" long_desc_key="fpLumberjackRank2LongDesc" />
+				<effect_description level="3" desc_key="fpLumberjackRank3Desc" long_desc_key="fpLumberjackRank3LongDesc" />
+				<effect_description level="4" desc_key="fpLumberjackRank4Desc" long_desc_key="fpLumberjackRank4LongDesc" />
+				<effect_description level="5" desc_key="fpLumberjackRank5Desc" long_desc_key="fpLumberjackRank5LongDesc" />
+				<effect_description level="6" desc_key="fpLumberjackRank6Desc" long_desc_key="fpLumberjackRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpGunslinger" max_level="6" parent="attCrafting" name_key="fpGunslingerName" desc_key="fpGunslingerDesc" long_desc_key="fpGunslingerLongDesc" icon="fp_profession_gunslinger">
+			<display_entry item="fpBonus_fpGunslinger_1" has_quality="false" unlock_level="1" />
+			<display_entry item="gunHandgunT0PipePistol" has_quality="false" unlock_level="1" />
+			<display_entry item="ammo9mmBulletBall" has_quality="false" unlock_level="1" />
+			<display_entry item="ammo44MagnumBulletBall" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpGunslinger_2" has_quality="false" unlock_level="2" />
+			<display_entry item="gunHandgunT1Pistol" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpGunslinger_3" has_quality="false" unlock_level="3" />
+			<display_entry item="gunHandgunT2Magnum44" has_quality="false" unlock_level="3" />
+			<display_entry item="ammo44MagnumBulletHP" has_quality="false" unlock_level="3" />
+			<display_entry item="modGunTriggerGroupSemi" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpGunslinger_4" has_quality="false" unlock_level="4" />
+			<display_entry item="gunHandgunT3DesertVulture" has_quality="false" unlock_level="4" />
+			<display_entry item="ammo9mmBulletHP" has_quality="false" unlock_level="4" />
+			<display_entry item="modGunLaserSight" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpGunslinger_5" has_quality="false" unlock_level="5" />
+			<display_entry item="ammo9mmBulletAP" has_quality="false" unlock_level="5" />
+			<display_entry item="ammo44MagnumBulletAP" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpGunslinger_6" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundle9mmBulletBall" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundle9mmBulletHP" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundle9mmBulletAP" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundle44MagnumBulletBall" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundle44MagnumBulletHP" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundle44MagnumBulletAP" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,6" value="1" tags="gunHandgunT0PipePistol,ammo9mmBulletBall,ammo44MagnumBulletBall" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="gunHandgunT1Pistol" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="gunHandgunT2Magnum44,ammo44MagnumBulletHP,modGunTriggerGroupSemi" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,6" value="1" tags="gunHandgunT3DesertVulture,ammo9mmBulletHP,modGunLaserSight" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="5,6" value="1" tags="ammo9mmBulletAP,ammo44MagnumBulletAP" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="6" value="1" tags="ammoBundle9mmBulletBall,ammoBundle9mmBulletHP,ammoBundle9mmBulletAP,ammoBundle44MagnumBulletBall,ammoBundle44MagnumBulletHP,ammoBundle44MagnumBulletAP" />
+				<passive_effect name="CraftingTier" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="gunHandgunT0PipePistol,gunHandgunT1Pistol,gunHandgunT2Magnum44,gunHandgunT3DesertVulture" />
+				<passive_effect name="DegradationPerUse" operation="perc_add" level="2,3,4,5,6" value="-.05,-.10,-.15,-.20,-.25" tags="handgunSkill" />
+				<effect_description level="1" desc_key="fpGunslingerRank1Desc" long_desc_key="fpGunslingerRank1LongDesc" />
+				<effect_description level="2" desc_key="fpGunslingerRank2Desc" long_desc_key="fpGunslingerRank2LongDesc" />
+				<effect_description level="3" desc_key="fpGunslingerRank3Desc" long_desc_key="fpGunslingerRank3LongDesc" />
+				<effect_description level="4" desc_key="fpGunslingerRank4Desc" long_desc_key="fpGunslingerRank4LongDesc" />
+				<effect_description level="5" desc_key="fpGunslingerRank5Desc" long_desc_key="fpGunslingerRank5LongDesc" />
+				<effect_description level="6" desc_key="fpGunslingerRank6Desc" long_desc_key="fpGunslingerRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpSmg" max_level="6" parent="attCrafting" name_key="fpSmgName" desc_key="fpSmgDesc" long_desc_key="fpSmgLongDesc" icon="fp_profession_smg">
+			<display_entry item="fpBonus_fpSmg_1" has_quality="false" unlock_level="1" />
+			<display_entry item="gunHandgunT3SMG5" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpSmg_2" has_quality="false" unlock_level="2" />
+			<display_entry item="modGunRetractingStock" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpSmg_3" has_quality="false" unlock_level="3" />
+			<display_entry item="modGunMagazineExtender" has_quality="false" unlock_level="3" />
+			<display_entry item="modGunTriggerGroupBurst3" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpSmg_4" has_quality="false" unlock_level="4" />
+			<display_entry item="modGunForegrip" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpSmg_5" has_quality="false" unlock_level="5" />
+			<display_entry item="modGunDrumMagazineExtender" has_quality="false" unlock_level="5" />
+			<display_entry item="modGunTriggerGroupAutomatic" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpSmg_6" has_quality="false" unlock_level="6" />
+			<display_entry item="modArmorBandolier" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,6" value="1" tags="gunHandgunT3SMG5" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="modGunRetractingStock" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="modGunMagazineExtender,modGunTriggerGroupBurst3" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,6" value="1" tags="modGunForegrip" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="5,6" value="1" tags="modGunDrumMagazineExtender,modGunTriggerGroupAutomatic" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="6" value="1" tags="modArmorBandolier" />
+				<passive_effect name="CraftingTier" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="gunHandgunT3SMG5" />
+				<passive_effect name="DegradationPerUse" operation="perc_add" level="2,3,4,5,6" value="-.08,-.16,-.24,-.32,-.40" tags="9mmGun" />
+				<passive_effect name="ReloadSpeedMultiplier" operation="perc_add" level="2,3,4,5,6" value=".05,.10,.15,.20,.25" tags="9mmGun" />
+				<effect_description level="1" desc_key="fpSmgRank1Desc" long_desc_key="fpSmgRank1LongDesc" />
+				<effect_description level="2" desc_key="fpSmgRank2Desc" long_desc_key="fpSmgRank2LongDesc" />
+				<effect_description level="3" desc_key="fpSmgRank3Desc" long_desc_key="fpSmgRank3LongDesc" />
+				<effect_description level="4" desc_key="fpSmgRank4Desc" long_desc_key="fpSmgRank4LongDesc" />
+				<effect_description level="5" desc_key="fpSmgRank5Desc" long_desc_key="fpSmgRank5LongDesc" />
+				<effect_description level="6" desc_key="fpSmgRank6Desc" long_desc_key="fpSmgRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpRifleman" max_level="6" parent="attCrafting" name_key="fpRiflemanName" desc_key="fpRiflemanDesc" long_desc_key="fpRiflemanLongDesc" icon="fp_profession_rifleman">
+			<display_entry item="fpBonus_fpRifleman_1" has_quality="false" unlock_level="1" />
+			<display_entry item="gunMGT0PipeMachineGun" has_quality="false" unlock_level="1" />
+			<display_entry item="ammo762mmBulletBall" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpRifleman_2" has_quality="false" unlock_level="2" />
+			<display_entry item="gunMGT1AK47" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpRifleman_3" has_quality="false" unlock_level="3" />
+			<display_entry item="ammo762mmBulletHP" has_quality="false" unlock_level="3" />
+			<display_entry item="modGunMuzzleBrake" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpRifleman_4" has_quality="false" unlock_level="4" />
+			<display_entry item="gunMGT2TacticalAR" has_quality="false" unlock_level="4" />
+			<display_entry item="modGunBarrelExtender" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpRifleman_5" has_quality="false" unlock_level="5" />
+			<display_entry item="ammo762mmBulletAP" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpRifleman_6" has_quality="false" unlock_level="6" />
+			<display_entry item="gunMGT3M60" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundle762mmBulletBall" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundle762mmBulletHP" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundle762mmBulletAP" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,6" value="1" tags="gunMGT0PipeMachineGun,ammo762mmBulletBall" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="gunMGT1AK47" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="ammo762mmBulletHP,modGunMuzzleBrake" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,6" value="1" tags="gunMGT2TacticalAR,modGunBarrelExtender" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="5,6" value="1" tags="ammo762mmBulletAP" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="6" value="1" tags="gunMGT3M60,ammoBundle762mmBulletBall,ammoBundle762mmBulletHP,ammoBundle762mmBulletAP" />
+				<passive_effect name="CraftingTier" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="gunMGT0PipeMachineGun,gunMGT1AK47,gunMGT2TacticalAR,gunMGT3M60" />
+				<passive_effect name="DegradationPerUse" operation="perc_add" level="2,3,4,5,6" value="-.05,-.10,-.15,-.20,-.25" tags="machinegunSkill" />
+				<effect_description level="1" desc_key="fpRiflemanRank1Desc" long_desc_key="fpRiflemanRank1LongDesc" />
+				<effect_description level="2" desc_key="fpRiflemanRank2Desc" long_desc_key="fpRiflemanRank2LongDesc" />
+				<effect_description level="3" desc_key="fpRiflemanRank3Desc" long_desc_key="fpRiflemanRank3LongDesc" />
+				<effect_description level="4" desc_key="fpRiflemanRank4Desc" long_desc_key="fpRiflemanRank4LongDesc" />
+				<effect_description level="5" desc_key="fpRiflemanRank5Desc" long_desc_key="fpRiflemanRank5LongDesc" />
+				<effect_description level="6" desc_key="fpRiflemanRank6Desc" long_desc_key="fpRiflemanRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpSharpshooter" max_level="6" parent="attCrafting" name_key="fpSharpshooterName" desc_key="fpSharpshooterDesc" long_desc_key="fpSharpshooterLongDesc" icon="fp_profession_sharpshooter">
+			<display_entry item="fpBonus_fpSharpshooter_1" has_quality="false" unlock_level="1" />
+			<display_entry item="gunRifleT0PipeRifle" has_quality="false" unlock_level="1" />
+			<display_entry item="ammo762mmBulletBall" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpSharpshooter_2" has_quality="false" unlock_level="2" />
+			<display_entry item="gunRifleT1HuntingRifle" has_quality="false" unlock_level="2" />
+			<display_entry item="modGunScopeSmall" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpSharpshooter_3" has_quality="false" unlock_level="3" />
+			<display_entry item="ammo762mmBulletHP" has_quality="false" unlock_level="3" />
+			<display_entry item="modGunScopeMedium" has_quality="false" unlock_level="3" />
+			<display_entry item="modGunBipod" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpSharpshooter_4" has_quality="false" unlock_level="4" />
+			<display_entry item="gunRifleT2LeverActionRifle" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpSharpshooter_5" has_quality="false" unlock_level="5" />
+			<display_entry item="ammo762mmBulletAP" has_quality="false" unlock_level="5" />
+			<display_entry item="modGunScopeLarge" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpSharpshooter_6" has_quality="false" unlock_level="6" />
+			<display_entry item="gunRifleT3SniperRifle" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundle762mmBulletBall" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundle762mmBulletHP" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundle762mmBulletAP" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,6" value="1" tags="gunRifleT0PipeRifle,ammo762mmBulletBall" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="gunRifleT1HuntingRifle,modGunScopeSmall" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="ammo762mmBulletHP,modGunScopeMedium,modGunBipod" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,6" value="1" tags="gunRifleT2LeverActionRifle" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="5,6" value="1" tags="ammo762mmBulletAP,modGunScopeLarge" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="6" value="1" tags="gunRifleT3SniperRifle,ammoBundle762mmBulletBall,ammoBundle762mmBulletHP,ammoBundle762mmBulletAP" />
+				<passive_effect name="CraftingTier" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="gunRifleT0PipeRifle,gunRifleT1HuntingRifle,gunRifleT2LeverActionRifle,gunRifleT3SniperRifle" />
+				<passive_effect name="DegradationPerUse" operation="perc_add" level="2,3,4,5,6" value="-.05,-.10,-.15,-.20,-.25" tags="rifleSkill" />
+				<effect_description level="1" desc_key="fpSharpshooterRank1Desc" long_desc_key="fpSharpshooterRank1LongDesc" />
+				<effect_description level="2" desc_key="fpSharpshooterRank2Desc" long_desc_key="fpSharpshooterRank2LongDesc" />
+				<effect_description level="3" desc_key="fpSharpshooterRank3Desc" long_desc_key="fpSharpshooterRank3LongDesc" />
+				<effect_description level="4" desc_key="fpSharpshooterRank4Desc" long_desc_key="fpSharpshooterRank4LongDesc" />
+				<effect_description level="5" desc_key="fpSharpshooterRank5Desc" long_desc_key="fpSharpshooterRank5LongDesc" />
+				<effect_description level="6" desc_key="fpSharpshooterRank6Desc" long_desc_key="fpSharpshooterRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpHunter" max_level="6" parent="attCrafting" name_key="fpHunterName" desc_key="fpHunterDesc" long_desc_key="fpHunterLongDesc" icon="fp_profession_hunter">
+			<display_entry item="fpBonus_fpHunter_1" has_quality="false" unlock_level="1" />
+			<display_entry item="gunBowT0PrimitiveBow" has_quality="false" unlock_level="1" />
+			<display_entry item="ammoArrowStone" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpHunter_2" has_quality="false" unlock_level="2" />
+			<display_entry item="gunBowT1WoodenBow" has_quality="false" unlock_level="2" />
+			<display_entry item="ammoArrowIron" has_quality="false" unlock_level="2" />
+			<display_entry item="modGunBowArrowRest" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpHunter_3" has_quality="false" unlock_level="3" />
+			<display_entry item="ammoArrowFlaming" has_quality="false" unlock_level="3" />
+			<display_entry item="modGunBowPolymerString" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpHunter_4" has_quality="false" unlock_level="4" />
+			<display_entry item="ammoArrowSteelAP" has_quality="false" unlock_level="4" />
+			<display_entry item="ammoBundleArrowIron" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpHunter_5" has_quality="false" unlock_level="5" />
+			<display_entry item="gunBowT3CompoundBow" has_quality="false" unlock_level="5" />
+			<display_entry item="ammoArrowExploding" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpHunter_6" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundleArrowStone" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundleArrowSteelAP" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundleArrowFlaming" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundleArrowExploding" has_quality="false" unlock_level="6" />
+			<display_entry item="modGunMeleeTheHunter" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,6" value="1" tags="gunBowT0PrimitiveBow,ammoArrowStone" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="gunBowT1WoodenBow,ammoArrowIron,modGunBowArrowRest" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="ammoArrowFlaming,modGunBowPolymerString" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,6" value="1" tags="ammoArrowSteelAP,ammoBundleArrowIron" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="5,6" value="1" tags="gunBowT3CompoundBow,ammoArrowExploding" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="6" value="1" tags="ammoBundleArrowStone,ammoBundleArrowSteelAP,ammoBundleArrowFlaming,ammoBundleArrowExploding,modGunMeleeTheHunter" />
+				<passive_effect name="CraftingTier" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="gunBowT0PrimitiveBow,gunBowT1WoodenBow,gunBowT3CompoundBow" />
+				<passive_effect name="DegradationPerUse" operation="perc_add" level="2,3,4,5,6" value="-.05,-.10,-.15,-.20,-.25" tags="bowSkill" />
+				<effect_description level="1" desc_key="fpHunterRank1Desc" long_desc_key="fpHunterRank1LongDesc" />
+				<effect_description level="2" desc_key="fpHunterRank2Desc" long_desc_key="fpHunterRank2LongDesc" />
+				<effect_description level="3" desc_key="fpHunterRank3Desc" long_desc_key="fpHunterRank3LongDesc" />
+				<effect_description level="4" desc_key="fpHunterRank4Desc" long_desc_key="fpHunterRank4LongDesc" />
+				<effect_description level="5" desc_key="fpHunterRank5Desc" long_desc_key="fpHunterRank5LongDesc" />
+				<effect_description level="6" desc_key="fpHunterRank6Desc" long_desc_key="fpHunterRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpCrossbowman" max_level="6" parent="attCrafting" name_key="fpCrossbowmanName" desc_key="fpCrossbowmanDesc" long_desc_key="fpCrossbowmanLongDesc" icon="fp_profession_crossbow">
+			<display_entry item="fpBonus_fpCrossbowman_1" has_quality="false" unlock_level="1" />
+			<display_entry item="ammoCrossbowBoltStone" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpCrossbowman_2" has_quality="false" unlock_level="2" />
+			<display_entry item="gunBowT1IronCrossbow" has_quality="false" unlock_level="2" />
+			<display_entry item="ammoCrossbowBoltIron" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpCrossbowman_3" has_quality="false" unlock_level="3" />
+			<display_entry item="ammoCrossbowBoltFlaming" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpCrossbowman_4" has_quality="false" unlock_level="4" />
+			<display_entry item="ammoCrossbowBoltSteelAP" has_quality="false" unlock_level="4" />
+			<display_entry item="ammoBundleCrossbowBoltIron" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpCrossbowman_5" has_quality="false" unlock_level="5" />
+			<display_entry item="gunBowT3CompoundCrossbow" has_quality="false" unlock_level="5" />
+			<display_entry item="ammoCrossbowBoltExploding" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpCrossbowman_6" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundleCrossbowBoltStone" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundleCrossbowBoltSteelAP" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundleCrossbowBoltFlaming" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundleCrossbowBoltExploding" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,6" value="1" tags="ammoCrossbowBoltStone" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="gunBowT1IronCrossbow,ammoCrossbowBoltIron" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="ammoCrossbowBoltFlaming" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,6" value="1" tags="ammoCrossbowBoltSteelAP,ammoBundleCrossbowBoltIron" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="5,6" value="1" tags="gunBowT3CompoundCrossbow,ammoCrossbowBoltExploding" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="6" value="1" tags="ammoBundleCrossbowBoltStone,ammoBundleCrossbowBoltSteelAP,ammoBundleCrossbowBoltFlaming,ammoBundleCrossbowBoltExploding" />
+				<passive_effect name="CraftingTier" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="gunBowT1IronCrossbow,gunBowT3CompoundCrossbow" />
+				<passive_effect name="DegradationPerUse" operation="perc_add" level="2,3,4,5,6" value="-.05,-.10,-.15,-.20,-.25" tags="crossbow" />
+				<effect_description level="1" desc_key="fpCrossbowmanRank1Desc" long_desc_key="fpCrossbowmanRank1LongDesc" />
+				<effect_description level="2" desc_key="fpCrossbowmanRank2Desc" long_desc_key="fpCrossbowmanRank2LongDesc" />
+				<effect_description level="3" desc_key="fpCrossbowmanRank3Desc" long_desc_key="fpCrossbowmanRank3LongDesc" />
+				<effect_description level="4" desc_key="fpCrossbowmanRank4Desc" long_desc_key="fpCrossbowmanRank4LongDesc" />
+				<effect_description level="5" desc_key="fpCrossbowmanRank5Desc" long_desc_key="fpCrossbowmanRank5LongDesc" />
+				<effect_description level="6" desc_key="fpCrossbowmanRank6Desc" long_desc_key="fpCrossbowmanRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpShotgunner" max_level="6" parent="attCrafting" name_key="fpShotgunnerName" desc_key="fpShotgunnerDesc" long_desc_key="fpShotgunnerLongDesc" icon="fp_profession_shotgunner">
+			<display_entry item="fpBonus_fpShotgunner_1" has_quality="false" unlock_level="1" />
+			<display_entry item="gunShotgunT0PipeShotgun" has_quality="false" unlock_level="1" />
+			<display_entry item="ammoShotgunShell" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpShotgunner_2" has_quality="false" unlock_level="2" />
+			<display_entry item="gunShotgunT1DoubleBarrel" has_quality="false" unlock_level="2" />
+			<display_entry item="modShotgunSawedOffBarrel" has_quality="false" unlock_level="2" />
+			<display_entry item="modGunChoke" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpShotgunner_3" has_quality="false" unlock_level="3" />
+			<display_entry item="ammoShotgunSlug" has_quality="false" unlock_level="3" />
+			<display_entry item="modGunDuckbill" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpShotgunner_4" has_quality="false" unlock_level="4" />
+			<display_entry item="gunShotgunT2PumpShotgun" has_quality="false" unlock_level="4" />
+			<display_entry item="modGunShotgunTubeExtenderMagazine" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpShotgunner_5" has_quality="false" unlock_level="5" />
+			<display_entry item="ammoShotgunBreachingSlug" has_quality="false" unlock_level="5" />
+			<display_entry item="modGunCrippleEm" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpShotgunner_6" has_quality="false" unlock_level="6" />
+			<display_entry item="gunShotgunT3AutoShotgun" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundleShotgunShell" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundleShotgunSlug" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundleShotgunBreachingSlug" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,6" value="1" tags="gunShotgunT0PipeShotgun,ammoShotgunShell" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="gunShotgunT1DoubleBarrel,modShotgunSawedOffBarrel,modGunChoke" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="ammoShotgunSlug,modGunDuckbill" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,6" value="1" tags="gunShotgunT2PumpShotgun,modGunShotgunTubeExtenderMagazine" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="5,6" value="1" tags="ammoShotgunBreachingSlug,modGunCrippleEm" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="6" value="1" tags="gunShotgunT3AutoShotgun,ammoBundleShotgunShell,ammoBundleShotgunSlug,ammoBundleShotgunBreachingSlug" />
+				<passive_effect name="CraftingTier" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="gunShotgunT0PipeShotgun,gunShotgunT1DoubleBarrel,gunShotgunT2PumpShotgun,gunShotgunT3AutoShotgun" />
+				<passive_effect name="DegradationPerUse" operation="perc_add" level="2,3,4,5,6" value="-.05,-.10,-.15,-.20,-.25" tags="shotgunSkill" />
+				<effect_description level="1" desc_key="fpShotgunnerRank1Desc" long_desc_key="fpShotgunnerRank1LongDesc" />
+				<effect_description level="2" desc_key="fpShotgunnerRank2Desc" long_desc_key="fpShotgunnerRank2LongDesc" />
+				<effect_description level="3" desc_key="fpShotgunnerRank3Desc" long_desc_key="fpShotgunnerRank3LongDesc" />
+				<effect_description level="4" desc_key="fpShotgunnerRank4Desc" long_desc_key="fpShotgunnerRank4LongDesc" />
+				<effect_description level="5" desc_key="fpShotgunnerRank5Desc" long_desc_key="fpShotgunnerRank5LongDesc" />
+				<effect_description level="6" desc_key="fpShotgunnerRank6Desc" long_desc_key="fpShotgunnerRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpAssassin" max_level="6" parent="attCrafting" name_key="fpAssassinName" desc_key="fpAssassinDesc" long_desc_key="fpAssassinLongDesc" icon="fp_profession_assassin">
+			<display_entry item="fpBonus_fpAssassin_1" has_quality="false" unlock_level="1" />
+			<display_entry item="meleeWpnBladeT0BoneKnife" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpAssassin_2" has_quality="false" unlock_level="2" />
+			<display_entry item="meleeWpnBladeT1HuntingKnife" has_quality="false" unlock_level="2" />
+			<display_entry item="modMeleeSerratedBlade" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpAssassin_3" has_quality="false" unlock_level="3" />
+			<display_entry item="modMeleeTemperedBlade" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpAssassin_4" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpAssassin_5" has_quality="false" unlock_level="5" />
+			<display_entry item="meleeWpnBladeT3Machete" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpAssassin_6" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,6" value="1" tags="meleeWpnBladeT0BoneKnife" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="meleeWpnBladeT1HuntingKnife,modMeleeSerratedBlade" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="modMeleeTemperedBlade" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="5,6" value="1" tags="meleeWpnBladeT3Machete" />
+				<passive_effect name="CraftingTier" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="meleeWpnBladeT0BoneKnife,meleeWpnBladeT1HuntingKnife,meleeWpnBladeT3Machete" />
+				<passive_effect name="DegradationPerUse" operation="perc_add" level="2,3,4,5,6" value="-.05,-.10,-.15,-.20,-.25" tags="bladeSkill" />
+				<effect_description level="1" desc_key="fpAssassinRank1Desc" long_desc_key="fpAssassinRank1LongDesc" />
+				<effect_description level="2" desc_key="fpAssassinRank2Desc" long_desc_key="fpAssassinRank2LongDesc" />
+				<effect_description level="3" desc_key="fpAssassinRank3Desc" long_desc_key="fpAssassinRank3LongDesc" />
+				<effect_description level="4" desc_key="fpAssassinRank4Desc" long_desc_key="fpAssassinRank4LongDesc" />
+				<effect_description level="5" desc_key="fpAssassinRank5Desc" long_desc_key="fpAssassinRank5LongDesc" />
+				<effect_description level="6" desc_key="fpAssassinRank6Desc" long_desc_key="fpAssassinRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpBrawler" max_level="6" parent="attCrafting" name_key="fpBrawlerName" desc_key="fpBrawlerDesc" long_desc_key="fpBrawlerLongDesc" icon="fp_profession_brawler">
+			<display_entry item="fpBonus_fpBrawler_1" has_quality="false" unlock_level="1" />
+			<display_entry item="meleeWpnKnucklesT0LeatherKnuckles" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpBrawler_2" has_quality="false" unlock_level="2" />
+			<display_entry item="meleeWpnKnucklesT1IronKnuckles" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpBrawler_3" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpBrawler_4" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpBrawler_5" has_quality="false" unlock_level="5" />
+			<display_entry item="meleeWpnKnucklesT3SteelKnuckles" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpBrawler_6" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,6" value="1" tags="meleeWpnKnucklesT0LeatherKnuckles" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="meleeWpnKnucklesT1IronKnuckles" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="5,6" value="1" tags="meleeWpnKnucklesT3SteelKnuckles" />
+				<passive_effect name="CraftingTier" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="meleeWpnKnucklesT0LeatherKnuckles,meleeWpnKnucklesT1IronKnuckles,meleeWpnKnucklesT3SteelKnuckles" />
+				<passive_effect name="DegradationPerUse" operation="perc_add" level="2,3,4,5,6" value="-.05,-.10,-.15,-.20,-.25" tags="knuckleSkill" />
+				<effect_description level="1" desc_key="fpBrawlerRank1Desc" long_desc_key="fpBrawlerRank1LongDesc" />
+				<effect_description level="2" desc_key="fpBrawlerRank2Desc" long_desc_key="fpBrawlerRank2LongDesc" />
+				<effect_description level="3" desc_key="fpBrawlerRank3Desc" long_desc_key="fpBrawlerRank3LongDesc" />
+				<effect_description level="4" desc_key="fpBrawlerRank4Desc" long_desc_key="fpBrawlerRank4LongDesc" />
+				<effect_description level="5" desc_key="fpBrawlerRank5Desc" long_desc_key="fpBrawlerRank5LongDesc" />
+				<effect_description level="6" desc_key="fpBrawlerRank6Desc" long_desc_key="fpBrawlerRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpCrusher" max_level="6" parent="attCrafting" name_key="fpCrusherName" desc_key="fpCrusherDesc" long_desc_key="fpCrusherLongDesc" icon="fp_profession_crusher">
+			<display_entry item="fpBonus_fpCrusher_1" has_quality="false" unlock_level="1" />
+			<display_entry item="meleeWpnSledgeT0StoneSledgehammer" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpCrusher_2" has_quality="false" unlock_level="2" />
+			<display_entry item="meleeWpnSledgeT1IronSledgehammer" has_quality="false" unlock_level="2" />
+			<display_entry item="modMeleeWeightedHead" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpCrusher_3" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpCrusher_4" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpCrusher_5" has_quality="false" unlock_level="5" />
+			<display_entry item="meleeWpnSledgeT3SteelSledgehammer" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpCrusher_6" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,6" value="1" tags="meleeWpnSledgeT0StoneSledgehammer" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="meleeWpnSledgeT1IronSledgehammer,modMeleeWeightedHead" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="5,6" value="1" tags="meleeWpnSledgeT3SteelSledgehammer" />
+				<passive_effect name="CraftingTier" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="meleeWpnSledgeT0StoneSledgehammer,meleeWpnSledgeT1IronSledgehammer,meleeWpnSledgeT3SteelSledgehammer" />
+				<passive_effect name="DegradationPerUse" operation="perc_add" level="2,3,4,5,6" value="-.05,-.10,-.15,-.20,-.25" tags="sledgeSkill" />
+				<effect_description level="1" desc_key="fpCrusherRank1Desc" long_desc_key="fpCrusherRank1LongDesc" />
+				<effect_description level="2" desc_key="fpCrusherRank2Desc" long_desc_key="fpCrusherRank2LongDesc" />
+				<effect_description level="3" desc_key="fpCrusherRank3Desc" long_desc_key="fpCrusherRank3LongDesc" />
+				<effect_description level="4" desc_key="fpCrusherRank4Desc" long_desc_key="fpCrusherRank4LongDesc" />
+				<effect_description level="5" desc_key="fpCrusherRank5Desc" long_desc_key="fpCrusherRank5LongDesc" />
+				<effect_description level="6" desc_key="fpCrusherRank6Desc" long_desc_key="fpCrusherRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpClubs" max_level="6" parent="attCrafting" name_key="fpClubsName" desc_key="fpClubsDesc" long_desc_key="fpClubsLongDesc" icon="fp_profession_clubs">
+			<display_entry item="fpBonus_fpClubs_1" has_quality="false" unlock_level="1" />
+			<display_entry item="meleeWpnClubT0WoodenClub" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpClubs_2" has_quality="false" unlock_level="2" />
+			<display_entry item="meleeWpnClubT1BaseballBat" has_quality="false" unlock_level="2" />
+			<display_entry item="modMeleeClubBarbedWire" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpClubs_3" has_quality="false" unlock_level="3" />
+			<display_entry item="modMeleeClubMetalSpikes" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpClubs_4" has_quality="false" unlock_level="4" />
+			<display_entry item="modMeleeClubMetalChain" has_quality="false" unlock_level="4" />
+			<display_entry item="modMeleeClubBurningShaft" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpClubs_5" has_quality="false" unlock_level="5" />
+			<display_entry item="meleeWpnClubT3SteelClub" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpClubs_6" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,6" value="1" tags="meleeWpnClubT0WoodenClub" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="meleeWpnClubT1BaseballBat,modMeleeClubBarbedWire" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="modMeleeClubMetalSpikes" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,6" value="1" tags="modMeleeClubMetalChain,modMeleeClubBurningShaft" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="5,6" value="1" tags="meleeWpnClubT3SteelClub" />
+				<passive_effect name="CraftingTier" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="meleeWpnClubT0WoodenClub,meleeWpnClubT1BaseballBat,meleeWpnClubT3SteelClub" />
+				<passive_effect name="DegradationPerUse" operation="perc_add" level="2,3,4,5,6" value="-.05,-.10,-.15,-.20,-.25" tags="clubSkill" />
+				<effect_description level="1" desc_key="fpClubsRank1Desc" long_desc_key="fpClubsRank1LongDesc" />
+				<effect_description level="2" desc_key="fpClubsRank2Desc" long_desc_key="fpClubsRank2LongDesc" />
+				<effect_description level="3" desc_key="fpClubsRank3Desc" long_desc_key="fpClubsRank3LongDesc" />
+				<effect_description level="4" desc_key="fpClubsRank4Desc" long_desc_key="fpClubsRank4LongDesc" />
+				<effect_description level="5" desc_key="fpClubsRank5Desc" long_desc_key="fpClubsRank5LongDesc" />
+				<effect_description level="6" desc_key="fpClubsRank6Desc" long_desc_key="fpClubsRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpSpearman" max_level="6" parent="attCrafting" name_key="fpSpearmanName" desc_key="fpSpearmanDesc" long_desc_key="fpSpearmanLongDesc" icon="fp_profession_spearman">
+			<display_entry item="fpBonus_fpSpearman_1" has_quality="false" unlock_level="1" />
+			<display_entry item="meleeWpnSpearT0StoneSpear" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpSpearman_2" has_quality="false" unlock_level="2" />
+			<display_entry item="meleeWpnSpearT1IronSpear" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpSpearman_3" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpSpearman_4" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpSpearman_5" has_quality="false" unlock_level="5" />
+			<display_entry item="meleeWpnSpearT3SteelSpear" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpSpearman_6" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,6" value="1" tags="meleeWpnSpearT0StoneSpear" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="meleeWpnSpearT1IronSpear" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="5,6" value="1" tags="meleeWpnSpearT3SteelSpear" />
+				<passive_effect name="CraftingTier" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="meleeWpnSpearT0StoneSpear,meleeWpnSpearT1IronSpear,meleeWpnSpearT3SteelSpear" />
+				<passive_effect name="DegradationPerUse" operation="perc_add" level="2,3,4,5,6" value="-.05,-.10,-.15,-.20,-.25" tags="spearSkill" />
+				<effect_description level="1" desc_key="fpSpearmanRank1Desc" long_desc_key="fpSpearmanRank1LongDesc" />
+				<effect_description level="2" desc_key="fpSpearmanRank2Desc" long_desc_key="fpSpearmanRank2LongDesc" />
+				<effect_description level="3" desc_key="fpSpearmanRank3Desc" long_desc_key="fpSpearmanRank3LongDesc" />
+				<effect_description level="4" desc_key="fpSpearmanRank4Desc" long_desc_key="fpSpearmanRank4LongDesc" />
+				<effect_description level="5" desc_key="fpSpearmanRank5Desc" long_desc_key="fpSpearmanRank5LongDesc" />
+				<effect_description level="6" desc_key="fpSpearmanRank6Desc" long_desc_key="fpSpearmanRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpBaton" max_level="6" parent="attCrafting" name_key="fpBatonName" desc_key="fpBatonDesc" long_desc_key="fpBatonLongDesc" icon="fp_profession_baton">
+			<display_entry item="fpBonus_fpBaton_1" has_quality="false" unlock_level="1" />
+			<display_entry item="meleeWpnBatonT0PipeBaton" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpBaton_2" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpBaton_3" has_quality="false" unlock_level="3" />
+			<display_entry item="meleeWpnBatonT2StunBaton" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpBaton_4" has_quality="false" unlock_level="4" />
+			<display_entry item="modMeleeStunBatonRepulsor" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpBaton_5" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpBaton_6" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,6" value="1" tags="meleeWpnBatonT0PipeBaton" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="meleeWpnBatonT2StunBaton" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,6" value="1" tags="modMeleeStunBatonRepulsor" />
+				<passive_effect name="CraftingTier" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="meleeWpnBatonT0PipeBaton,meleeWpnBatonT2StunBaton" />
+				<passive_effect name="DegradationPerUse" operation="perc_add" level="2,3,4,5,6" value="-.05,-.10,-.15,-.20,-.25" tags="batonJunkie" />
+				<effect_description level="1" desc_key="fpBatonRank1Desc" long_desc_key="fpBatonRank1LongDesc" />
+				<effect_description level="2" desc_key="fpBatonRank2Desc" long_desc_key="fpBatonRank2LongDesc" />
+				<effect_description level="3" desc_key="fpBatonRank3Desc" long_desc_key="fpBatonRank3LongDesc" />
+				<effect_description level="4" desc_key="fpBatonRank4Desc" long_desc_key="fpBatonRank4LongDesc" />
+				<effect_description level="5" desc_key="fpBatonRank5Desc" long_desc_key="fpBatonRank5LongDesc" />
+				<effect_description level="6" desc_key="fpBatonRank6Desc" long_desc_key="fpBatonRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpLooter" max_level="6" parent="attCrafting" name_key="fpLooterName" desc_key="fpLooterDesc" long_desc_key="fpLooterLongDesc" icon="fp_profession_looter">
+			<display_entry item="fpBonus_fpLooter_1" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpLooter_2" has_quality="false" unlock_level="2" />
+			<display_entry item="modArmorStoragePocket" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpLooter_3" has_quality="false" unlock_level="3" />
+			<display_entry item="modArmorDoubleStoragePocket" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpLooter_4" has_quality="false" unlock_level="4" />
+			<display_entry item="modArmorTreasureHunter" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpLooter_5" has_quality="false" unlock_level="5" />
+			<display_entry item="modArmorTripleStoragePocket" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpLooter_6" has_quality="false" unlock_level="6" />
+			<display_entry item="modArmorQuadStoragePocket" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="modArmorStoragePocket" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="modArmorDoubleStoragePocket" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,6" value="1" tags="modArmorTreasureHunter" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="5,6" value="1" tags="modArmorTripleStoragePocket" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="6" value="1" tags="modArmorQuadStoragePocket" />
+				<passive_effect name="LootStage" operation="base_add" level="2,3,4,5,6" value="3,6,10,15,21" />
+				<passive_effect name="ScavengingTime" operation="perc_add" level="2,3,4,5,6" value="-.05,-.10,-.15,-.20,-.25" />
+				<effect_description level="1" desc_key="fpLooterRank1Desc" long_desc_key="fpLooterRank1LongDesc" />
+				<effect_description level="2" desc_key="fpLooterRank2Desc" long_desc_key="fpLooterRank2LongDesc" />
+				<effect_description level="3" desc_key="fpLooterRank3Desc" long_desc_key="fpLooterRank3LongDesc" />
+				<effect_description level="4" desc_key="fpLooterRank4Desc" long_desc_key="fpLooterRank4LongDesc" />
+				<effect_description level="5" desc_key="fpLooterRank5Desc" long_desc_key="fpLooterRank5LongDesc" />
+				<effect_description level="6" desc_key="fpLooterRank6Desc" long_desc_key="fpLooterRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpLightArmor" max_level="6" parent="attCrafting" name_key="fpLightArmorName" desc_key="fpLightArmorDesc" long_desc_key="fpLightArmorLongDesc" icon="fp_profession_light_armor">
+			<display_entry item="fpBonus_fpLightArmor_1" has_quality="false" unlock_level="1" />
+			<display_entry item="armorPrimitiveMaster" has_quality="false" unlock_level="1" />
+			<display_entry item="armorPrimitiveHelmet" has_quality="false" unlock_level="1" />
+			<display_entry item="armorPrimitiveOutfit" has_quality="false" unlock_level="1" />
+			<display_entry item="armorPrimitiveGloves" has_quality="false" unlock_level="1" />
+			<display_entry item="armorPrimitiveBoots" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpLightArmor_2" has_quality="false" unlock_level="2" />
+			<display_entry item="armorLightMaster" has_quality="false" unlock_level="2" />
+			<display_entry item="armorLumberjackHelmet" has_quality="false" unlock_level="2" />
+			<display_entry item="armorLumberjackOutfit" has_quality="false" unlock_level="2" />
+			<display_entry item="armorLumberjackGloves" has_quality="false" unlock_level="2" />
+			<display_entry item="armorLumberjackBoots" has_quality="false" unlock_level="2" />
+			<display_entry item="armorPreacherHelmet" has_quality="false" unlock_level="2" />
+			<display_entry item="armorPreacherOutfit" has_quality="false" unlock_level="2" />
+			<display_entry item="armorPreacherGloves" has_quality="false" unlock_level="2" />
+			<display_entry item="armorPreacherBoots" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpLightArmor_3" has_quality="false" unlock_level="3" />
+			<display_entry item="armorRogueHelmet" has_quality="false" unlock_level="3" />
+			<display_entry item="armorRogueOutfit" has_quality="false" unlock_level="3" />
+			<display_entry item="armorRogueGloves" has_quality="false" unlock_level="3" />
+			<display_entry item="armorRogueBoots" has_quality="false" unlock_level="3" />
+			<display_entry item="armorAthleticHelmet" has_quality="false" unlock_level="3" />
+			<display_entry item="armorAthleticOutfit" has_quality="false" unlock_level="3" />
+			<display_entry item="armorAthleticGloves" has_quality="false" unlock_level="3" />
+			<display_entry item="armorAthleticBoots" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpLightArmor_4" has_quality="false" unlock_level="4" />
+			<display_entry item="armorEnforcerHelmet" has_quality="false" unlock_level="4" />
+			<display_entry item="armorEnforcerOutfit" has_quality="false" unlock_level="4" />
+			<display_entry item="armorEnforcerGloves" has_quality="false" unlock_level="4" />
+			<display_entry item="armorEnforcerBoots" has_quality="false" unlock_level="4" />
+			<display_entry item="modArmorPlatingBasic" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpLightArmor_5" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpLightArmor_6" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,6" value="1" tags="armorPrimitiveMaster,armorPrimitiveHelmet,armorPrimitiveOutfit,armorPrimitiveGloves,armorPrimitiveBoots" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="armorLightMaster,armorLumberjackHelmet,armorLumberjackOutfit,armorLumberjackGloves,armorLumberjackBoots,armorPreacherHelmet,armorPreacherOutfit,armorPreacherGloves,armorPreacherBoots" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="armorRogueHelmet,armorRogueOutfit,armorRogueGloves,armorRogueBoots,armorAthleticHelmet,armorAthleticOutfit,armorAthleticGloves,armorAthleticBoots" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,6" value="1" tags="armorEnforcerHelmet,armorEnforcerOutfit,armorEnforcerGloves,armorEnforcerBoots,modArmorPlatingBasic" />
+				<passive_effect name="CraftingTier" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="armorPrimitiveMaster,armorLightMaster,armorLumberjackHelmet,armorLumberjackOutfit,armorLumberjackGloves,armorLumberjackBoots,armorPreacherHelmet,armorPreacherOutfit,armorPreacherGloves,armorPreacherBoots,armorRogueHelmet,armorRogueOutfit,armorRogueGloves,armorRogueBoots,armorAthleticHelmet,armorAthleticOutfit,armorAthleticGloves,armorAthleticBoots,armorEnforcerHelmet,armorEnforcerOutfit,armorEnforcerGloves,armorEnforcerBoots" />
+				<passive_effect name="PhysicalDamageResist" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="lightArmor" />
+				<passive_effect name="DegradationPerUse" operation="perc_add" level="2,3,4,5,6" value="-.04,-.08,-.12,-.16,-.20" tags="lightArmor" />
+				<effect_description level="1" desc_key="fpLightArmorRank1Desc" long_desc_key="fpLightArmorRank1LongDesc" />
+				<effect_description level="2" desc_key="fpLightArmorRank2Desc" long_desc_key="fpLightArmorRank2LongDesc" />
+				<effect_description level="3" desc_key="fpLightArmorRank3Desc" long_desc_key="fpLightArmorRank3LongDesc" />
+				<effect_description level="4" desc_key="fpLightArmorRank4Desc" long_desc_key="fpLightArmorRank4LongDesc" />
+				<effect_description level="5" desc_key="fpLightArmorRank5Desc" long_desc_key="fpLightArmorRank5LongDesc" />
+				<effect_description level="6" desc_key="fpLightArmorRank6Desc" long_desc_key="fpLightArmorRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpMediumArmor" max_level="6" parent="attCrafting" name_key="fpMediumArmorName" desc_key="fpMediumArmorDesc" long_desc_key="fpMediumArmorLongDesc" icon="fp_profession_medium_armor">
+			<display_entry item="fpBonus_fpMediumArmor_1" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpMediumArmor_2" has_quality="false" unlock_level="2" />
+			<display_entry item="armorMediumMaster" has_quality="false" unlock_level="2" />
+			<display_entry item="armorFarmerHelmet" has_quality="false" unlock_level="2" />
+			<display_entry item="armorFarmerOutfit" has_quality="false" unlock_level="2" />
+			<display_entry item="armorFarmerGloves" has_quality="false" unlock_level="2" />
+			<display_entry item="armorFarmerBoots" has_quality="false" unlock_level="2" />
+			<display_entry item="armorBikerHelmet" has_quality="false" unlock_level="2" />
+			<display_entry item="armorBikerOutfit" has_quality="false" unlock_level="2" />
+			<display_entry item="armorBikerGloves" has_quality="false" unlock_level="2" />
+			<display_entry item="armorBikerBoots" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpMediumArmor_3" has_quality="false" unlock_level="3" />
+			<display_entry item="armorScavengerHelmet" has_quality="false" unlock_level="3" />
+			<display_entry item="armorScavengerOutfit" has_quality="false" unlock_level="3" />
+			<display_entry item="armorScavengerGloves" has_quality="false" unlock_level="3" />
+			<display_entry item="armorScavengerBoots" has_quality="false" unlock_level="3" />
+			<display_entry item="armorRangerHelmet" has_quality="false" unlock_level="3" />
+			<display_entry item="armorRangerOutfit" has_quality="false" unlock_level="3" />
+			<display_entry item="armorRangerGloves" has_quality="false" unlock_level="3" />
+			<display_entry item="armorRangerBoots" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpMediumArmor_4" has_quality="false" unlock_level="4" />
+			<display_entry item="armorCommandoHelmet" has_quality="false" unlock_level="4" />
+			<display_entry item="armorCommandoOutfit" has_quality="false" unlock_level="4" />
+			<display_entry item="armorCommandoGloves" has_quality="false" unlock_level="4" />
+			<display_entry item="armorCommandoBoots" has_quality="false" unlock_level="4" />
+			<display_entry item="armorAssassinHelmet" has_quality="false" unlock_level="4" />
+			<display_entry item="armorAssassinOutfit" has_quality="false" unlock_level="4" />
+			<display_entry item="armorAssassinGloves" has_quality="false" unlock_level="4" />
+			<display_entry item="armorAssassinBoots" has_quality="false" unlock_level="4" />
+			<display_entry item="modArmorImprovedFittings" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpMediumArmor_5" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpMediumArmor_6" has_quality="false" unlock_level="6" />
+			<display_entry item="modArmorCustomizedFittings" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="armorMediumMaster,armorFarmerHelmet,armorFarmerOutfit,armorFarmerGloves,armorFarmerBoots,armorBikerHelmet,armorBikerOutfit,armorBikerGloves,armorBikerBoots" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="armorScavengerHelmet,armorScavengerOutfit,armorScavengerGloves,armorScavengerBoots,armorRangerHelmet,armorRangerOutfit,armorRangerGloves,armorRangerBoots" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,6" value="1" tags="armorCommandoHelmet,armorCommandoOutfit,armorCommandoGloves,armorCommandoBoots,armorAssassinHelmet,armorAssassinOutfit,armorAssassinGloves,armorAssassinBoots,modArmorImprovedFittings" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="6" value="1" tags="modArmorCustomizedFittings" />
+				<passive_effect name="CraftingTier" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="armorMediumMaster,armorFarmerHelmet,armorFarmerOutfit,armorFarmerGloves,armorFarmerBoots,armorBikerHelmet,armorBikerOutfit,armorBikerGloves,armorBikerBoots,armorScavengerHelmet,armorScavengerOutfit,armorScavengerGloves,armorScavengerBoots,armorRangerHelmet,armorRangerOutfit,armorRangerGloves,armorRangerBoots,armorCommandoHelmet,armorCommandoOutfit,armorCommandoGloves,armorCommandoBoots,armorAssassinHelmet,armorAssassinOutfit,armorAssassinGloves,armorAssassinBoots" />
+				<passive_effect name="PhysicalDamageResist" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="mediumArmor" />
+				<passive_effect name="DegradationPerUse" operation="perc_add" level="2,3,4,5,6" value="-.04,-.08,-.12,-.16,-.20" tags="mediumArmor" />
+				<effect_description level="1" desc_key="fpMediumArmorRank1Desc" long_desc_key="fpMediumArmorRank1LongDesc" />
+				<effect_description level="2" desc_key="fpMediumArmorRank2Desc" long_desc_key="fpMediumArmorRank2LongDesc" />
+				<effect_description level="3" desc_key="fpMediumArmorRank3Desc" long_desc_key="fpMediumArmorRank3LongDesc" />
+				<effect_description level="4" desc_key="fpMediumArmorRank4Desc" long_desc_key="fpMediumArmorRank4LongDesc" />
+				<effect_description level="5" desc_key="fpMediumArmorRank5Desc" long_desc_key="fpMediumArmorRank5LongDesc" />
+				<effect_description level="6" desc_key="fpMediumArmorRank6Desc" long_desc_key="fpMediumArmorRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpHeavyArmor" max_level="6" parent="attCrafting" name_key="fpHeavyArmorName" desc_key="fpHeavyArmorDesc" long_desc_key="fpHeavyArmorLongDesc" icon="fp_profession_heavy_armor">
+			<display_entry item="fpBonus_fpHeavyArmor_1" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpHeavyArmor_2" has_quality="false" unlock_level="2" />
+			<display_entry item="armorHeavyMaster" has_quality="false" unlock_level="2" />
+			<display_entry item="armorMinerHelmet" has_quality="false" unlock_level="2" />
+			<display_entry item="armorMinerOutfit" has_quality="false" unlock_level="2" />
+			<display_entry item="armorMinerGloves" has_quality="false" unlock_level="2" />
+			<display_entry item="armorMinerBoots" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpHeavyArmor_3" has_quality="false" unlock_level="3" />
+			<display_entry item="armorNomadHelmet" has_quality="false" unlock_level="3" />
+			<display_entry item="armorNomadOutfit" has_quality="false" unlock_level="3" />
+			<display_entry item="armorNomadGloves" has_quality="false" unlock_level="3" />
+			<display_entry item="armorNomadBoots" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpHeavyArmor_4" has_quality="false" unlock_level="4" />
+			<display_entry item="armorNerdHelmet" has_quality="false" unlock_level="4" />
+			<display_entry item="armorNerdOutfit" has_quality="false" unlock_level="4" />
+			<display_entry item="armorNerdGloves" has_quality="false" unlock_level="4" />
+			<display_entry item="armorNerdBoots" has_quality="false" unlock_level="4" />
+			<display_entry item="modArmorPlatingReinforced" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpHeavyArmor_5" has_quality="false" unlock_level="5" />
+			<display_entry item="armorRaiderHelmet" has_quality="false" unlock_level="5" />
+			<display_entry item="armorRaiderOutfit" has_quality="false" unlock_level="5" />
+			<display_entry item="armorRaiderGloves" has_quality="false" unlock_level="5" />
+			<display_entry item="armorRaiderBoots" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpHeavyArmor_6" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="armorHeavyMaster,armorMinerHelmet,armorMinerOutfit,armorMinerGloves,armorMinerBoots" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="armorNomadHelmet,armorNomadOutfit,armorNomadGloves,armorNomadBoots" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,6" value="1" tags="armorNerdHelmet,armorNerdOutfit,armorNerdGloves,armorNerdBoots,modArmorPlatingReinforced" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="5,6" value="1" tags="armorRaiderHelmet,armorRaiderOutfit,armorRaiderGloves,armorRaiderBoots" />
+				<passive_effect name="CraftingTier" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="armorHeavyMaster,armorMinerHelmet,armorMinerOutfit,armorMinerGloves,armorMinerBoots,armorNomadHelmet,armorNomadOutfit,armorNomadGloves,armorNomadBoots,armorNerdHelmet,armorNerdOutfit,armorNerdGloves,armorNerdBoots,armorRaiderHelmet,armorRaiderOutfit,armorRaiderGloves,armorRaiderBoots" />
+				<passive_effect name="PhysicalDamageResist" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="heavyArmor" />
+				<passive_effect name="DegradationPerUse" operation="perc_add" level="2,3,4,5,6" value="-.04,-.08,-.12,-.16,-.20" tags="heavyArmor" />
+				<effect_description level="1" desc_key="fpHeavyArmorRank1Desc" long_desc_key="fpHeavyArmorRank1LongDesc" />
+				<effect_description level="2" desc_key="fpHeavyArmorRank2Desc" long_desc_key="fpHeavyArmorRank2LongDesc" />
+				<effect_description level="3" desc_key="fpHeavyArmorRank3Desc" long_desc_key="fpHeavyArmorRank3LongDesc" />
+				<effect_description level="4" desc_key="fpHeavyArmorRank4Desc" long_desc_key="fpHeavyArmorRank4LongDesc" />
+				<effect_description level="5" desc_key="fpHeavyArmorRank5Desc" long_desc_key="fpHeavyArmorRank5LongDesc" />
+				<effect_description level="6" desc_key="fpHeavyArmorRank6Desc" long_desc_key="fpHeavyArmorRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpCook" max_level="6" parent="attCrafting" name_key="fpCookName" desc_key="fpCookDesc" long_desc_key="fpCookLongDesc" icon="fp_profession_cook">
+			<display_entry item="fpBonus_fpCook_1" has_quality="false" unlock_level="1" />
+			<display_entry item="foodCharredMeat" has_quality="false" unlock_level="1" />
+			<display_entry item="foodEggBoiled" has_quality="false" unlock_level="1" />
+			<display_entry item="drinkJarBoiledWater" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpCook_2" has_quality="false" unlock_level="2" />
+			<display_entry item="foodCornOnTheCob" has_quality="false" unlock_level="2" />
+			<display_entry item="foodBakedPotato" has_quality="false" unlock_level="2" />
+			<display_entry item="foodCornBread" has_quality="false" unlock_level="2" />
+			<display_entry item="foodGrilledMeat" has_quality="false" unlock_level="2" />
+			<display_entry item="drinkJarGoldenRodTea" has_quality="false" unlock_level="2" />
+			<display_entry item="drinkJarHoneyTea" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpCook_3" has_quality="false" unlock_level="3" />
+			<display_entry item="foodBoiledMeat" has_quality="false" unlock_level="3" />
+			<display_entry item="foodBaconAndEggs" has_quality="false" unlock_level="3" />
+			<display_entry item="drinkJarRedTea" has_quality="false" unlock_level="3" />
+			<display_entry item="drinkJarYuccaJuice" has_quality="false" unlock_level="3" />
+			<display_entry item="drinkJarCoffee" has_quality="false" unlock_level="3" />
+			<display_entry item="drinkJarBlackStrapCoffee" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpCook_4" has_quality="false" unlock_level="4" />
+			<display_entry item="foodPumpkinBread" has_quality="false" unlock_level="4" />
+			<display_entry item="foodBlueberryPie" has_quality="false" unlock_level="4" />
+			<display_entry item="foodPumpkinPie" has_quality="false" unlock_level="4" />
+			<display_entry item="foodPumpkinCheesecake" has_quality="false" unlock_level="4" />
+			<display_entry item="foodVegetableStew" has_quality="false" unlock_level="4" />
+			<display_entry item="foodMeatStew" has_quality="false" unlock_level="4" />
+			<display_entry item="foodSteakAndPotato" has_quality="false" unlock_level="4" />
+			<display_entry item="drinkJarPureMineralWater" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpCook_5" has_quality="false" unlock_level="5" />
+			<display_entry item="drinkYuccaJuiceSmoothie" has_quality="false" unlock_level="5" />
+			<display_entry item="drinkJarBeer" has_quality="false" unlock_level="5" />
+			<display_entry item="foodHoboStew" has_quality="false" unlock_level="5" />
+			<display_entry item="foodFishTacos" has_quality="false" unlock_level="5" />
+			<display_entry item="foodChiliDog" has_quality="false" unlock_level="5" />
+			<display_entry item="foodShamChowder" has_quality="false" unlock_level="5" />
+			<display_entry item="foodHoneyGlazedSham" has_quality="false" unlock_level="5" />
+			<display_entry item="foodCanSham" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpCook_6" has_quality="false" unlock_level="6" />
+			<display_entry item="foodTunaFishGravyToast" has_quality="false" unlock_level="6" />
+			<display_entry item="foodShepardsPie" has_quality="false" unlock_level="6" />
+			<display_entry item="foodSpaghetti" has_quality="false" unlock_level="6" />
+			<display_entry item="foodGumboStew" has_quality="false" unlock_level="6" />
+			<display_entry item="foodHoneyBrisket" has_quality="false" unlock_level="6" />
+			<display_entry item="drinkJarGrandpasAwesomeSauce" has_quality="false" unlock_level="6" />
+			<display_entry item="drinkJarGrandpasMoonshine" has_quality="false" unlock_level="6" />
+			<display_entry item="drinkJarGrandpasLearningElixir" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,6" value="1" tags="foodCharredMeat,foodEggBoiled,drinkJarBoiledWater" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="foodCornOnTheCob,foodBakedPotato,foodCornBread,foodGrilledMeat,drinkJarGoldenRodTea,drinkJarHoneyTea" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="foodBoiledMeat,foodBaconAndEggs,drinkJarRedTea,drinkJarYuccaJuice,drinkJarCoffee,drinkJarBlackStrapCoffee" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,6" value="1" tags="foodPumpkinBread,foodBlueberryPie,foodPumpkinPie,foodPumpkinCheesecake,foodVegetableStew,foodMeatStew,foodSteakAndPotato,drinkJarPureMineralWater" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="5,6" value="1" tags="drinkYuccaJuiceSmoothie,drinkJarBeer,foodHoboStew,foodFishTacos,foodChiliDog,foodShamChowder,foodHoneyGlazedSham,foodCanSham" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="6" value="1" tags="foodTunaFishGravyToast,foodShepardsPie,foodSpaghetti,foodGumboStew,foodHoneyBrisket,drinkJarGrandpasAwesomeSauce,drinkJarGrandpasMoonshine,drinkJarGrandpasLearningElixir" />
+				<passive_effect name="CraftingTime" operation="perc_add" level="2,3,4,5,6" value="-.05,-.10,-.15,-.20,-.25" tags="food,cooking" />
+				<effect_description level="1" desc_key="fpCookRank1Desc" long_desc_key="fpCookRank1LongDesc" />
+				<effect_description level="2" desc_key="fpCookRank2Desc" long_desc_key="fpCookRank2LongDesc" />
+				<effect_description level="3" desc_key="fpCookRank3Desc" long_desc_key="fpCookRank3LongDesc" />
+				<effect_description level="4" desc_key="fpCookRank4Desc" long_desc_key="fpCookRank4LongDesc" />
+				<effect_description level="5" desc_key="fpCookRank5Desc" long_desc_key="fpCookRank5LongDesc" />
+				<effect_description level="6" desc_key="fpCookRank6Desc" long_desc_key="fpCookRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpFarmer" max_level="6" parent="attCrafting" name_key="fpFarmerName" desc_key="fpFarmerDesc" long_desc_key="fpFarmerLongDesc" icon="fp_profession_farmer">
+			<display_entry item="fpBonus_fpFarmer_1" has_quality="false" unlock_level="1" />
+			<display_entry item="plantedCotton1" has_quality="false" unlock_level="1" />
+			<display_entry item="plantedGoldenrod1" has_quality="false" unlock_level="1" />
+			<display_entry item="plantedChrysanthemum1" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpFarmer_2" has_quality="false" unlock_level="2" />
+			<display_entry item="plantedCoffee1" has_quality="false" unlock_level="2" />
+			<display_entry item="plantedYucca1" has_quality="false" unlock_level="2" />
+			<display_entry item="plantedAloe1" has_quality="false" unlock_level="2" />
+			<display_entry item="resourceCloth" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpFarmer_3" has_quality="false" unlock_level="3" />
+			<display_entry item="plantedBlueberry1" has_quality="false" unlock_level="3" />
+			<display_entry item="plantedHop1" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpFarmer_4" has_quality="false" unlock_level="4" />
+			<display_entry item="plantedPumpkin1" has_quality="false" unlock_level="4" />
+			<display_entry item="plantedMushroom1" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpFarmer_5" has_quality="false" unlock_level="5" />
+			<display_entry item="plantedCorn1" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpFarmer_6" has_quality="false" unlock_level="6" />
+			<display_entry item="plantedPotato1" has_quality="false" unlock_level="6" />
+			<display_entry item="plantedGraceCorn1" has_quality="false" unlock_level="6" />
+			<display_entry item="cntApiary" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,6" value="1" tags="plantedCotton1,plantedGoldenrod1,plantedChrysanthemum1" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="plantedCoffee1,plantedYucca1,plantedAloe1,resourceCloth" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="plantedBlueberry1,plantedHop1" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,6" value="1" tags="plantedPumpkin1,plantedMushroom1" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="5,6" value="1" tags="plantedCorn1" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="6" value="1" tags="plantedPotato1,plantedGraceCorn1,cntApiary" />
+				<passive_effect name="HarvestCount" operation="perc_add" level="2,3,4,5,6" value=".10,.20,.35,.50,.75" tags="cropHarvest" />
+				<effect_description level="1" desc_key="fpFarmerRank1Desc" long_desc_key="fpFarmerRank1LongDesc" />
+				<effect_description level="2" desc_key="fpFarmerRank2Desc" long_desc_key="fpFarmerRank2LongDesc" />
+				<effect_description level="3" desc_key="fpFarmerRank3Desc" long_desc_key="fpFarmerRank3LongDesc" />
+				<effect_description level="4" desc_key="fpFarmerRank4Desc" long_desc_key="fpFarmerRank4LongDesc" />
+				<effect_description level="5" desc_key="fpFarmerRank5Desc" long_desc_key="fpFarmerRank5LongDesc" />
+				<effect_description level="6" desc_key="fpFarmerRank6Desc" long_desc_key="fpFarmerRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpLocksmith" max_level="6" parent="attCrafting" name_key="fpLocksmithName" desc_key="fpLocksmithDesc" long_desc_key="fpLocksmithLongDesc" icon="fp_profession_locksmith">
+			<display_entry item="fpBonus_fpLocksmith_1" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpLocksmith_2" has_quality="false" unlock_level="2" />
+			<display_entry item="resourceLockPick" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpLocksmith_3" has_quality="false" unlock_level="3" />
+			<display_entry item="resourceLockPickBundle" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpLocksmith_4" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpLocksmith_5" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpLocksmith_6" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="resourceLockPick" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="resourceLockPickBundle" />
+				<passive_effect name="LockPickTime" operation="perc_add" level="2,3,4,5,6" value="-.08,-.16,-.24,-.32,-.40" />
+				<passive_effect name="LockPickBreakChance" operation="perc_add" level="2,3,4,5,6" value="-.10,-.20,-.30,-.40,-.50" />
+				<effect_description level="1" desc_key="fpLocksmithRank1Desc" long_desc_key="fpLocksmithRank1LongDesc" />
+				<effect_description level="2" desc_key="fpLocksmithRank2Desc" long_desc_key="fpLocksmithRank2LongDesc" />
+				<effect_description level="3" desc_key="fpLocksmithRank3Desc" long_desc_key="fpLocksmithRank3LongDesc" />
+				<effect_description level="4" desc_key="fpLocksmithRank4Desc" long_desc_key="fpLocksmithRank4LongDesc" />
+				<effect_description level="5" desc_key="fpLocksmithRank5Desc" long_desc_key="fpLocksmithRank5LongDesc" />
+				<effect_description level="6" desc_key="fpLocksmithRank6Desc" long_desc_key="fpLocksmithRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpDemolition" max_level="6" parent="attCrafting" name_key="fpDemolitionName" desc_key="fpDemolitionDesc" long_desc_key="fpDemolitionLongDesc" icon="fp_profession_demolition">
+			<display_entry item="fpBonus_fpDemolition_1" has_quality="false" unlock_level="1" />
+			<display_entry item="thrownAmmoMolotovCocktail" has_quality="false" unlock_level="1" />
+			<display_entry item="thrownAmmoPipeBomb" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpDemolition_2" has_quality="false" unlock_level="2" />
+			<display_entry item="thrownGrenade" has_quality="false" unlock_level="2" />
+			<display_entry item="mineCandyTin" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpDemolition_3" has_quality="false" unlock_level="3" />
+			<display_entry item="thrownDynamite" has_quality="false" unlock_level="3" />
+			<display_entry item="mineCookingPot" has_quality="false" unlock_level="3" />
+			<display_entry item="mineHubcap" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpDemolition_4" has_quality="false" unlock_level="4" />
+			<display_entry item="thrownGrenadeContact" has_quality="false" unlock_level="4" />
+			<display_entry item="mineAirFilter" has_quality="false" unlock_level="4" />
+			<display_entry item="resourceGunPowderBundle" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpDemolition_5" has_quality="false" unlock_level="5" />
+			<display_entry item="thrownTimedCharge" has_quality="false" unlock_level="5" />
+			<display_entry item="resourceRocketTip" has_quality="false" unlock_level="5" />
+			<display_entry item="resourceRocketCasing" has_quality="false" unlock_level="5" />
+			<display_entry item="ammoRocketFrag" has_quality="false" unlock_level="5" />
+			<display_entry item="ammoRocketHE" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpDemolition_6" has_quality="false" unlock_level="6" />
+			<display_entry item="gunExplosivesT3RocketLauncher" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,6" value="1" tags="thrownAmmoMolotovCocktail,thrownAmmoPipeBomb" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="thrownGrenade,mineCandyTin" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="thrownDynamite,mineCookingPot,mineHubcap" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,6" value="1" tags="thrownGrenadeContact,mineAirFilter,resourceGunPowderBundle" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="5,6" value="1" tags="thrownTimedCharge,resourceRocketTip,resourceRocketCasing,ammoRocketFrag,ammoRocketHE" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="6" value="1" tags="gunExplosivesT3RocketLauncher" />
+				<passive_effect name="CraftingTier" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="gunExplosivesT3RocketLauncher" />
+				<passive_effect name="CraftingTime" operation="perc_add" level="2,3,4,5,6" value="-.05,-.10,-.15,-.20,-.25" tags="explosivesSkill" />
+				<effect_description level="1" desc_key="fpDemolitionRank1Desc" long_desc_key="fpDemolitionRank1LongDesc" />
+				<effect_description level="2" desc_key="fpDemolitionRank2Desc" long_desc_key="fpDemolitionRank2LongDesc" />
+				<effect_description level="3" desc_key="fpDemolitionRank3Desc" long_desc_key="fpDemolitionRank3LongDesc" />
+				<effect_description level="4" desc_key="fpDemolitionRank4Desc" long_desc_key="fpDemolitionRank4LongDesc" />
+				<effect_description level="5" desc_key="fpDemolitionRank5Desc" long_desc_key="fpDemolitionRank5LongDesc" />
+				<effect_description level="6" desc_key="fpDemolitionRank6Desc" long_desc_key="fpDemolitionRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpEngineer" max_level="6" parent="attCrafting" name_key="fpEngineerName" desc_key="fpEngineerDesc" long_desc_key="fpEngineerLongDesc" icon="fp_profession_engineer">
+			<display_entry item="fpBonus_fpEngineer_1" has_quality="false" unlock_level="1" />
+			<display_entry item="forge" has_quality="false" unlock_level="1" />
+			<display_entry item="meleeToolWireTool" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpEngineer_2" has_quality="false" unlock_level="2" />
+			<display_entry item="workbench" has_quality="false" unlock_level="2" />
+			<display_entry item="toolBellows" has_quality="false" unlock_level="2" />
+			<display_entry item="gunBotT1JunkSledge" has_quality="false" unlock_level="2" />
+			<display_entry item="modGunFlashlight" has_quality="false" unlock_level="2" />
+			<display_entry item="modArmorHelmetLight" has_quality="false" unlock_level="2" />
+			<display_entry item="modGunReflexSight" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpEngineer_3" has_quality="false" unlock_level="3" />
+			<display_entry item="toolAnvil" has_quality="false" unlock_level="3" />
+			<display_entry item="cementMixer" has_quality="false" unlock_level="3" />
+			<display_entry item="generatorbank" has_quality="false" unlock_level="3" />
+			<display_entry item="electricwirerelay" has_quality="false" unlock_level="3" />
+			<display_entry item="switch" has_quality="false" unlock_level="3" />
+			<display_entry item="tripwirepost" has_quality="false" unlock_level="3" />
+			<display_entry item="ceilingLight01_player" has_quality="false" unlock_level="3" />
+			<display_entry item="ceilingLight07_player" has_quality="false" unlock_level="3" />
+			<display_entry item="industrialLight01_player" has_quality="false" unlock_level="3" />
+			<display_entry item="industrialLight02_player" has_quality="false" unlock_level="3" />
+			<display_entry item="gunBotT2JunkTurret" has_quality="false" unlock_level="3" />
+			<display_entry item="ammoJunkTurretRegular" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpEngineer_4" has_quality="false" unlock_level="4" />
+			<display_entry item="chemistryStation" has_quality="false" unlock_level="4" />
+			<display_entry item="batterybank" has_quality="false" unlock_level="4" />
+			<display_entry item="motionsensor" has_quality="false" unlock_level="4" />
+			<display_entry item="electrictimerrelay" has_quality="false" unlock_level="4" />
+			<display_entry item="pressureplate" has_quality="false" unlock_level="4" />
+			<display_entry item="pressureplateLong" has_quality="false" unlock_level="4" />
+			<display_entry item="spotlightPlayer" has_quality="false" unlock_level="4" />
+			<display_entry item="speaker" has_quality="false" unlock_level="4" />
+			<display_entry item="electricfencepost" has_quality="false" unlock_level="4" />
+			<display_entry item="dartTrap" has_quality="false" unlock_level="4" />
+			<display_entry item="bladeTrap" has_quality="false" unlock_level="4" />
+			<display_entry item="ammoDartIron" has_quality="false" unlock_level="4" />
+			<display_entry item="ammoJunkTurretShell" has_quality="false" unlock_level="4" />
+			<display_entry item="modMeleeStructuralBrace" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpEngineer_5" has_quality="false" unlock_level="5" />
+			<display_entry item="shotgunTurret" has_quality="false" unlock_level="5" />
+			<display_entry item="autoTurret" has_quality="false" unlock_level="5" />
+			<display_entry item="gunBotT3JunkDrone" has_quality="false" unlock_level="5" />
+			<display_entry item="ammoJunkTurretAP" has_quality="false" unlock_level="5" />
+			<display_entry item="modRoboticDroneArmorPlatingMod" has_quality="false" unlock_level="5" />
+			<display_entry item="modRoboticDroneCargoMod" has_quality="false" unlock_level="5" />
+			<display_entry item="modRoboticDroneHeadlampMod" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpEngineer_6" has_quality="false" unlock_level="6" />
+			<display_entry item="toolForgeCrucible" has_quality="false" unlock_level="6" />
+			<display_entry item="modRoboticDroneMoraleBoosterMod" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundleJunkTurretRegular" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundleJunkTurretShell" has_quality="false" unlock_level="6" />
+			<display_entry item="ammoBundleJunkTurretAP" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,6" value="1" tags="forge,meleeToolWireTool" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="workbench,toolBellows,gunBotT1JunkSledge,modGunFlashlight,modArmorHelmetLight,modGunReflexSight" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="toolAnvil,cementMixer,generatorbank,electricwirerelay,switch,tripwirepost,ceilingLight01_player,ceilingLight07_player,industrialLight01_player,industrialLight02_player,gunBotT2JunkTurret,ammoJunkTurretRegular" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,6" value="1" tags="chemistryStation,batterybank,motionsensor,electrictimerrelay,pressureplate,pressureplateLong,spotlightPlayer,speaker,electricfencepost,dartTrap,bladeTrap,ammoDartIron,ammoJunkTurretShell,modMeleeStructuralBrace" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="5,6" value="1" tags="shotgunTurret,autoTurret,gunBotT3JunkDrone,ammoJunkTurretAP,modRoboticDroneArmorPlatingMod,modRoboticDroneCargoMod,modRoboticDroneHeadlampMod" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="6" value="1" tags="toolForgeCrucible,modRoboticDroneMoraleBoosterMod,ammoBundleJunkTurretRegular,ammoBundleJunkTurretShell,ammoBundleJunkTurretAP" />
+				<passive_effect name="CraftingTier" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="gunBotT1JunkSledge,gunBotT2JunkTurret,gunBotT3JunkDrone" />
+				<passive_effect name="CraftingTime" operation="perc_add" level="2,3,4,5,6" value="-.05,-.10,-.15,-.20,-.25" tags="workbenchCrafting,electricianSkill,roboticsSkill" />
+				<effect_description level="1" desc_key="fpEngineerRank1Desc" long_desc_key="fpEngineerRank1LongDesc" />
+				<effect_description level="2" desc_key="fpEngineerRank2Desc" long_desc_key="fpEngineerRank2LongDesc" />
+				<effect_description level="3" desc_key="fpEngineerRank3Desc" long_desc_key="fpEngineerRank3LongDesc" />
+				<effect_description level="4" desc_key="fpEngineerRank4Desc" long_desc_key="fpEngineerRank4LongDesc" />
+				<effect_description level="5" desc_key="fpEngineerRank5Desc" long_desc_key="fpEngineerRank5LongDesc" />
+				<effect_description level="6" desc_key="fpEngineerRank6Desc" long_desc_key="fpEngineerRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpMechanic" max_level="6" parent="attCrafting" name_key="fpMechanicName" desc_key="fpMechanicDesc" long_desc_key="fpMechanicLongDesc" icon="fp_profession_mechanic">
+			<display_entry item="fpBonus_fpMechanic_1" has_quality="false" unlock_level="1" />
+			<display_entry item="meleeToolSalvageT1Wrench" has_quality="false" unlock_level="1" />
+			<display_entry item="vehicleWheels" has_quality="false" unlock_level="1" />
+			<display_entry item="vehicleBicycleChassis" has_quality="false" unlock_level="1" />
+			<display_entry item="vehicleBicycleHandlebars" has_quality="false" unlock_level="1" />
+			<display_entry item="vehicleBicyclePlaceable" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpMechanic_2" has_quality="false" unlock_level="2" />
+			<display_entry item="meleeToolSalvageT2Ratchet" has_quality="false" unlock_level="2" />
+			<display_entry item="vehicleMinibikeChassis" has_quality="false" unlock_level="2" />
+			<display_entry item="vehicleMinibikeHandlebars" has_quality="false" unlock_level="2" />
+			<display_entry item="vehicleMinibikePlaceable" has_quality="false" unlock_level="2" />
+			<display_entry item="resourceOil" has_quality="false" unlock_level="2" />
+			<display_entry item="ammoGasCan" has_quality="false" unlock_level="2" />
+			<display_entry item="modVehicleFuelSaver" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpMechanic_3" has_quality="false" unlock_level="3" />
+			<display_entry item="meleeToolSalvageT3ImpactDriver" has_quality="false" unlock_level="3" />
+			<display_entry item="vehicleMotorcycleChassis" has_quality="false" unlock_level="3" />
+			<display_entry item="vehicleMotorcycleHandlebars" has_quality="false" unlock_level="3" />
+			<display_entry item="vehicleMotorcyclePlaceable" has_quality="false" unlock_level="3" />
+			<display_entry item="ammoGasCanBundle" has_quality="false" unlock_level="3" />
+			<display_entry item="modVehicleOffRoadHeadlights" has_quality="false" unlock_level="3" />
+			<display_entry item="modVehicleReserveFuelTank" has_quality="false" unlock_level="3" />
+			<display_entry item="modMeleeErgonomicGrip" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpMechanic_4" has_quality="false" unlock_level="4" />
+			<display_entry item="vehicleTruck4x4Chassis" has_quality="false" unlock_level="4" />
+			<display_entry item="vehicleTruck4x4Accessories" has_quality="false" unlock_level="4" />
+			<display_entry item="vehicleTruck4x4Placeable" has_quality="false" unlock_level="4" />
+			<display_entry item="modVehicleExpandedSeat" has_quality="false" unlock_level="4" />
+			<display_entry item="modVehicleStorage" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpMechanic_5" has_quality="false" unlock_level="5" />
+			<display_entry item="vehicleGyroCopterChassis" has_quality="false" unlock_level="5" />
+			<display_entry item="vehicleGyroCopterAccessories" has_quality="false" unlock_level="5" />
+			<display_entry item="vehicleGyrocopterPlaceable" has_quality="false" unlock_level="5" />
+			<display_entry item="modVehicleSuperCharger" has_quality="false" unlock_level="5" />
+			<display_entry item="modVehicleArmor" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpMechanic_6" has_quality="false" unlock_level="6" />
+			<display_entry item="modVehiclePlow" has_quality="false" unlock_level="6" />
+			<display_entry item="carBattery" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,6" value="1" tags="meleeToolSalvageT1Wrench,vehicleWheels,vehicleBicycleChassis,vehicleBicycleHandlebars,vehicleBicyclePlaceable" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="meleeToolSalvageT2Ratchet,vehicleMinibikeChassis,vehicleMinibikeHandlebars,vehicleMinibikePlaceable,resourceOil,ammoGasCan,modVehicleFuelSaver" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="meleeToolSalvageT3ImpactDriver,vehicleMotorcycleChassis,vehicleMotorcycleHandlebars,vehicleMotorcyclePlaceable,ammoGasCanBundle,modVehicleOffRoadHeadlights,modVehicleReserveFuelTank,modMeleeErgonomicGrip" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,6" value="1" tags="vehicleTruck4x4Chassis,vehicleTruck4x4Accessories,vehicleTruck4x4Placeable,modVehicleExpandedSeat,modVehicleStorage" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="5,6" value="1" tags="vehicleGyroCopterChassis,vehicleGyroCopterAccessories,vehicleGyrocopterPlaceable,modVehicleSuperCharger,modVehicleArmor" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="6" value="1" tags="modVehiclePlow,carBattery" />
+				<passive_effect name="CraftingTier" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="meleeToolSalvageT1Wrench,meleeToolSalvageT2Ratchet,meleeToolSalvageT3ImpactDriver,carBattery" />
+				<passive_effect name="BlockDamage" operation="perc_add" level="2,3,4,5,6" value=".10,.20,.30,.40,.50" tags="salvageTool" />
+				<passive_effect name="HarvestCount" operation="perc_add" level="2,3,4,5,6" value=".05,.10,.15,.20,.25" tags="salvageTool" />
+				<effect_description level="1" desc_key="fpMechanicRank1Desc" long_desc_key="fpMechanicRank1LongDesc" />
+				<effect_description level="2" desc_key="fpMechanicRank2Desc" long_desc_key="fpMechanicRank2LongDesc" />
+				<effect_description level="3" desc_key="fpMechanicRank3Desc" long_desc_key="fpMechanicRank3LongDesc" />
+				<effect_description level="4" desc_key="fpMechanicRank4Desc" long_desc_key="fpMechanicRank4LongDesc" />
+				<effect_description level="5" desc_key="fpMechanicRank5Desc" long_desc_key="fpMechanicRank5LongDesc" />
+				<effect_description level="6" desc_key="fpMechanicRank6Desc" long_desc_key="fpMechanicRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpMedic" max_level="6" parent="attCrafting" name_key="fpMedicName" desc_key="fpMedicDesc" long_desc_key="fpMedicLongDesc" icon="fp_profession_medic">
+			<display_entry item="fpBonus_fpMedic_1" has_quality="false" unlock_level="1" />
+			<display_entry item="medicalAloeCream" has_quality="false" unlock_level="1" />
+			<display_entry item="medicalBandage" has_quality="false" unlock_level="1" />
+			<display_entry item="medicalSplint" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpMedic_2" has_quality="false" unlock_level="2" />
+			<display_entry item="medicalFirstAidBandage" has_quality="false" unlock_level="2" />
+			<display_entry item="drugVitamins" has_quality="false" unlock_level="2" />
+			<display_entry item="drugPainkillers" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpMedic_3" has_quality="false" unlock_level="3" />
+			<display_entry item="medicalPlasterCast" has_quality="false" unlock_level="3" />
+			<display_entry item="drugHerbalAntibiotics" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpMedic_4" has_quality="false" unlock_level="4" />
+			<display_entry item="medicalFirstAidKit" has_quality="false" unlock_level="4" />
+			<display_entry item="drugRecog" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpMedic_5" has_quality="false" unlock_level="5" />
+			<display_entry item="drugAntibiotics" has_quality="false" unlock_level="5" />
+			<display_entry item="drugSteroids" has_quality="false" unlock_level="5" />
+			<display_entry item="drugFortBites" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpMedic_6" has_quality="false" unlock_level="6" />
+			<display_entry item="modRoboticDroneMedicMod" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,6" value="1" tags="medicalAloeCream,medicalBandage,medicalSplint" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="medicalFirstAidBandage,drugVitamins,drugPainkillers" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="medicalPlasterCast,drugHerbalAntibiotics" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,6" value="1" tags="medicalFirstAidKit,drugRecog" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="5,6" value="1" tags="drugAntibiotics,drugSteroids,drugFortBites" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="6" value="1" tags="modRoboticDroneMedicMod" />
+				<passive_effect name="EntityHeal" operation="perc_add" level="2,3,4,5,6" value=".05,.10,.15,.20,.25" tags="medical" />
+				<effect_description level="1" desc_key="fpMedicRank1Desc" long_desc_key="fpMedicRank1LongDesc" />
+				<effect_description level="2" desc_key="fpMedicRank2Desc" long_desc_key="fpMedicRank2LongDesc" />
+				<effect_description level="3" desc_key="fpMedicRank3Desc" long_desc_key="fpMedicRank3LongDesc" />
+				<effect_description level="4" desc_key="fpMedicRank4Desc" long_desc_key="fpMedicRank4LongDesc" />
+				<effect_description level="5" desc_key="fpMedicRank5Desc" long_desc_key="fpMedicRank5LongDesc" />
+				<effect_description level="6" desc_key="fpMedicRank6Desc" long_desc_key="fpMedicRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpBuilder" max_level="6" parent="attCrafting" name_key="fpBuilderName" desc_key="fpBuilderDesc" long_desc_key="fpBuilderLongDesc" icon="fp_profession_builder">
+			<display_entry item="fpBonus_fpBuilder_1" has_quality="false" unlock_level="1" />
+			<display_entry item="frameShapes" has_quality="false" unlock_level="1" />
+			<display_entry item="woodShapes" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpBuilder_2" has_quality="false" unlock_level="2" />
+			<display_entry item="meleeToolRepairT1ClawHammer" has_quality="false" unlock_level="2" />
+			<display_entry item="cobblestoneShapes" has_quality="false" unlock_level="2" />
+			<display_entry item="ironDoorBlockVariantHelper" has_quality="false" unlock_level="2" />
+			<display_entry item="ironHatchBlockVariantHelper" has_quality="false" unlock_level="2" />
+			<display_entry item="ladderMetal" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpBuilder_3" has_quality="false" unlock_level="3" />
+			<display_entry item="meleeToolRepairT3Nailgun" has_quality="false" unlock_level="3" />
+			<display_entry item="concreteShapes" has_quality="false" unlock_level="3" />
+			<display_entry item="ironGarageDoorBlockVariantHelper" has_quality="false" unlock_level="3" />
+			<display_entry item="metalReinforcedWoodDrawBridge" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpBuilder_4" has_quality="false" unlock_level="4" />
+			<display_entry item="steelShapes" has_quality="false" unlock_level="4" />
+			<display_entry item="vaultDoor01" has_quality="false" unlock_level="4" />
+			<display_entry item="vaultHatch01" has_quality="false" unlock_level="4" />
+			<display_entry item="ironGarageDoor_PoweredBlockVariantHelper" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpBuilder_5" has_quality="false" unlock_level="5" />
+			<display_entry item="woodenGarageDoor3x3_PoweredBlockVariantHelper" has_quality="false" unlock_level="5" />
+			<display_entry item="woodenGarageDoor4x3_PoweredBlockVariantHelper" has_quality="false" unlock_level="5" />
+			<display_entry item="woodenGarageDoor5x3_PoweredBlockVariantHelper" has_quality="false" unlock_level="5" />
+			<display_entry item="steelGarageDoor3x3_PoweredBlockVariantHelper" has_quality="false" unlock_level="5" />
+			<display_entry item="steelGarageDoor4x3_PoweredBlockVariantHelper" has_quality="false" unlock_level="5" />
+			<display_entry item="steelGarageDoor5x3_PoweredBlockVariantHelper" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpBuilder_6" has_quality="false" unlock_level="6" />
+			<display_entry item="vaultDoor01_Powered" has_quality="false" unlock_level="6" />
+			<display_entry item="vaultDoor01Double_Powered" has_quality="false" unlock_level="6" />
+			<display_entry item="vaultHatch01_Powered" has_quality="false" unlock_level="6" />
+			<display_entry item="metalReinforcedWoodDrawBridgePowered" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,6" value="1" tags="frameShapes,woodShapes" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="meleeToolRepairT1ClawHammer,cobblestoneShapes,ironDoorBlockVariantHelper,ironHatchBlockVariantHelper,ladderMetal" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="meleeToolRepairT3Nailgun,concreteShapes,ironGarageDoorBlockVariantHelper,metalReinforcedWoodDrawBridge" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,6" value="1" tags="steelShapes,vaultDoor01,vaultHatch01,ironGarageDoor_PoweredBlockVariantHelper" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="5,6" value="1" tags="woodenGarageDoor3x3_PoweredBlockVariantHelper,woodenGarageDoor4x3_PoweredBlockVariantHelper,woodenGarageDoor5x3_PoweredBlockVariantHelper,steelGarageDoor3x3_PoweredBlockVariantHelper,steelGarageDoor4x3_PoweredBlockVariantHelper,steelGarageDoor5x3_PoweredBlockVariantHelper" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="6" value="1" tags="vaultDoor01_Powered,vaultDoor01Double_Powered,vaultHatch01_Powered,metalReinforcedWoodDrawBridgePowered" />
+				<passive_effect name="CraftingTier" operation="base_add" level="2,3,4,5,6" value="1,2,3,4,5" tags="meleeToolRepairT1ClawHammer,meleeToolRepairT3Nailgun" />
+				<passive_effect name="BlockRepairAmount" operation="perc_add" level="2,3,4,5,6" value=".10,.20,.30,.40,.50" tags="repairTool" />
+				<passive_effect name="RepairTime" operation="perc_add" level="2,3,4,5,6" value="-.05,-.10,-.15,-.20,-.25" />
+				<effect_description level="1" desc_key="fpBuilderRank1Desc" long_desc_key="fpBuilderRank1LongDesc" />
+				<effect_description level="2" desc_key="fpBuilderRank2Desc" long_desc_key="fpBuilderRank2LongDesc" />
+				<effect_description level="3" desc_key="fpBuilderRank3Desc" long_desc_key="fpBuilderRank3LongDesc" />
+				<effect_description level="4" desc_key="fpBuilderRank4Desc" long_desc_key="fpBuilderRank4LongDesc" />
+				<effect_description level="5" desc_key="fpBuilderRank5Desc" long_desc_key="fpBuilderRank5LongDesc" />
+				<effect_description level="6" desc_key="fpBuilderRank6Desc" long_desc_key="fpBuilderRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpSurvivor" max_level="6" parent="attCrafting" name_key="fpSurvivorName" desc_key="fpSurvivorDesc" long_desc_key="fpSurvivorLongDesc" icon="fp_profession_survivor">
+			<display_entry item="fpBonus_fpSurvivor_1" has_quality="false" unlock_level="1" />
+			<display_entry item="bedroll" has_quality="false" unlock_level="1" />
+			<display_entry item="cntWoodWritableCrate" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpSurvivor_2" has_quality="false" unlock_level="2" />
+			<display_entry item="campfire" has_quality="false" unlock_level="2" />
+			<display_entry item="cntDewCollector" has_quality="false" unlock_level="2" />
+			<display_entry item="toolDewGatherer" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpSurvivor_3" has_quality="false" unlock_level="3" />
+			<display_entry item="toolDewTarp" has_quality="false" unlock_level="3" />
+			<display_entry item="toolDewFilter" has_quality="false" unlock_level="3" />
+			<display_entry item="modArmorImpactBracing" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpSurvivor_4" has_quality="false" unlock_level="4" />
+			<display_entry item="modArmorWaterPurifier" has_quality="false" unlock_level="4" />
+			<display_entry item="modRadiationReady" has_quality="false" unlock_level="4" />
+			<display_entry item="modMeleeFortifyingGrip" has_quality="false" unlock_level="4" />
+			<display_entry item="biomeWeatherItem1" has_quality="false" unlock_level="4" />
+			<display_entry item="biomeWeatherItem2" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpSurvivor_5" has_quality="false" unlock_level="5" />
+			<display_entry item="toolApiaryBroodBox" has_quality="false" unlock_level="5" />
+			<display_entry item="toolApiarySmoker" has_quality="false" unlock_level="5" />
+			<display_entry item="biomeWeatherItem3" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpSurvivor_6" has_quality="false" unlock_level="6" />
+			<display_entry item="toolApiaryExtractor" has_quality="false" unlock_level="6" />
+			<display_entry item="biomeWeatherItem4" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,6" value="1" tags="bedroll,cntWoodWritableCrate" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="campfire,cntDewCollector,toolDewGatherer" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="toolDewTarp,toolDewFilter,modArmorImpactBracing" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,6" value="1" tags="modArmorWaterPurifier,modRadiationReady,modMeleeFortifyingGrip,biomeWeatherItem1,biomeWeatherItem2" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="5,6" value="1" tags="toolApiaryBroodBox,toolApiarySmoker,biomeWeatherItem3" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="6" value="1" tags="toolApiaryExtractor,biomeWeatherItem4" />
+				<passive_effect name="HealthMax" operation="base_add" level="2,3,4,5,6" value="5,10,15,30,40" />
+				<passive_effect name="StaminaMax" operation="base_add" level="2,3,4,5,6" value="5,10,15,30,40" />
+				<effect_description level="1" desc_key="fpSurvivorRank1Desc" long_desc_key="fpSurvivorRank1LongDesc" />
+				<effect_description level="2" desc_key="fpSurvivorRank2Desc" long_desc_key="fpSurvivorRank2LongDesc" />
+				<effect_description level="3" desc_key="fpSurvivorRank3Desc" long_desc_key="fpSurvivorRank3LongDesc" />
+				<effect_description level="4" desc_key="fpSurvivorRank4Desc" long_desc_key="fpSurvivorRank4LongDesc" />
+				<effect_description level="5" desc_key="fpSurvivorRank5Desc" long_desc_key="fpSurvivorRank5LongDesc" />
+				<effect_description level="6" desc_key="fpSurvivorRank6Desc" long_desc_key="fpSurvivorRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpInfiltrator" max_level="6" parent="attCrafting" name_key="fpInfiltratorName" desc_key="fpInfiltratorDesc" long_desc_key="fpInfiltratorLongDesc" icon="fp_profession_infiltrator">
+			<display_entry item="fpBonus_fpInfiltrator_1" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpInfiltrator_2" has_quality="false" unlock_level="2" />
+			<display_entry item="modArmorMuffledConnectors" has_quality="false" unlock_level="2" />
+			<display_entry item="modGunSoundSuppressorSilencer" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpInfiltrator_3" has_quality="false" unlock_level="3" />
+			<display_entry item="modArmorStealthBoots" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpInfiltrator_4" has_quality="false" unlock_level="4" />
+			<display_entry item="modArmorAdvancedMuffledConnectors" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpInfiltrator_5" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpInfiltrator_6" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="modArmorMuffledConnectors,modGunSoundSuppressorSilencer" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="3,6" value="1" tags="modArmorStealthBoots" />
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="4,6" value="1" tags="modArmorAdvancedMuffledConnectors" />
+				<passive_effect name="NoiseMultiplier" operation="perc_add" level="2,3,4,5,6" value="-.05,-.10,-.15,-.20,-.25" />
+				<passive_effect name="CrouchSpeed" operation="perc_add" level="2,3,4,5,6" value=".03,.06,.09,.12,.15" />
+				<effect_description level="1" desc_key="fpInfiltratorRank1Desc" long_desc_key="fpInfiltratorRank1LongDesc" />
+				<effect_description level="2" desc_key="fpInfiltratorRank2Desc" long_desc_key="fpInfiltratorRank2LongDesc" />
+				<effect_description level="3" desc_key="fpInfiltratorRank3Desc" long_desc_key="fpInfiltratorRank3LongDesc" />
+				<effect_description level="4" desc_key="fpInfiltratorRank4Desc" long_desc_key="fpInfiltratorRank4LongDesc" />
+				<effect_description level="5" desc_key="fpInfiltratorRank5Desc" long_desc_key="fpInfiltratorRank5LongDesc" />
+				<effect_description level="6" desc_key="fpInfiltratorRank6Desc" long_desc_key="fpInfiltratorRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+		<crafting_skill name="fpMerchant" max_level="6" parent="attCrafting" name_key="fpMerchantName" desc_key="fpMerchantDesc" long_desc_key="fpMerchantLongDesc" icon="fp_profession_merchant">
+			<display_entry item="fpBonus_fpMerchant_1" has_quality="false" unlock_level="1" />
+			<display_entry item="fpBonus_fpMerchant_2" has_quality="false" unlock_level="2" />
+			<display_entry item="modArmorCigar" has_quality="false" unlock_level="2" />
+			<display_entry item="fpBonus_fpMerchant_3" has_quality="false" unlock_level="3" />
+			<display_entry item="fpBonus_fpMerchant_4" has_quality="false" unlock_level="4" />
+			<display_entry item="fpBonus_fpMerchant_5" has_quality="false" unlock_level="5" />
+			<display_entry item="fpBonus_fpMerchant_6" has_quality="false" unlock_level="6" />
+			<effect_group>
+				<passive_effect name="RecipeTagUnlocked" operation="base_set" level="2,6" value="1" tags="modArmorCigar" />
+				<passive_effect name="BarteringBuying" operation="perc_add" level="2,3,4,5,6" value=".02,.04,.06,.08,.10" />
+				<passive_effect name="BarteringSelling" operation="perc_add" level="2,3,4,5,6" value=".02,.04,.06,.08,.10" />
+				<effect_description level="1" desc_key="fpMerchantRank1Desc" long_desc_key="fpMerchantRank1LongDesc" />
+				<effect_description level="2" desc_key="fpMerchantRank2Desc" long_desc_key="fpMerchantRank2LongDesc" />
+				<effect_description level="3" desc_key="fpMerchantRank3Desc" long_desc_key="fpMerchantRank3LongDesc" />
+				<effect_description level="4" desc_key="fpMerchantRank4Desc" long_desc_key="fpMerchantRank4LongDesc" />
+				<effect_description level="5" desc_key="fpMerchantRank5Desc" long_desc_key="fpMerchantRank5LongDesc" />
+				<effect_description level="6" desc_key="fpMerchantRank6Desc" long_desc_key="fpMerchantRank6LongDesc" />
+			</effect_group>
+		</crafting_skill>
+	</append>
+</configs>

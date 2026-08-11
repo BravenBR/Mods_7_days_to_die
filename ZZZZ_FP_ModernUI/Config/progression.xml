@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<!-- Profession progression is registered by FP_RealisticSurvival\Config\progression.xml.
+	     The UI mod must not append the same crafting_skill nodes again, otherwise
+	     progression loading fails with duplicate keys such as fpMiner. -->
+</configs>

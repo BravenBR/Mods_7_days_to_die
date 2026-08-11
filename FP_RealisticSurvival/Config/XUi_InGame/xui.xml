@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<!-- Trader quests are disabled by Sandbox and their page is removed from navigation. -->
+	<remove xpath="/xui/window_group[@name='quests']" />
+
+	<!-- Do not instantiate challenge controllers when all gameplay challenges are disabled. -->
+	<remove xpath="/xui/window_group[@name='challenges']" />
+	<!-- The HUD tracker is a separate controller from the challenge page. Removing it
+	     prevents the disabled tutorial objective from resurfacing with an invalid max. -->
+	<remove xpath="/xui/window_group[@name='toolbelt']/window[@name='windowQuestTracker']" />
+	<append xpath="/xui">
+		<window_group name="challenges">
+			<window name="fpEmptyChallenges" />
+		</window_group>
+	</append>
+</configs>

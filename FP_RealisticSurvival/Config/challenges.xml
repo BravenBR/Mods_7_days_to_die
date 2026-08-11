@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<!-- The 3.1 loader requires at least one complete challenge definition. This hidden,
+	     unreachable entry keeps the data file valid while the visible page stays empty. -->
+	<remove xpath="/challenges/*" />
+	<append xpath="/challenges">
+		<challenge_category name="FPDisabled" title_key="xuiChallenges" icon="ui_game_symbol_challenge_category1" show_type="cvar" show_value="$fp_challenges_visible" />
+		<challenge_group category="FPDisabled" name="FPDisabled" title_key="xuiChallenges" hidden_by="FPDisabled" />
+		<challenge name="fpDisabledChallenge" title_key="xuiChallenges" icon="ui_game_symbol_pen" group="FPDisabled" hidden_by="fpDisabledChallenge">
+			<objective type="Gather" item="resourceYuccaFibers" count="2147483647" />
+		</challenge>
+	</append>
+</configs>

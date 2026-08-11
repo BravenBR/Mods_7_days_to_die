@@ -1,0 +1,8 @@
+C:\Program Files (x86)\Steam\steamapps\common\7 Days To Die\Mods\FP_RealisticSurvival\_build\v3\FP_ProfessionSystem.deps.json
+C:\Program Files (x86)\Steam\steamapps\common\7 Days To Die\Mods\FP_RealisticSurvival\_build\v3\FP_ProfessionSystem.dll
+C:\Program Files (x86)\Steam\steamapps\common\7 Days To Die\Mods\FP_RealisticSurvival\Source\obj\Release\FPProfessionSystem.csproj.AssemblyReference.cache
+C:\Program Files (x86)\Steam\steamapps\common\7 Days To Die\Mods\FP_RealisticSurvival\Source\obj\Release\FPProfessionSystem.GeneratedMSBuildEditorConfig.editorconfig
+C:\Program Files (x86)\Steam\steamapps\common\7 Days To Die\Mods\FP_RealisticSurvival\Source\obj\Release\FPProfessionSystem.AssemblyInfoInputs.cache
+C:\Program Files (x86)\Steam\steamapps\common\7 Days To Die\Mods\FP_RealisticSurvival\Source\obj\Release\FPProfessionSystem.AssemblyInfo.cs
+C:\Program Files (x86)\Steam\steamapps\common\7 Days To Die\Mods\FP_RealisticSurvival\Source\obj\Release\FPProfessionSystem.csproj.CoreCompileInputs.cache
+C:\Program Files (x86)\Steam\steamapps\common\7 Days To Die\Mods\FP_RealisticSurvival\Source\obj\Release\FP_ProfessionSystem.dll

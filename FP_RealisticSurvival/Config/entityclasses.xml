@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<!-- The Duke's note is not part of the Realistic Survival starting inventory. -->
+	<set xpath="/entity_classes/entity_class[@name='playerMale']/property[@class='ItemsOnEnterGame']/property[@name='GameModeSurvival']/@value">drinkJarBoiledWater=2,foodCanChili,medicalFirstAidBandage,meleeToolTorch</set>
+
+	<!-- Death no longer creates vanilla XP debt or the early-game XP protection status. -->
+	<set xpath="/entity_classes/entity_class[@name='playerMale']//triggered_effect[@trigger='onSelfRespawn' and @action='AddBuff' and contains(@buff,'buffNearDeathTraumaTrigger')]/@buff">buffStatusCheck01,buffStatusCheck02,buffSmellCheck,buffDeathFoodDrinkAdjust</set>
+	<set xpath="/entity_classes/entity_class[@name='playerMale']//passive_effect[@name='ExpDeficitPerDeathPercentage']/@value">0</set>
+	<set xpath="/entity_classes/entity_class[@name='playerMale']//passive_effect[@name='ExpDeficitMaxPercentage']/@value">0</set>
+</configs>

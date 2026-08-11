@@ -1,0 +1,2591 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<!-- Sale-oriented economy pass for common loot, salvage, and rare finds. -->
+	<set xpath="/items/item[@name='oldCash']/property[@name='EconomicValue']/@value">20</set>
+
+	<!-- The Duke note remains only as an inert compatibility definition and is never distributed. -->
+	<remove xpath="/items/item[@name='noteDuke01']/effect_group/triggered_effect" />
+	<set xpath="/items/item[@name='noteDuke01']/property[@name='CreativeMode']/@value">None</set>
+
+	<set xpath="/items/item[@name='resourceSilverNugget']/property[@name='EconomicValue']/@value">400</set>
+	<set xpath="/items/item[@name='resourceGoldNugget']/property[@name='EconomicValue']/@value">1100</set>
+	<set xpath="/items/item[@name='resourceRawDiamond']/property[@name='EconomicValue']/@value">2500</set>
+
+	<set xpath="/items/item[@name='resourceDoorKnob']/property[@name='EconomicValue']/@value">80</set>
+	<set xpath="/items/item[@name='resourceCandleStick']/property[@name='EconomicValue']/@value">250</set>
+	<set xpath="/items/item[@name='resourceFishingWeight']/property[@name='EconomicValue']/@value">60</set>
+	<set xpath="/items/item[@name='resourceTrophy1']/property[@name='EconomicValue']/@value">100</set>
+	<set xpath="/items/item[@name='resourceTrophy2']/property[@name='EconomicValue']/@value">120</set>
+
+	<set xpath="/items/item[@name='resourceScrapPolymers']/property[@name='EconomicValue']/@value">25</set>
+	<set xpath="/items/item[@name='resourceElectricParts']/property[@name='EconomicValue']/@value">70</set>
+	<set xpath="/items/item[@name='resourceMechanicalParts']/property[@name='EconomicValue']/@value">70</set>
+	<set xpath="/items/item[@name='resourceHeadlight']/property[@name='EconomicValue']/@value">250</set>
+	<set xpath="/items/item[@name='resourceAcid']/property[@name='EconomicValue']/@value">300</set>
+
+	<set xpath="/items/item[@name='resourceRepairKit']/property[@name='EconomicValue']/@value">300</set>
+	<set xpath="/items/item[@name='resourceArmorCraftingKit']/property[@name='EconomicValue']/@value">450</set>
+	<set xpath="/items/item[@name='resourceLegendaryParts']/property[@name='EconomicValue']/@value">1000</set>
+
+	<set xpath="/items/item[@name='smallEngine']/property[@name='EconomicValue']/@value">1600</set>
+	<set xpath="/items/item[@name='carBattery']/property[@name='EconomicValue']/@value">1200</set>
+
+	<set xpath="/items/item[@name='drugVitamins']/property[@name='EconomicValue']/@value">120</set>
+	<set xpath="/items/item[@name='drugPainkillers']/property[@name='EconomicValue']/@value">120</set>
+	<set xpath="/items/item[@name='drugHerbalAntibiotics']/property[@name='EconomicValue']/@value">180</set>
+	<set xpath="/items/item[@name='drugAntibiotics']/property[@name='EconomicValue']/@value">350</set>
+	<set xpath="/items/item[@name='drugSteroids']/property[@name='EconomicValue']/@value">350</set>
+	<set xpath="/items/item[@name='drugRecog']/property[@name='EconomicValue']/@value">400</set>
+	<set xpath="/items/item[@name='foodHoney']/property[@name='EconomicValue']/@value">150</set>
+
+	<!-- Vanilla Physician was removed; keep medical self-healing functional. -->
+	<set xpath="/items/item//triggered_effect[@action='ModifyCVar' and @cvar='medRegHealthIncSpeed' and @value='@$medicRegHealthIncreaseSpeed']/@value">2</set>
+
+	<!-- Weapon, tool, and armor parts are strong sell targets in a no-job economy. -->
+	<set xpath="/items/item[property[@name='Tags' and contains(concat(',', @value, ','), ',parts,')]]/property[@name='EconomicValue']/@value">450</set>
+	<append xpath="/items/item[property[@name='Tags' and contains(concat(',', @value, ','), ',parts,')] and not(property[@name='EconomicValue'])]">
+		<property name="EconomicValue" value="450" />
+	</append>
+
+	<set xpath="/items/item[@name='casinoCoin']/property[@name='Stacknumber']/@value">30000</set>
+
+	<!-- The vanilla respec elixir has no role in the profession system. -->
+	<append xpath="/items/item[@name='drinkJarGrandpasForgettingElixir']">
+		<property name="CreativeMode" value="None" />
+	</append>
+	<set xpath="/items/item[@name='drinkJarGrandpasForgettingElixir']/property[@name='SellableToTrader']/@value">false</set>
+
+	<!-- Books, magazines and schematics remain as inert compatibility definitions only. -->
+	<set xpath="/items/item[starts-with(@name,'book') or contains(@name,'SkillMagazine') or contains(@name,'Schematic') or contains(@name,'BookBundle')]/property[@name='CreativeMode']/@value">None</set>
+	<append xpath="/items/item[starts-with(@name,'book') or contains(@name,'SkillMagazine') or contains(@name,'Schematic') or contains(@name,'BookBundle')][not(property[@name='CreativeMode'])]">
+		<property name="CreativeMode" value="None" />
+	</append>
+	<append xpath="/items/item[starts-with(@name,'book') or contains(@name,'SkillMagazine') or contains(@name,'Schematic') or contains(@name,'BookBundle')][not(property[@name='SellableToTrader'])]">
+		<property name="SellableToTrader" value="false" />
+	</append>
+
+	<!-- Nerd outfit magazine bonus becomes a direct crafting-speed bonus. -->
+	<remove xpath="/items/item[@name='armorNerdOutfit']//triggered_effect[contains(@cvar,'nerdOutfitSkillPointChance')]" />
+	<remove xpath="/items/item[@name='armorNerdOutfit']/effect_group/display_value[@name='dAttributeLevel']" />
+	<append xpath="/items/item[@name='armorNerdOutfit']/effect_group[@name='NerdOutfit']">
+		<passive_effect name="CraftingTime" operation="perc_add" value="-.05,-.10,-.15,-.20,-.25,-.35" tier="1,2,3,4,5,6" />
+	</append>
+
+	<!-- Remove the obsolete anti-radiated-zombie mod and its schematic/bundle references. -->
+	<remove xpath="/items/item[@name='modGunMeleeRadRemoverSchematic']" />
+
+	<!-- One-use trader scroll that protects profession progress from the permadeath reset. -->
+	<append xpath="/items">
+		<item name="fpProfessionMemoryScroll">
+			<property name="Extends" value="blankNoteMaster" />
+			<property name="CustomIcon" value="fpSkillPointScroll" />
+			<property name="DisplayType" value="book" />
+			<property name="HoldType" value="45" />
+			<property name="Material" value="Mpaper" />
+			<property name="Stacknumber" value="1" />
+			<property name="EconomicValue" value="166667" />
+			<property name="SellableToTrader" value="false" />
+			<property name="CreativeMode" value="None" />
+			<property name="Group" value="Special Items" />
+			<property name="DescriptionKey" value="fpProfessionMemoryScrollDesc" />
+			<property class="Action0">
+				<property name="Class" value="Eat" />
+				<property name="Delay" value="2" />
+				<property name="PromptTitle" value="fpProfessionMemoryScrollPromptTitle" />
+				<property name="PromptDescription" value="fpProfessionMemoryScrollPromptDesc" />
+				<property name="Sound_start" value="read_mod" />
+				<property name="Sound_in_head" value="true" />
+			</property>
+			<effect_group>
+				<triggered_effect trigger="onSelfPrimaryActionEnd" action="ModifyCVar" cvar="fp_professions_no_reset" operation="set" value="1" />
+			</effect_group>
+		</item>
+	</append>
+	<!-- FP_PROFESSION_UNLOCKEDBY_PATCHES -->
+	<append xpath="/items/item[@name='meleeToolShovelT0StoneShovel']">
+		<property name="UnlockedBy" value="fpMiner" />
+	</append>
+	<set xpath="/items/item[@name='meleeToolPickT1IronPickaxe']/property[@name='UnlockedBy']/@value">fpMiner</set>
+	<set xpath="/items/item[@name='meleeToolShovelT1IronShovel']/property[@name='UnlockedBy']/@value">fpMiner</set>
+	<set xpath="/items/item[@name='meleeToolPickT2SteelPickaxe']/property[@name='UnlockedBy']/@value">fpMiner</set>
+	<set xpath="/items/item[@name='meleeToolShovelT2SteelShovel']/property[@name='UnlockedBy']/@value">fpMiner</set>
+	<set xpath="/items/item[@name='resourceRockSmallBundle']/property[@name='UnlockedBy']/@value">fpMiner</set>
+	<append xpath="/items/item[@name='resourceScrapIronBundle']">
+		<property name="UnlockedBy" value="fpMiner" />
+	</append>
+	<set xpath="/items/item[@name='meleeToolPickT3Auger']/property[@name='UnlockedBy']/@value">fpMiner</set>
+	<append xpath="/items/item[@name='resourceOilShaleBundle']">
+		<property name="UnlockedBy" value="fpMiner" />
+	</append>
+	<append xpath="/items/item[@name='resourcePotassiumNitratePowderBundle']">
+		<property name="UnlockedBy" value="fpMiner" />
+	</append>
+	<append xpath="/items/item[@name='resourceLeadBundle']">
+		<property name="UnlockedBy" value="fpMiner" />
+	</append>
+	<append xpath="/items/item[@name='resourceCoalBundle']">
+		<property name="UnlockedBy" value="fpMiner" />
+	</append>
+	<append xpath="/items/item[@name='resourceScrapBrassBundle']">
+		<property name="UnlockedBy" value="fpMiner" />
+	</append>
+	<append xpath="/items/item[@name='meleeToolRepairT0StoneAxe']">
+		<property name="UnlockedBy" value="fpLumberjack" />
+	</append>
+	<append xpath="/items/item[@name='resourceWoodBundle']">
+		<property name="UnlockedBy" value="fpLumberjack" />
+	</append>
+	<set xpath="/items/item[@name='meleeToolAxeT1IronFireaxe']/property[@name='UnlockedBy']/@value">fpLumberjack</set>
+	<set xpath="/items/item[@name='meleeToolAxeT2SteelAxe']/property[@name='UnlockedBy']/@value">fpLumberjack</set>
+	<set xpath="/items/item[@name='meleeToolAxeT3Chainsaw']/property[@name='UnlockedBy']/@value">fpLumberjack</set>
+	<append xpath="/items/item[@name='gunHandgunT0PipePistol']">
+		<property name="UnlockedBy" value="fpGunslinger" />
+	</append>
+	<append xpath="/items/item[@name='ammo9mmBulletBall']">
+		<property name="UnlockedBy" value="fpGunslinger" />
+	</append>
+	<append xpath="/items/item[@name='ammo44MagnumBulletBall']">
+		<property name="UnlockedBy" value="fpGunslinger" />
+	</append>
+	<set xpath="/items/item[@name='gunHandgunT1Pistol']/property[@name='UnlockedBy']/@value">fpGunslinger</set>
+	<set xpath="/items/item[@name='gunHandgunT2Magnum44']/property[@name='UnlockedBy']/@value">fpGunslinger</set>
+	<set xpath="/items/item[@name='ammo44MagnumBulletHP']/property[@name='UnlockedBy']/@value">fpGunslinger</set>
+	<set xpath="/items/item[@name='gunHandgunT3DesertVulture']/property[@name='UnlockedBy']/@value">fpGunslinger</set>
+	<set xpath="/items/item[@name='ammo9mmBulletHP']/property[@name='UnlockedBy']/@value">fpGunslinger</set>
+	<set xpath="/items/item[@name='ammo9mmBulletAP']/property[@name='UnlockedBy']/@value">fpGunslinger</set>
+	<set xpath="/items/item[@name='ammo44MagnumBulletAP']/property[@name='UnlockedBy']/@value">fpGunslinger</set>
+	<append xpath="/items/item[@name='ammoBundle9mmBulletBall']">
+		<property name="UnlockedBy" value="fpGunslinger" />
+	</append>
+	<append xpath="/items/item[@name='ammoBundle9mmBulletHP']">
+		<property name="UnlockedBy" value="fpGunslinger" />
+	</append>
+	<append xpath="/items/item[@name='ammoBundle9mmBulletAP']">
+		<property name="UnlockedBy" value="fpGunslinger" />
+	</append>
+	<set xpath="/items/item[@name='ammoBundle44MagnumBulletBall']/property[@name='UnlockedBy']/@value">fpGunslinger</set>
+	<append xpath="/items/item[@name='ammoBundle44MagnumBulletHP']">
+		<property name="UnlockedBy" value="fpGunslinger" />
+	</append>
+	<append xpath="/items/item[@name='ammoBundle44MagnumBulletAP']">
+		<property name="UnlockedBy" value="fpGunslinger" />
+	</append>
+	<set xpath="/items/item[@name='gunHandgunT3SMG5']/property[@name='UnlockedBy']/@value">fpSmg</set>
+	<append xpath="/items/item[@name='gunMGT0PipeMachineGun']">
+		<property name="UnlockedBy" value="fpRifleman" />
+	</append>
+	<append xpath="/items/item[@name='ammo762mmBulletBall']">
+		<property name="UnlockedBy" value="fpRifleman" />
+	</append>
+	<set xpath="/items/item[@name='gunMGT1AK47']/property[@name='UnlockedBy']/@value">fpRifleman</set>
+	<set xpath="/items/item[@name='ammo762mmBulletHP']/property[@name='UnlockedBy']/@value">fpRifleman</set>
+	<set xpath="/items/item[@name='gunMGT2TacticalAR']/property[@name='UnlockedBy']/@value">fpRifleman</set>
+	<set xpath="/items/item[@name='ammo762mmBulletAP']/property[@name='UnlockedBy']/@value">fpRifleman</set>
+	<set xpath="/items/item[@name='gunMGT3M60']/property[@name='UnlockedBy']/@value">fpRifleman</set>
+	<set xpath="/items/item[@name='ammoBundle762mmBulletBall']/property[@name='UnlockedBy']/@value">fpRifleman</set>
+	<set xpath="/items/item[@name='ammoBundle762mmBulletHP']/property[@name='UnlockedBy']/@value">fpRifleman</set>
+	<set xpath="/items/item[@name='ammoBundle762mmBulletAP']/property[@name='UnlockedBy']/@value">fpRifleman</set>
+	<append xpath="/items/item[@name='gunRifleT0PipeRifle']">
+		<property name="UnlockedBy" value="fpSharpshooter" />
+	</append>
+	<set xpath="/items/item[@name='gunRifleT1HuntingRifle']/property[@name='UnlockedBy']/@value">fpSharpshooter</set>
+	<set xpath="/items/item[@name='gunRifleT2LeverActionRifle']/property[@name='UnlockedBy']/@value">fpSharpshooter</set>
+	<set xpath="/items/item[@name='gunRifleT3SniperRifle']/property[@name='UnlockedBy']/@value">fpSharpshooter</set>
+	<append xpath="/items/item[@name='gunBowT0PrimitiveBow']">
+		<property name="UnlockedBy" value="fpHunter" />
+	</append>
+	<append xpath="/items/item[@name='ammoArrowStone']">
+		<property name="UnlockedBy" value="fpHunter" />
+	</append>
+	<set xpath="/items/item[@name='gunBowT1WoodenBow']/property[@name='UnlockedBy']/@value">fpHunter</set>
+	<append xpath="/items/item[@name='ammoArrowIron']">
+		<property name="UnlockedBy" value="fpHunter" />
+	</append>
+	<set xpath="/items/item[@name='ammoArrowFlaming']/property[@name='UnlockedBy']/@value">fpHunter</set>
+	<set xpath="/items/item[@name='ammoArrowSteelAP']/property[@name='UnlockedBy']/@value">fpHunter</set>
+	<append xpath="/items/item[@name='ammoBundleArrowIron']">
+		<property name="UnlockedBy" value="fpHunter" />
+	</append>
+	<set xpath="/items/item[@name='gunBowT3CompoundBow']/property[@name='UnlockedBy']/@value">fpHunter</set>
+	<set xpath="/items/item[@name='ammoArrowExploding']/property[@name='UnlockedBy']/@value">fpHunter</set>
+	<set xpath="/items/item[@name='ammoBundleArrowStone']/property[@name='UnlockedBy']/@value">fpHunter</set>
+	<append xpath="/items/item[@name='ammoBundleArrowSteelAP']">
+		<property name="UnlockedBy" value="fpHunter" />
+	</append>
+	<append xpath="/items/item[@name='ammoBundleArrowFlaming']">
+		<property name="UnlockedBy" value="fpHunter" />
+	</append>
+	<append xpath="/items/item[@name='ammoBundleArrowExploding']">
+		<property name="UnlockedBy" value="fpHunter" />
+	</append>
+	<append xpath="/items/item[@name='ammoCrossbowBoltStone']">
+		<property name="UnlockedBy" value="fpCrossbowman" />
+	</append>
+	<set xpath="/items/item[@name='gunBowT1IronCrossbow']/property[@name='UnlockedBy']/@value">fpCrossbowman</set>
+	<append xpath="/items/item[@name='ammoCrossbowBoltIron']">
+		<property name="UnlockedBy" value="fpCrossbowman" />
+	</append>
+	<set xpath="/items/item[@name='ammoCrossbowBoltFlaming']/property[@name='UnlockedBy']/@value">fpCrossbowman</set>
+	<set xpath="/items/item[@name='ammoCrossbowBoltSteelAP']/property[@name='UnlockedBy']/@value">fpCrossbowman</set>
+	<append xpath="/items/item[@name='ammoBundleCrossbowBoltIron']">
+		<property name="UnlockedBy" value="fpCrossbowman" />
+	</append>
+	<set xpath="/items/item[@name='gunBowT3CompoundCrossbow']/property[@name='UnlockedBy']/@value">fpCrossbowman</set>
+	<set xpath="/items/item[@name='ammoCrossbowBoltExploding']/property[@name='UnlockedBy']/@value">fpCrossbowman</set>
+	<append xpath="/items/item[@name='ammoBundleCrossbowBoltStone']">
+		<property name="UnlockedBy" value="fpCrossbowman" />
+	</append>
+	<append xpath="/items/item[@name='ammoBundleCrossbowBoltSteelAP']">
+		<property name="UnlockedBy" value="fpCrossbowman" />
+	</append>
+	<append xpath="/items/item[@name='ammoBundleCrossbowBoltFlaming']">
+		<property name="UnlockedBy" value="fpCrossbowman" />
+	</append>
+	<append xpath="/items/item[@name='ammoBundleCrossbowBoltExploding']">
+		<property name="UnlockedBy" value="fpCrossbowman" />
+	</append>
+	<append xpath="/items/item[@name='gunShotgunT0PipeShotgun']">
+		<property name="UnlockedBy" value="fpShotgunner" />
+	</append>
+	<append xpath="/items/item[@name='ammoShotgunShell']">
+		<property name="UnlockedBy" value="fpShotgunner" />
+	</append>
+	<set xpath="/items/item[@name='gunShotgunT1DoubleBarrel']/property[@name='UnlockedBy']/@value">fpShotgunner</set>
+	<set xpath="/items/item[@name='ammoShotgunSlug']/property[@name='UnlockedBy']/@value">fpShotgunner</set>
+	<set xpath="/items/item[@name='gunShotgunT2PumpShotgun']/property[@name='UnlockedBy']/@value">fpShotgunner</set>
+	<set xpath="/items/item[@name='ammoShotgunBreachingSlug']/property[@name='UnlockedBy']/@value">fpShotgunner</set>
+	<set xpath="/items/item[@name='gunShotgunT3AutoShotgun']/property[@name='UnlockedBy']/@value">fpShotgunner</set>
+	<set xpath="/items/item[@name='ammoBundleShotgunShell']/property[@name='UnlockedBy']/@value">fpShotgunner</set>
+	<append xpath="/items/item[@name='ammoBundleShotgunSlug']">
+		<property name="UnlockedBy" value="fpShotgunner" />
+	</append>
+	<append xpath="/items/item[@name='ammoBundleShotgunBreachingSlug']">
+		<property name="UnlockedBy" value="fpShotgunner" />
+	</append>
+	<append xpath="/items/item[@name='meleeWpnBladeT0BoneKnife']">
+		<property name="UnlockedBy" value="fpAssassin" />
+	</append>
+	<set xpath="/items/item[@name='meleeWpnBladeT1HuntingKnife']/property[@name='UnlockedBy']/@value">fpAssassin</set>
+	<set xpath="/items/item[@name='meleeWpnBladeT3Machete']/property[@name='UnlockedBy']/@value">fpAssassin</set>
+	<append xpath="/items/item[@name='meleeWpnKnucklesT0LeatherKnuckles']">
+		<property name="UnlockedBy" value="fpBrawler" />
+	</append>
+	<set xpath="/items/item[@name='meleeWpnKnucklesT1IronKnuckles']/property[@name='UnlockedBy']/@value">fpBrawler</set>
+	<set xpath="/items/item[@name='meleeWpnKnucklesT3SteelKnuckles']/property[@name='UnlockedBy']/@value">fpBrawler</set>
+	<append xpath="/items/item[@name='meleeWpnSledgeT0StoneSledgehammer']">
+		<property name="UnlockedBy" value="fpCrusher" />
+	</append>
+	<set xpath="/items/item[@name='meleeWpnSledgeT1IronSledgehammer']/property[@name='UnlockedBy']/@value">fpCrusher</set>
+	<set xpath="/items/item[@name='meleeWpnSledgeT3SteelSledgehammer']/property[@name='UnlockedBy']/@value">fpCrusher</set>
+	<append xpath="/items/item[@name='meleeWpnClubT0WoodenClub']">
+		<property name="UnlockedBy" value="fpClubs" />
+	</append>
+	<set xpath="/items/item[@name='meleeWpnClubT1BaseballBat']/property[@name='UnlockedBy']/@value">fpClubs</set>
+	<set xpath="/items/item[@name='meleeWpnClubT3SteelClub']/property[@name='UnlockedBy']/@value">fpClubs</set>
+	<append xpath="/items/item[@name='meleeWpnSpearT0StoneSpear']">
+		<property name="UnlockedBy" value="fpSpearman" />
+	</append>
+	<set xpath="/items/item[@name='meleeWpnSpearT1IronSpear']/property[@name='UnlockedBy']/@value">fpSpearman</set>
+	<set xpath="/items/item[@name='meleeWpnSpearT3SteelSpear']/property[@name='UnlockedBy']/@value">fpSpearman</set>
+	<append xpath="/items/item[@name='meleeWpnBatonT0PipeBaton']">
+		<property name="UnlockedBy" value="fpBaton" />
+	</append>
+	<set xpath="/items/item[@name='meleeWpnBatonT2StunBaton']/property[@name='UnlockedBy']/@value">fpBaton</set>
+	<set xpath="/items/item[@name='armorPrimitiveMaster']/property[@name='UnlockedBy']/@value">fpLightArmor</set>
+	<append xpath="/items/item[@name='armorPrimitiveHelmet']">
+		<property name="UnlockedBy" value="fpLightArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorPrimitiveOutfit']">
+		<property name="UnlockedBy" value="fpLightArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorPrimitiveGloves']">
+		<property name="UnlockedBy" value="fpLightArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorPrimitiveBoots']">
+		<property name="UnlockedBy" value="fpLightArmor" />
+	</append>
+	<set xpath="/items/item[@name='armorLightMaster']/property[@name='UnlockedBy']/@value">fpLightArmor</set>
+	<append xpath="/items/item[@name='armorLumberjackHelmet']">
+		<property name="UnlockedBy" value="fpLightArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorLumberjackOutfit']">
+		<property name="UnlockedBy" value="fpLightArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorLumberjackGloves']">
+		<property name="UnlockedBy" value="fpLightArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorLumberjackBoots']">
+		<property name="UnlockedBy" value="fpLightArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorPreacherHelmet']">
+		<property name="UnlockedBy" value="fpLightArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorPreacherOutfit']">
+		<property name="UnlockedBy" value="fpLightArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorPreacherGloves']">
+		<property name="UnlockedBy" value="fpLightArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorPreacherBoots']">
+		<property name="UnlockedBy" value="fpLightArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorRogueHelmet']">
+		<property name="UnlockedBy" value="fpLightArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorRogueOutfit']">
+		<property name="UnlockedBy" value="fpLightArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorRogueGloves']">
+		<property name="UnlockedBy" value="fpLightArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorRogueBoots']">
+		<property name="UnlockedBy" value="fpLightArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorAthleticHelmet']">
+		<property name="UnlockedBy" value="fpLightArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorAthleticOutfit']">
+		<property name="UnlockedBy" value="fpLightArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorAthleticGloves']">
+		<property name="UnlockedBy" value="fpLightArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorAthleticBoots']">
+		<property name="UnlockedBy" value="fpLightArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorEnforcerHelmet']">
+		<property name="UnlockedBy" value="fpLightArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorEnforcerOutfit']">
+		<property name="UnlockedBy" value="fpLightArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorEnforcerGloves']">
+		<property name="UnlockedBy" value="fpLightArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorEnforcerBoots']">
+		<property name="UnlockedBy" value="fpLightArmor" />
+	</append>
+	<set xpath="/items/item[@name='armorMediumMaster']/property[@name='UnlockedBy']/@value">fpMediumArmor</set>
+	<append xpath="/items/item[@name='armorFarmerHelmet']">
+		<property name="UnlockedBy" value="fpMediumArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorFarmerOutfit']">
+		<property name="UnlockedBy" value="fpMediumArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorFarmerGloves']">
+		<property name="UnlockedBy" value="fpMediumArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorFarmerBoots']">
+		<property name="UnlockedBy" value="fpMediumArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorBikerHelmet']">
+		<property name="UnlockedBy" value="fpMediumArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorBikerOutfit']">
+		<property name="UnlockedBy" value="fpMediumArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorBikerGloves']">
+		<property name="UnlockedBy" value="fpMediumArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorBikerBoots']">
+		<property name="UnlockedBy" value="fpMediumArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorScavengerHelmet']">
+		<property name="UnlockedBy" value="fpMediumArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorScavengerOutfit']">
+		<property name="UnlockedBy" value="fpMediumArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorScavengerGloves']">
+		<property name="UnlockedBy" value="fpMediumArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorScavengerBoots']">
+		<property name="UnlockedBy" value="fpMediumArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorRangerHelmet']">
+		<property name="UnlockedBy" value="fpMediumArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorRangerOutfit']">
+		<property name="UnlockedBy" value="fpMediumArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorRangerGloves']">
+		<property name="UnlockedBy" value="fpMediumArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorRangerBoots']">
+		<property name="UnlockedBy" value="fpMediumArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorCommandoHelmet']">
+		<property name="UnlockedBy" value="fpMediumArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorCommandoOutfit']">
+		<property name="UnlockedBy" value="fpMediumArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorCommandoGloves']">
+		<property name="UnlockedBy" value="fpMediumArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorCommandoBoots']">
+		<property name="UnlockedBy" value="fpMediumArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorAssassinHelmet']">
+		<property name="UnlockedBy" value="fpMediumArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorAssassinOutfit']">
+		<property name="UnlockedBy" value="fpMediumArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorAssassinGloves']">
+		<property name="UnlockedBy" value="fpMediumArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorAssassinBoots']">
+		<property name="UnlockedBy" value="fpMediumArmor" />
+	</append>
+	<set xpath="/items/item[@name='armorHeavyMaster']/property[@name='UnlockedBy']/@value">fpHeavyArmor</set>
+	<append xpath="/items/item[@name='armorMinerHelmet']">
+		<property name="UnlockedBy" value="fpHeavyArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorMinerOutfit']">
+		<property name="UnlockedBy" value="fpHeavyArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorMinerGloves']">
+		<property name="UnlockedBy" value="fpHeavyArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorMinerBoots']">
+		<property name="UnlockedBy" value="fpHeavyArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorNomadHelmet']">
+		<property name="UnlockedBy" value="fpHeavyArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorNomadOutfit']">
+		<property name="UnlockedBy" value="fpHeavyArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorNomadGloves']">
+		<property name="UnlockedBy" value="fpHeavyArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorNomadBoots']">
+		<property name="UnlockedBy" value="fpHeavyArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorNerdHelmet']">
+		<property name="UnlockedBy" value="fpHeavyArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorNerdOutfit']">
+		<property name="UnlockedBy" value="fpHeavyArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorNerdGloves']">
+		<property name="UnlockedBy" value="fpHeavyArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorNerdBoots']">
+		<property name="UnlockedBy" value="fpHeavyArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorRaiderHelmet']">
+		<property name="UnlockedBy" value="fpHeavyArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorRaiderOutfit']">
+		<property name="UnlockedBy" value="fpHeavyArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorRaiderGloves']">
+		<property name="UnlockedBy" value="fpHeavyArmor" />
+	</append>
+	<append xpath="/items/item[@name='armorRaiderBoots']">
+		<property name="UnlockedBy" value="fpHeavyArmor" />
+	</append>
+	<append xpath="/items/item[@name='foodCharredMeat']">
+		<property name="UnlockedBy" value="fpCook" />
+	</append>
+	<append xpath="/items/item[@name='foodEggBoiled']">
+		<property name="UnlockedBy" value="fpCook" />
+	</append>
+	<append xpath="/items/item[@name='drinkJarBoiledWater']">
+		<property name="UnlockedBy" value="fpCook" />
+	</append>
+	<set xpath="/items/item[@name='foodCornOnTheCob']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='foodBakedPotato']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='foodCornBread']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='foodGrilledMeat']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='drinkJarGoldenRodTea']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='drinkJarHoneyTea']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='foodBoiledMeat']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='foodBaconAndEggs']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='drinkJarRedTea']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='drinkJarYuccaJuice']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='drinkJarCoffee']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='drinkJarBlackStrapCoffee']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='foodPumpkinBread']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='foodBlueberryPie']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='foodPumpkinPie']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='foodPumpkinCheesecake']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='foodVegetableStew']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='foodMeatStew']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='foodSteakAndPotato']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='drinkJarPureMineralWater']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='drinkYuccaJuiceSmoothie']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='drinkJarBeer']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='foodHoboStew']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='foodFishTacos']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='foodChiliDog']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='foodShamChowder']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='foodHoneyGlazedSham']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='foodCanSham']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='foodTunaFishGravyToast']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='foodShepardsPie']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='foodSpaghetti']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='foodGumboStew']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='foodHoneyBrisket']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='drinkJarGrandpasAwesomeSauce']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='drinkJarGrandpasMoonshine']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='drinkJarGrandpasLearningElixir']/property[@name='UnlockedBy']/@value">fpCook</set>
+	<set xpath="/items/item[@name='resourceCloth']/property[@name='UnlockedBy']/@value">fpFarmer</set>
+	<set xpath="/items/item[@name='resourceLockPick']/property[@name='UnlockedBy']/@value">fpLocksmith</set>
+	<set xpath="/items/item[@name='resourceLockPickBundle']/property[@name='UnlockedBy']/@value">fpLocksmith</set>
+	<append xpath="/items/item[@name='thrownAmmoMolotovCocktail']">
+		<property name="UnlockedBy" value="fpDemolition" />
+	</append>
+	<set xpath="/items/item[@name='thrownAmmoPipeBomb']/property[@name='UnlockedBy']/@value">fpDemolition</set>
+	<set xpath="/items/item[@name='thrownGrenade']/property[@name='UnlockedBy']/@value">fpDemolition</set>
+	<set xpath="/items/item[@name='thrownDynamite']/property[@name='UnlockedBy']/@value">fpDemolition</set>
+	<set xpath="/items/item[@name='thrownGrenadeContact']/property[@name='UnlockedBy']/@value">fpDemolition</set>
+	<set xpath="/items/item[@name='resourceGunPowderBundle']/property[@name='UnlockedBy']/@value">fpDemolition</set>
+	<set xpath="/items/item[@name='thrownTimedCharge']/property[@name='UnlockedBy']/@value">fpDemolition</set>
+	<set xpath="/items/item[@name='resourceRocketTip']/property[@name='UnlockedBy']/@value">fpDemolition</set>
+	<set xpath="/items/item[@name='resourceRocketCasing']/property[@name='UnlockedBy']/@value">fpDemolition</set>
+	<append xpath="/items/item[@name='ammoRocketFrag']">
+		<property name="UnlockedBy" value="fpDemolition" />
+	</append>
+	<set xpath="/items/item[@name='ammoRocketHE']/property[@name='UnlockedBy']/@value">fpDemolition</set>
+	<set xpath="/items/item[@name='gunExplosivesT3RocketLauncher']/property[@name='UnlockedBy']/@value">fpDemolition</set>
+	<append xpath="/items/item[@name='meleeToolWireTool']">
+		<property name="UnlockedBy" value="fpEngineer" />
+	</append>
+	<set xpath="/items/item[@name='toolBellows']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<set xpath="/items/item[@name='gunBotT1JunkSledge']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<set xpath="/items/item[@name='toolAnvil']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<set xpath="/items/item[@name='gunBotT2JunkTurret']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<append xpath="/items/item[@name='ammoJunkTurretRegular']">
+		<property name="UnlockedBy" value="fpEngineer" />
+	</append>
+	<append xpath="/items/item[@name='ammoDartIron']">
+		<property name="UnlockedBy" value="fpEngineer" />
+	</append>
+	<set xpath="/items/item[@name='ammoJunkTurretShell']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<set xpath="/items/item[@name='gunBotT3JunkDrone']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<set xpath="/items/item[@name='ammoJunkTurretAP']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<set xpath="/items/item[@name='toolForgeCrucible']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<set xpath="/items/item[@name='ammoBundleJunkTurretRegular']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<append xpath="/items/item[@name='ammoBundleJunkTurretShell']">
+		<property name="UnlockedBy" value="fpEngineer" />
+	</append>
+	<append xpath="/items/item[@name='ammoBundleJunkTurretAP']">
+		<property name="UnlockedBy" value="fpEngineer" />
+	</append>
+	<set xpath="/items/item[@name='meleeToolSalvageT1Wrench']/property[@name='UnlockedBy']/@value">fpMechanic</set>
+	<set xpath="/items/item[@name='vehicleWheels']/property[@name='UnlockedBy']/@value">fpMechanic</set>
+	<set xpath="/items/item[@name='vehicleBicycleChassis']/property[@name='UnlockedBy']/@value">fpMechanic</set>
+	<set xpath="/items/item[@name='vehicleBicycleHandlebars']/property[@name='UnlockedBy']/@value">fpMechanic</set>
+	<append xpath="/items/item[@name='vehicleBicyclePlaceable']">
+		<property name="UnlockedBy" value="fpMechanic" />
+	</append>
+	<set xpath="/items/item[@name='meleeToolSalvageT2Ratchet']/property[@name='UnlockedBy']/@value">fpMechanic</set>
+	<set xpath="/items/item[@name='vehicleMinibikeChassis']/property[@name='UnlockedBy']/@value">fpMechanic</set>
+	<set xpath="/items/item[@name='vehicleMinibikeHandlebars']/property[@name='UnlockedBy']/@value">fpMechanic</set>
+	<append xpath="/items/item[@name='vehicleMinibikePlaceable']">
+		<property name="UnlockedBy" value="fpMechanic" />
+	</append>
+	<set xpath="/items/item[@name='resourceOil']/property[@name='UnlockedBy']/@value">fpMechanic</set>
+	<set xpath="/items/item[@name='ammoGasCan']/property[@name='UnlockedBy']/@value">fpMechanic</set>
+	<set xpath="/items/item[@name='meleeToolSalvageT3ImpactDriver']/property[@name='UnlockedBy']/@value">fpMechanic</set>
+	<set xpath="/items/item[@name='vehicleMotorcycleChassis']/property[@name='UnlockedBy']/@value">fpMechanic</set>
+	<set xpath="/items/item[@name='vehicleMotorcycleHandlebars']/property[@name='UnlockedBy']/@value">fpMechanic</set>
+	<append xpath="/items/item[@name='vehicleMotorcyclePlaceable']">
+		<property name="UnlockedBy" value="fpMechanic" />
+	</append>
+	<set xpath="/items/item[@name='ammoGasCanBundle']/property[@name='UnlockedBy']/@value">fpMechanic</set>
+	<set xpath="/items/item[@name='vehicleTruck4x4Chassis']/property[@name='UnlockedBy']/@value">fpMechanic</set>
+	<set xpath="/items/item[@name='vehicleTruck4x4Accessories']/property[@name='UnlockedBy']/@value">fpMechanic</set>
+	<append xpath="/items/item[@name='vehicleTruck4x4Placeable']">
+		<property name="UnlockedBy" value="fpMechanic" />
+	</append>
+	<set xpath="/items/item[@name='vehicleGyroCopterChassis']/property[@name='UnlockedBy']/@value">fpMechanic</set>
+	<set xpath="/items/item[@name='vehicleGyroCopterAccessories']/property[@name='UnlockedBy']/@value">fpMechanic</set>
+	<append xpath="/items/item[@name='vehicleGyrocopterPlaceable']">
+		<property name="UnlockedBy" value="fpMechanic" />
+	</append>
+	<set xpath="/items/item[@name='carBattery']/property[@name='UnlockedBy']/@value">fpMechanic</set>
+	<append xpath="/items/item[@name='medicalAloeCream']">
+		<property name="UnlockedBy" value="fpMedic" />
+	</append>
+	<append xpath="/items/item[@name='medicalBandage']">
+		<property name="UnlockedBy" value="fpMedic" />
+	</append>
+	<append xpath="/items/item[@name='medicalSplint']">
+		<property name="UnlockedBy" value="fpMedic" />
+	</append>
+	<set xpath="/items/item[@name='medicalFirstAidBandage']/property[@name='UnlockedBy']/@value">fpMedic</set>
+	<append xpath="/items/item[@name='drugVitamins']">
+		<property name="UnlockedBy" value="fpMedic" />
+	</append>
+	<append xpath="/items/item[@name='drugPainkillers']">
+		<property name="UnlockedBy" value="fpMedic" />
+	</append>
+	<set xpath="/items/item[@name='medicalPlasterCast']/property[@name='UnlockedBy']/@value">fpMedic</set>
+	<set xpath="/items/item[@name='drugHerbalAntibiotics']/property[@name='UnlockedBy']/@value">fpMedic</set>
+	<set xpath="/items/item[@name='medicalFirstAidKit']/property[@name='UnlockedBy']/@value">fpMedic</set>
+	<set xpath="/items/item[@name='drugRecog']/property[@name='UnlockedBy']/@value">fpMedic</set>
+	<set xpath="/items/item[@name='drugAntibiotics']/property[@name='UnlockedBy']/@value">fpMedic</set>
+	<set xpath="/items/item[@name='drugSteroids']/property[@name='UnlockedBy']/@value">fpMedic</set>
+	<append xpath="/items/item[@name='drugFortBites']">
+		<property name="UnlockedBy" value="fpMedic" />
+	</append>
+	<set xpath="/items/item[@name='meleeToolRepairT1ClawHammer']/property[@name='UnlockedBy']/@value">fpBuilder</set>
+	<set xpath="/items/item[@name='meleeToolRepairT3Nailgun']/property[@name='UnlockedBy']/@value">fpBuilder</set>
+	<set xpath="/items/item[@name='toolDewGatherer']/property[@name='UnlockedBy']/@value">fpSurvivor</set>
+	<set xpath="/items/item[@name='toolDewTarp']/property[@name='UnlockedBy']/@value">fpSurvivor</set>
+	<set xpath="/items/item[@name='toolDewFilter']/property[@name='UnlockedBy']/@value">fpSurvivor</set>
+	<set xpath="/items/item[@name='biomeWeatherItem1']/property[@name='UnlockedBy']/@value">fpSurvivor</set>
+	<set xpath="/items/item[@name='biomeWeatherItem2']/property[@name='UnlockedBy']/@value">fpSurvivor</set>
+	<set xpath="/items/item[@name='toolApiaryBroodBox']/property[@name='UnlockedBy']/@value">fpSurvivor</set>
+	<set xpath="/items/item[@name='toolApiarySmoker']/property[@name='UnlockedBy']/@value">fpSurvivor</set>
+	<set xpath="/items/item[@name='biomeWeatherItem3']/property[@name='UnlockedBy']/@value">fpSurvivor</set>
+	<set xpath="/items/item[@name='toolApiaryExtractor']/property[@name='UnlockedBy']/@value">fpSurvivor</set>
+	<set xpath="/items/item[@name='biomeWeatherItem4']/property[@name='UnlockedBy']/@value">fpSurvivor</set>
+	<!-- FP_PROFESSION_BONUS_ITEMS -->
+	<append xpath="/items">
+		<item name="fpBonus_fpMiner_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMiner_1Desc" />
+		</item>
+		<item name="fpBonus_fpMiner_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMiner_2Desc" />
+		</item>
+		<item name="fpBonus_fpMiner_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMiner_3Desc" />
+		</item>
+		<item name="fpBonus_fpMiner_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMiner_4Desc" />
+		</item>
+		<item name="fpBonus_fpMiner_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMiner_5Desc" />
+		</item>
+		<item name="fpBonus_fpMiner_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMiner_6Desc" />
+		</item>
+		<item name="fpBonus_fpLumberjack_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpLumberjack_1Desc" />
+		</item>
+		<item name="fpBonus_fpLumberjack_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpLumberjack_2Desc" />
+		</item>
+		<item name="fpBonus_fpLumberjack_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpLumberjack_3Desc" />
+		</item>
+		<item name="fpBonus_fpLumberjack_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpLumberjack_4Desc" />
+		</item>
+		<item name="fpBonus_fpLumberjack_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpLumberjack_5Desc" />
+		</item>
+		<item name="fpBonus_fpLumberjack_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpLumberjack_6Desc" />
+		</item>
+		<item name="fpBonus_fpGunslinger_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpGunslinger_1Desc" />
+		</item>
+		<item name="fpBonus_fpGunslinger_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpGunslinger_2Desc" />
+		</item>
+		<item name="fpBonus_fpGunslinger_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpGunslinger_3Desc" />
+		</item>
+		<item name="fpBonus_fpGunslinger_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpGunslinger_4Desc" />
+		</item>
+		<item name="fpBonus_fpGunslinger_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpGunslinger_5Desc" />
+		</item>
+		<item name="fpBonus_fpGunslinger_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpGunslinger_6Desc" />
+		</item>
+		<item name="fpBonus_fpSmg_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpSmg_1Desc" />
+		</item>
+		<item name="fpBonus_fpSmg_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpSmg_2Desc" />
+		</item>
+		<item name="fpBonus_fpSmg_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpSmg_3Desc" />
+		</item>
+		<item name="fpBonus_fpSmg_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpSmg_4Desc" />
+		</item>
+		<item name="fpBonus_fpSmg_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpSmg_5Desc" />
+		</item>
+		<item name="fpBonus_fpSmg_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpSmg_6Desc" />
+		</item>
+		<item name="fpBonus_fpRifleman_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpRifleman_1Desc" />
+		</item>
+		<item name="fpBonus_fpRifleman_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpRifleman_2Desc" />
+		</item>
+		<item name="fpBonus_fpRifleman_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpRifleman_3Desc" />
+		</item>
+		<item name="fpBonus_fpRifleman_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpRifleman_4Desc" />
+		</item>
+		<item name="fpBonus_fpRifleman_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpRifleman_5Desc" />
+		</item>
+		<item name="fpBonus_fpRifleman_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpRifleman_6Desc" />
+		</item>
+		<item name="fpBonus_fpSharpshooter_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpSharpshooter_1Desc" />
+		</item>
+		<item name="fpBonus_fpSharpshooter_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpSharpshooter_2Desc" />
+		</item>
+		<item name="fpBonus_fpSharpshooter_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpSharpshooter_3Desc" />
+		</item>
+		<item name="fpBonus_fpSharpshooter_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpSharpshooter_4Desc" />
+		</item>
+		<item name="fpBonus_fpSharpshooter_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpSharpshooter_5Desc" />
+		</item>
+		<item name="fpBonus_fpSharpshooter_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpSharpshooter_6Desc" />
+		</item>
+		<item name="fpBonus_fpHunter_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpHunter_1Desc" />
+		</item>
+		<item name="fpBonus_fpHunter_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpHunter_2Desc" />
+		</item>
+		<item name="fpBonus_fpHunter_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpHunter_3Desc" />
+		</item>
+		<item name="fpBonus_fpHunter_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpHunter_4Desc" />
+		</item>
+		<item name="fpBonus_fpHunter_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpHunter_5Desc" />
+		</item>
+		<item name="fpBonus_fpHunter_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpHunter_6Desc" />
+		</item>
+		<item name="fpBonus_fpCrossbowman_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpCrossbowman_1Desc" />
+		</item>
+		<item name="fpBonus_fpCrossbowman_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpCrossbowman_2Desc" />
+		</item>
+		<item name="fpBonus_fpCrossbowman_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpCrossbowman_3Desc" />
+		</item>
+		<item name="fpBonus_fpCrossbowman_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpCrossbowman_4Desc" />
+		</item>
+		<item name="fpBonus_fpCrossbowman_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpCrossbowman_5Desc" />
+		</item>
+		<item name="fpBonus_fpCrossbowman_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpCrossbowman_6Desc" />
+		</item>
+		<item name="fpBonus_fpShotgunner_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpShotgunner_1Desc" />
+		</item>
+		<item name="fpBonus_fpShotgunner_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpShotgunner_2Desc" />
+		</item>
+		<item name="fpBonus_fpShotgunner_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpShotgunner_3Desc" />
+		</item>
+		<item name="fpBonus_fpShotgunner_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpShotgunner_4Desc" />
+		</item>
+		<item name="fpBonus_fpShotgunner_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpShotgunner_5Desc" />
+		</item>
+		<item name="fpBonus_fpShotgunner_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpShotgunner_6Desc" />
+		</item>
+		<item name="fpBonus_fpAssassin_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpAssassin_1Desc" />
+		</item>
+		<item name="fpBonus_fpAssassin_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpAssassin_2Desc" />
+		</item>
+		<item name="fpBonus_fpAssassin_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpAssassin_3Desc" />
+		</item>
+		<item name="fpBonus_fpAssassin_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpAssassin_4Desc" />
+		</item>
+		<item name="fpBonus_fpAssassin_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpAssassin_5Desc" />
+		</item>
+		<item name="fpBonus_fpAssassin_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpAssassin_6Desc" />
+		</item>
+		<item name="fpBonus_fpBrawler_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpBrawler_1Desc" />
+		</item>
+		<item name="fpBonus_fpBrawler_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpBrawler_2Desc" />
+		</item>
+		<item name="fpBonus_fpBrawler_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpBrawler_3Desc" />
+		</item>
+		<item name="fpBonus_fpBrawler_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpBrawler_4Desc" />
+		</item>
+		<item name="fpBonus_fpBrawler_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpBrawler_5Desc" />
+		</item>
+		<item name="fpBonus_fpBrawler_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpBrawler_6Desc" />
+		</item>
+		<item name="fpBonus_fpCrusher_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpCrusher_1Desc" />
+		</item>
+		<item name="fpBonus_fpCrusher_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpCrusher_2Desc" />
+		</item>
+		<item name="fpBonus_fpCrusher_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpCrusher_3Desc" />
+		</item>
+		<item name="fpBonus_fpCrusher_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpCrusher_4Desc" />
+		</item>
+		<item name="fpBonus_fpCrusher_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpCrusher_5Desc" />
+		</item>
+		<item name="fpBonus_fpCrusher_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpCrusher_6Desc" />
+		</item>
+		<item name="fpBonus_fpClubs_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpClubs_1Desc" />
+		</item>
+		<item name="fpBonus_fpClubs_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpClubs_2Desc" />
+		</item>
+		<item name="fpBonus_fpClubs_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpClubs_3Desc" />
+		</item>
+		<item name="fpBonus_fpClubs_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpClubs_4Desc" />
+		</item>
+		<item name="fpBonus_fpClubs_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpClubs_5Desc" />
+		</item>
+		<item name="fpBonus_fpClubs_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpClubs_6Desc" />
+		</item>
+		<item name="fpBonus_fpSpearman_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpSpearman_1Desc" />
+		</item>
+		<item name="fpBonus_fpSpearman_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpSpearman_2Desc" />
+		</item>
+		<item name="fpBonus_fpSpearman_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpSpearman_3Desc" />
+		</item>
+		<item name="fpBonus_fpSpearman_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpSpearman_4Desc" />
+		</item>
+		<item name="fpBonus_fpSpearman_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpSpearman_5Desc" />
+		</item>
+		<item name="fpBonus_fpSpearman_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpSpearman_6Desc" />
+		</item>
+		<item name="fpBonus_fpBaton_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpBaton_1Desc" />
+		</item>
+		<item name="fpBonus_fpBaton_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpBaton_2Desc" />
+		</item>
+		<item name="fpBonus_fpBaton_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpBaton_3Desc" />
+		</item>
+		<item name="fpBonus_fpBaton_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpBaton_4Desc" />
+		</item>
+		<item name="fpBonus_fpBaton_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpBaton_5Desc" />
+		</item>
+		<item name="fpBonus_fpBaton_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpBaton_6Desc" />
+		</item>
+		<item name="fpBonus_fpLooter_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpLooter_1Desc" />
+		</item>
+		<item name="fpBonus_fpLooter_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpLooter_2Desc" />
+		</item>
+		<item name="fpBonus_fpLooter_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpLooter_3Desc" />
+		</item>
+		<item name="fpBonus_fpLooter_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpLooter_4Desc" />
+		</item>
+		<item name="fpBonus_fpLooter_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpLooter_5Desc" />
+		</item>
+		<item name="fpBonus_fpLooter_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpLooter_6Desc" />
+		</item>
+		<item name="fpBonus_fpLightArmor_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpLightArmor_1Desc" />
+		</item>
+		<item name="fpBonus_fpLightArmor_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpLightArmor_2Desc" />
+		</item>
+		<item name="fpBonus_fpLightArmor_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpLightArmor_3Desc" />
+		</item>
+		<item name="fpBonus_fpLightArmor_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpLightArmor_4Desc" />
+		</item>
+		<item name="fpBonus_fpLightArmor_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpLightArmor_5Desc" />
+		</item>
+		<item name="fpBonus_fpLightArmor_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpLightArmor_6Desc" />
+		</item>
+		<item name="fpBonus_fpMediumArmor_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMediumArmor_1Desc" />
+		</item>
+		<item name="fpBonus_fpMediumArmor_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMediumArmor_2Desc" />
+		</item>
+		<item name="fpBonus_fpMediumArmor_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMediumArmor_3Desc" />
+		</item>
+		<item name="fpBonus_fpMediumArmor_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMediumArmor_4Desc" />
+		</item>
+		<item name="fpBonus_fpMediumArmor_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMediumArmor_5Desc" />
+		</item>
+		<item name="fpBonus_fpMediumArmor_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMediumArmor_6Desc" />
+		</item>
+		<item name="fpBonus_fpHeavyArmor_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpHeavyArmor_1Desc" />
+		</item>
+		<item name="fpBonus_fpHeavyArmor_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpHeavyArmor_2Desc" />
+		</item>
+		<item name="fpBonus_fpHeavyArmor_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpHeavyArmor_3Desc" />
+		</item>
+		<item name="fpBonus_fpHeavyArmor_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpHeavyArmor_4Desc" />
+		</item>
+		<item name="fpBonus_fpHeavyArmor_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpHeavyArmor_5Desc" />
+		</item>
+		<item name="fpBonus_fpHeavyArmor_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpHeavyArmor_6Desc" />
+		</item>
+		<item name="fpBonus_fpCook_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpCook_1Desc" />
+		</item>
+		<item name="fpBonus_fpCook_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpCook_2Desc" />
+		</item>
+		<item name="fpBonus_fpCook_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpCook_3Desc" />
+		</item>
+		<item name="fpBonus_fpCook_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpCook_4Desc" />
+		</item>
+		<item name="fpBonus_fpCook_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpCook_5Desc" />
+		</item>
+		<item name="fpBonus_fpCook_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpCook_6Desc" />
+		</item>
+		<item name="fpBonus_fpFarmer_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpFarmer_1Desc" />
+		</item>
+		<item name="fpBonus_fpFarmer_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpFarmer_2Desc" />
+		</item>
+		<item name="fpBonus_fpFarmer_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpFarmer_3Desc" />
+		</item>
+		<item name="fpBonus_fpFarmer_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpFarmer_4Desc" />
+		</item>
+		<item name="fpBonus_fpFarmer_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpFarmer_5Desc" />
+		</item>
+		<item name="fpBonus_fpFarmer_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpFarmer_6Desc" />
+		</item>
+		<item name="fpBonus_fpLocksmith_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpLocksmith_1Desc" />
+		</item>
+		<item name="fpBonus_fpLocksmith_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpLocksmith_2Desc" />
+		</item>
+		<item name="fpBonus_fpLocksmith_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpLocksmith_3Desc" />
+		</item>
+		<item name="fpBonus_fpLocksmith_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpLocksmith_4Desc" />
+		</item>
+		<item name="fpBonus_fpLocksmith_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpLocksmith_5Desc" />
+		</item>
+		<item name="fpBonus_fpLocksmith_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpLocksmith_6Desc" />
+		</item>
+		<item name="fpBonus_fpDemolition_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpDemolition_1Desc" />
+		</item>
+		<item name="fpBonus_fpDemolition_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpDemolition_2Desc" />
+		</item>
+		<item name="fpBonus_fpDemolition_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpDemolition_3Desc" />
+		</item>
+		<item name="fpBonus_fpDemolition_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpDemolition_4Desc" />
+		</item>
+		<item name="fpBonus_fpDemolition_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpDemolition_5Desc" />
+		</item>
+		<item name="fpBonus_fpDemolition_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpDemolition_6Desc" />
+		</item>
+		<item name="fpBonus_fpEngineer_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpEngineer_1Desc" />
+		</item>
+		<item name="fpBonus_fpEngineer_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpEngineer_2Desc" />
+		</item>
+		<item name="fpBonus_fpEngineer_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpEngineer_3Desc" />
+		</item>
+		<item name="fpBonus_fpEngineer_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpEngineer_4Desc" />
+		</item>
+		<item name="fpBonus_fpEngineer_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpEngineer_5Desc" />
+		</item>
+		<item name="fpBonus_fpEngineer_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpEngineer_6Desc" />
+		</item>
+		<item name="fpBonus_fpMechanic_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMechanic_1Desc" />
+		</item>
+		<item name="fpBonus_fpMechanic_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMechanic_2Desc" />
+		</item>
+		<item name="fpBonus_fpMechanic_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMechanic_3Desc" />
+		</item>
+		<item name="fpBonus_fpMechanic_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMechanic_4Desc" />
+		</item>
+		<item name="fpBonus_fpMechanic_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMechanic_5Desc" />
+		</item>
+		<item name="fpBonus_fpMechanic_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMechanic_6Desc" />
+		</item>
+		<item name="fpBonus_fpMedic_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMedic_1Desc" />
+		</item>
+		<item name="fpBonus_fpMedic_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMedic_2Desc" />
+		</item>
+		<item name="fpBonus_fpMedic_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMedic_3Desc" />
+		</item>
+		<item name="fpBonus_fpMedic_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMedic_4Desc" />
+		</item>
+		<item name="fpBonus_fpMedic_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMedic_5Desc" />
+		</item>
+		<item name="fpBonus_fpMedic_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMedic_6Desc" />
+		</item>
+		<item name="fpBonus_fpBuilder_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpBuilder_1Desc" />
+		</item>
+		<item name="fpBonus_fpBuilder_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpBuilder_2Desc" />
+		</item>
+		<item name="fpBonus_fpBuilder_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpBuilder_3Desc" />
+		</item>
+		<item name="fpBonus_fpBuilder_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpBuilder_4Desc" />
+		</item>
+		<item name="fpBonus_fpBuilder_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpBuilder_5Desc" />
+		</item>
+		<item name="fpBonus_fpBuilder_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpBuilder_6Desc" />
+		</item>
+		<item name="fpBonus_fpSurvivor_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpSurvivor_1Desc" />
+		</item>
+		<item name="fpBonus_fpSurvivor_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpSurvivor_2Desc" />
+		</item>
+		<item name="fpBonus_fpSurvivor_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpSurvivor_3Desc" />
+		</item>
+		<item name="fpBonus_fpSurvivor_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpSurvivor_4Desc" />
+		</item>
+		<item name="fpBonus_fpSurvivor_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpSurvivor_5Desc" />
+		</item>
+		<item name="fpBonus_fpSurvivor_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpSurvivor_6Desc" />
+		</item>
+		<item name="fpBonus_fpInfiltrator_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpInfiltrator_1Desc" />
+		</item>
+		<item name="fpBonus_fpInfiltrator_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpInfiltrator_2Desc" />
+		</item>
+		<item name="fpBonus_fpInfiltrator_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpInfiltrator_3Desc" />
+		</item>
+		<item name="fpBonus_fpInfiltrator_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpInfiltrator_4Desc" />
+		</item>
+		<item name="fpBonus_fpInfiltrator_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpInfiltrator_5Desc" />
+		</item>
+		<item name="fpBonus_fpInfiltrator_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpInfiltrator_6Desc" />
+		</item>
+		<item name="fpBonus_fpMerchant_1">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_1" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMerchant_1Desc" />
+		</item>
+		<item name="fpBonus_fpMerchant_2">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_2" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMerchant_2Desc" />
+		</item>
+		<item name="fpBonus_fpMerchant_3">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_3" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMerchant_3Desc" />
+		</item>
+		<item name="fpBonus_fpMerchant_4">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_4" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMerchant_4Desc" />
+		</item>
+		<item name="fpBonus_fpMerchant_5">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_5" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMerchant_5Desc" />
+		</item>
+		<item name="fpBonus_fpMerchant_6">
+			<property name="Extends" value="resourcePaper" />
+			<property name="CustomIcon" value="fp_profession_bonus_6" />
+			<property name="CreativeMode" value="None" />
+			<property name="SellableToTrader" value="false" />
+			<property name="NoScrapping" value="true" />
+			<property name="EconomicValue" value="0" />
+			<property name="Stacknumber" value="1" />
+			<property name="DescriptionKey" value="fpBonus_fpMerchant_6Desc" />
+		</item>
+	</append>
+	<!-- FP_RAD_REMOVER_BUNDLE_CLEANUP -->
+	<set xpath="/items/item[@name='questRewardPipeBatonBundle']//property[@name='Create_item']/@value">meleeWpnBatonT0PipeBaton,gunBotRoboticsParts</set>
+	<set xpath="/items/item[@name='questRewardSteelKnuckleCraftingBundle']//property[@name='Create_item']/@value">meleeWpnKnucklesT3SteelKnucklesParts</set>
+	<set xpath="/items/item[@name='questRewardMacheteCraftingBundle']//property[@name='Create_item']/@value">meleeWpnBladeT3MacheteParts</set>
+	<set xpath="/items/item[@name='questRewardSteelClubCraftingBundle']//property[@name='Create_item']/@value">meleeWpnClubT3SteelClubParts</set>
+	<set xpath="/items/item[@name='questRewardSteelSledgehammerCraftingBundle']//property[@name='Create_item']/@value">meleeWpnSledgeT3SteelSledgehammerParts</set>
+	<set xpath="/items/item[@name='questRewardBowCraftingBundle']//property[@name='Create_item']/@value">gunBowT1WoodenBowParts,ammoArrowIron</set>
+	<set xpath="/items/item[@name='questRewardSteelSpearCraftingBundle']//property[@name='Create_item']/@value">meleeWpnSpearT3SteelSpearParts</set>
+	<set xpath="/items/item[@name='questRewardHandgunCraftingBundle']//property[@name='Create_item']/@value">gunHandgunT1PistolParts,ammo9mmBulletBall</set>
+	<set xpath="/items/item[@name='questRewardShotgunCraftingBundle']//property[@name='Create_item']/@value">gunShotgunT1DoubleBarrelParts,ammoShotgunShell</set>
+	<set xpath="/items/item[@name='questRewardRifleCraftingBundle']//property[@name='Create_item']/@value">gunRifleT1HuntingRifleParts,ammo762mmBulletBall</set>
+	<set xpath="/items/item[@name='questRewardMachineGunCraftingBundle']//property[@name='Create_item']/@value">gunMGT1AK47Parts,ammo762mmBulletBall</set>
+	<set xpath="/items/item[@name='questRewardRocketLauncherCraftingBundle']//property[@name='Create_item']/@value">gunExplosivesT3RocketLauncherParts,ammoRocketFrag</set>
+	<set xpath="/items/item[@name='questRewardBatonCraftingBundle']//property[@name='Create_item']/@value">meleeWpnBatonT2StunBatonParts</set>
+	<set xpath="/items/item[@name='questRewardRoboticsCraftingBundle']//property[@name='Create_item']/@value">gunBotRoboticsParts,ammoJunkTurretRegular</set>
+	<set xpath="/items/item[@name='questRewardSteelToolsCraftingBundle']//property[@name='Create_item']/@value">meleeToolAllSteelParts</set>
+	<set xpath="/items/item[@name='questRewardMotorToolsCraftingBundle']//property[@name='Create_item']/@value">meleeToolAxeT3ChainsawParts,ammoGasCan</set>
+	<set xpath="/items/item[@name='questRewardLegendarySteelKnuckleCraftingBundle']//property[@name='Create_item']/@value">resourceLegendaryParts,meleeWpnKnucklesT3SteelKnucklesParts</set>
+	<set xpath="/items/item[@name='questRewardLegendaryMacheteCraftingBundle']//property[@name='Create_item']/@value">resourceLegendaryParts,meleeWpnBladeT3MacheteParts</set>
+	<set xpath="/items/item[@name='questRewardLegendarySteelClubCraftingBundle']//property[@name='Create_item']/@value">resourceLegendaryParts,meleeWpnClubT3SteelClubParts</set>
+	<set xpath="/items/item[@name='questRewardLegendarySteelSledgehammerCraftingBundle']//property[@name='Create_item']/@value">resourceLegendaryParts,meleeWpnSledgeT3SteelSledgehammerParts</set>
+	<set xpath="/items/item[@name='questRewardLegendaryBowCraftingBundle']//property[@name='Create_item']/@value">resourceLegendaryParts,gunBowT1WoodenBowParts,ammoArrowIron</set>
+	<set xpath="/items/item[@name='questRewardLegendarySteelSpearCraftingBundle']//property[@name='Create_item']/@value">resourceLegendaryParts,meleeWpnSpearT3SteelSpearParts</set>
+	<set xpath="/items/item[@name='questRewardLegendaryHandgunCraftingBundle']//property[@name='Create_item']/@value">resourceLegendaryParts,gunHandgunT1PistolParts,ammo44MagnumBulletBall</set>
+	<set xpath="/items/item[@name='questRewardLegendaryShotgunCraftingBundle']//property[@name='Create_item']/@value">resourceLegendaryParts,gunShotgunT1DoubleBarrelParts,ammoShotgunShell</set>
+	<set xpath="/items/item[@name='questRewardLegendaryRifleCraftingBundle']//property[@name='Create_item']/@value">resourceLegendaryParts,gunRifleT1HuntingRifleParts,ammo762mmBulletBall</set>
+	<set xpath="/items/item[@name='questRewardLegendaryMachineGunCraftingBundle']//property[@name='Create_item']/@value">resourceLegendaryParts,gunMGT1AK47Parts,ammo762mmBulletBall</set>
+	<set xpath="/items/item[@name='questRewardLegendaryRocketLauncherCraftingBundle']//property[@name='Create_item']/@value">resourceLegendaryParts,gunExplosivesT3RocketLauncherParts,ammoRocketFrag</set>
+	<set xpath="/items/item[@name='questRewardLegendaryBatonCraftingBundle']//property[@name='Create_item']/@value">resourceLegendaryParts,meleeWpnBatonT2StunBatonParts</set>
+	<set xpath="/items/item[@name='questRewardLegendaryRoboticsCraftingBundle']//property[@name='Create_item']/@value">resourceLegendaryParts,gunBotRoboticsParts,ammoJunkTurretRegular</set>
+	<set xpath="/items/item[@name='questRewardLegendarySteelToolsCraftingBundle']//property[@name='Create_item']/@value">resourceLegendaryParts,meleeToolAllSteelParts</set>
+	<set xpath="/items/item[@name='questRewardLegendaryMotorToolsCraftingBundle']//property[@name='Create_item']/@value">resourceLegendaryParts,meleeToolAxeT3ChainsawParts,ammoGasCan</set>
+	<set xpath="/items/item[@name='questRewardT0HandgunBundle']//property[@name='Create_item']/@value">gunHandgunT0PipePistol,ammo9mmBulletBall</set>
+	<set xpath="/items/item[@name='questRewardT0RifleBundle']//property[@name='Create_item']/@value">gunRifleT0PipeRifle,ammo762mmBulletBall</set>
+	<set xpath="/items/item[@name='questRewardT0ShotgunBundle']//property[@name='Create_item']/@value">gunShotgunT0PipeShotgun,ammoShotgunShell</set>
+	<set xpath="/items/item[@name='questRewardT0MachineGunBundle']//property[@name='Create_item']/@value">gunMGT0PipeMachineGun,ammo762mmBulletBall</set>
+	<set xpath="/items/item[@name='questRewardT1HandgunBundle']//property[@name='Create_item']/@value">gunHandgunT1Pistol,ammo9mmBulletBall</set>
+	<set xpath="/items/item[@name='questRewardT1ShotgunBundle']//property[@name='Create_item']/@value">gunShotgunT1DoubleBarrel,ammoShotgunShell</set>
+	<set xpath="/items/item[@name='questRewardT1RifleBundle']//property[@name='Create_item']/@value">gunRifleT1HuntingRifle,ammo762mmBulletBall</set>
+	<set xpath="/items/item[@name='questRewardT1MachineGunBundle']//property[@name='Create_item']/@value">gunMGT1AK47,ammo762mmBulletBall</set>
+	<set xpath="/items/item[@name='questRewardT2HandgunBundle']//property[@name='Create_item']/@value">gunHandgunT2Magnum44,ammo44MagnumBulletBall</set>
+	<set xpath="/items/item[@name='questRewardT2ShotgunBundle']//property[@name='Create_item']/@value">gunShotgunT2PumpShotgun,ammoShotgunShell</set>
+	<set xpath="/items/item[@name='questRewardT2RifleBundle']//property[@name='Create_item']/@value">gunRifleT2LeverActionRifle,ammo762mmBulletBall</set>
+	<set xpath="/items/item[@name='questRewardT2MachineGunBundle']//property[@name='Create_item']/@value">gunMGT2TacticalAR,ammo762mmBulletBall</set>
+	<set xpath="/items/item[@name='questRewardT3HandgunBundle']//property[@name='Create_item']/@value">gunHandgunT3DesertVulture,ammo44MagnumBulletBall</set>
+	<set xpath="/items/item[@name='questRewardT3SMGBundle']//property[@name='Create_item']/@value">gunHandgunT3SMG5,ammo9mmBulletBall</set>
+	<set xpath="/items/item[@name='questRewardT3ShotgunBundle']//property[@name='Create_item']/@value">gunShotgunT3AutoShotgun,ammoShotgunShell</set>
+	<set xpath="/items/item[@name='questRewardT3RifleBundle']//property[@name='Create_item']/@value">gunRifleT3SniperRifle,ammo762mmBulletBall</set>
+	<set xpath="/items/item[@name='questRewardT3MachineGunBundle']//property[@name='Create_item']/@value">gunMGT3M60,ammo762mmBulletBall</set>
+	<set xpath="/items/item[@name='questRewardT3HandgunLegendaryBundle']//property[@name='Create_item']/@value">gunHandgunT3DesertVulture,ammo44MagnumBulletBall</set>
+	<set xpath="/items/item[@name='questRewardT3SMGLegendaryBundle']//property[@name='Create_item']/@value">gunHandgunT3SMG5,ammo9mmBulletBall</set>
+	<set xpath="/items/item[@name='questRewardT3ShotgunLegendaryBundle']//property[@name='Create_item']/@value">gunShotgunT3AutoShotgun,ammoShotgunShell</set>
+	<set xpath="/items/item[@name='questRewardT3RifleLegendaryBundle']//property[@name='Create_item']/@value">gunRifleT3SniperRifle,ammo762mmBulletBall</set>
+	<set xpath="/items/item[@name='questRewardT3MachineGunLegendaryBundle']//property[@name='Create_item']/@value">gunMGT3M60,ammo762mmBulletBall</set>
+	<remove xpath="/items/item[@name='questRewardT1BookBundle']" />
+	<remove xpath="/items/item[@name='questRewardT2BookBundle']" />
+	<remove xpath="/items/item[@name='questRewardT3BookBundle']" />
+	<remove xpath="/items/item[@name='questRewardT4BookBundle']" />
+	<remove xpath="/items/item[@name='questRewardT5BookBundle']" />
+	<set xpath="/items/item[@name='questRewardT1TrapsBundle']//property[@name='Create_item']/@value">trapSpikesWoodDmg0,barbedFence,mineCandyTin,mineCookingPot</set>
+	<set xpath="/items/item[@name='questRewardT2TrapsBundle']//property[@name='Create_item']/@value">trapSpikesIronDmg0,barbedFence,mineHubcap,mineAirFilter</set>
+	<set xpath="/items/item[@name='questRewardDartTrapBundle']//property[@name='Create_item']/@value">dartTrap,ammoDartIron,ammoDartIron,ammoDartIron,pressureplate,switch</set>
+	<set xpath="/items/item[@name='questRewardBladeTrapBundle']//property[@name='Create_item']/@value">bladeTrap,switch,electricwirerelay</set>
+	<set xpath="/items/item[@name='questRewardShotgunTurretBundle']//property[@name='Create_item']/@value">shotgunTurret,ammoShotgunShell,ammoShotgunShell</set>
+	<set xpath="/items/item[@name='questRewardAutoTurretBundle']//property[@name='Create_item']/@value">autoTurret,ammo9mmBulletBall,ammo9mmBulletBall</set>
+	<set xpath="/items/item[@name='questRewardSecuritySystemBundle']//property[@name='Create_item']/@value">speaker,motionsensor,tripwirepost,electricwirerelay,meleeToolWireTool</set>
+	<set xpath="/items/item[@name='questRewardGeneratorBankBundle']//property[@name='Create_item']/@value">generatorbank,smallEngine,ammoGasCan,meleeToolWireTool</set>
+	<set xpath="/items/item[@name='questRewardBatteryBankBundle']//property[@name='Create_item']/@value">batterybank,carBattery,carBattery,switch,electricwirerelay,generatorbank,pressureplate,ceilingLight01_player,meleeToolWireTool</set>
+	<set xpath="/items/item[@name='questRewardSolarBankBundle']//property[@name='Create_item']/@value">solarbank,solarCell,solarCell,solarCell,electricwirerelay,meleeToolWireTool</set>
+	<set xpath="/items/item[@name='questRewardT2FoodBundle']//property[@name='Create_item']/@value">drinkJarPureMineralWater</set>
+	<set xpath="/items/item[@name='questRewardT3FoodBundle']//property[@name='Create_item']/@value">drinkJarPureMineralWater</set>
+	<set xpath="/items/item[@name='questRewardT4FoodBundle']//property[@name='Create_item']/@value">drinkJarPureMineralWater</set>
+	<set xpath="/items/item[@name='questRewardFarmT1Bundle']//property[@name='Create_item']/@value">farmPlotBlockVariantHelper</set>
+	<set xpath="/items/item[@name='questRewardFarmT2Bundle']//property[@name='Create_item']/@value">farmPlotBlockVariantHelper</set>
+	<set xpath="/items/item[@name='questRewardFarmT3Bundle']//property[@name='Create_item']/@value">farmPlotBlockVariantHelper</set>
+	<set xpath="/items/item[@name='questRewardMinibikePartsBundle']//property[@name='Create_item']/@value">vehicleWheels,questRewardVehiclePartsBundle</set>
+	<set xpath="/items/item[@name='questRewardMotorcyclePartsBundle']//property[@name='Create_item']/@value">vehicleWheels,questRewardVehiclePartsBundle</set>
+	<set xpath="/items/item[@name='questReward4x4PartsBundle']//property[@name='Create_item']/@value">vehicleWheels,questRewardVehiclePartsBundle</set>
+	<set xpath="/items/item[@name='questRewardGyrocopterPartsBundle']//property[@name='Create_item']/@value">vehicleWheels,questRewardVehiclePartsBundle</set>
+	<set xpath="/items/item[@name='noteTestersDelightAdmin']//property[@name='Create_item']/@value">pimpMiningHelmetAdmin,toughGuyShirtAdmin,giveXP_T300_admin,gunHandgunPistolAdmin,gunToolDiggerAdmin,drinkJarFullRespecAdmin,meleeToolPaintToolAdmin,meleeToolSalvageWrenchAdmin,meleeToolHammerOfGodAdmin,noteTestersElectricityAdmin,qtest_nextTraderAdmin,resourceYuccaFibers,resourceWood,resourceRockSmall,resourceFeather,ammo762mmBulletBall,ammo762mmBulletBall,ammo762mmBulletBall,ammo762mmBulletBall,ammo762mmBulletBall,ammo762mmBulletBall,ammo762mmBulletBall,ammo762mmBulletBall,gunMGT3M60,modGunDrumMagazineExtender,resourceRepairKit,casinoCoin,cntWoodWritableCrate,vehicleMotorcyclePlaceable,ammoGasCanBundle,thrownGrenadeNukeAdmin</set>
+	<set xpath="/items/item[@name='noteTestingAdmin']//property[@name='Create_item']/@value">pimpMiningHelmetAdmin,toughGuyShirtAdmin,giveXP_T300_admin,gunHandgunPistolAdmin,gunToolDiggerAdmin,drinkJarFullRespecAdmin,meleeToolPaintToolAdmin,meleeToolSalvageWrenchAdmin,meleeToolHammerOfGodAdmin,noteTestersElectricityAdmin,qtest_nextTraderAdmin,resourceYuccaFibers,resourceWood,resourceRockSmall,resourceFeather,ammo762mmBulletBall,ammo762mmBulletBall,ammo762mmBulletBall,ammo762mmBulletBall,ammo762mmBulletBall,ammo762mmBulletBall,ammo762mmBulletBall,ammo762mmBulletBall,gunMGT3M60,modGunDrumMagazineExtender,resourceRepairKit,casinoCoin,cntWoodWritableCrate,vehicleMotorcyclePlaceable,ammoGasCanBundle,thrownGrenadeNukeAdmin</set>
+	<set xpath="/items/item[@name='tier04PerceptionMeleeMods']//property[@name='Random_item']/@value">modMeleeClubBurningShaft,modMeleeStructuralBrace,modMeleeFortifyingGrip,modMeleeErgonomicGrip,modMeleeTemperedBlade,modMeleeDiamondTip,modMeleeWeightedHead,modMeleeSerratedBlade,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier04PerceptionRanged01']//property[@name='Random_item']/@value">modGunMuzzleBrake,modGunSoundSuppressorSilencer,modGunBarrelExtender,modGunForegrip,modGunBipod,modGunRetractingStock,modGunCrippleEm,modGunMeleeTheHunter,modGunFlashlight,modGunScopeSmall,modGunScopeMedium,modGunScopeLarge,modGunLaserSight,modGunReflexSight</set>
+	<set xpath="/items/item[@name='tier04PerceptionRanged02']//property[@name='Random_item']/@value">modGunMuzzleBrake,modGunSoundSuppressorSilencer,modGunBarrelExtender,modGunForegrip,modGunBipod,modGunRetractingStock,modGunCrippleEm,modGunMeleeTheHunter,modGunMagazineExtender,modGunFlashlight,modGunTriggerGroupSemi,modGunTriggerGroupBurst3,modGunTriggerGroupAutomatic,modGunScopeSmall,modGunScopeMedium,modGunScopeLarge,modGunLaserSight,modGunReflexSight</set>
+	<set xpath="/items/item[@name='tier04StrengthMelee01Mods']//property[@name='Random_item']/@value">modMeleeClubBurningShaft,modMeleeStructuralBrace,modMeleeFortifyingGrip,modMeleeErgonomicGrip,modMeleeWeightedHead,modGunMeleeTheHunter,modMeleeClubBarbedWire,modMeleeClubMetalSpikes,modMeleeClubMetalChain</set>
+	<set xpath="/items/item[@name='tier04StrengthMelee02Mods']//property[@name='Random_item']/@value">modMeleeClubBurningShaft,modMeleeStructuralBrace,modMeleeFortifyingGrip,modMeleeErgonomicGrip,modMeleeWeightedHead,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier04StrengthRanged01']//property[@name='Random_item']/@value">modGunSoundSuppressorSilencer,modGunBarrelExtender,modGunForegrip,modGunRetractingStock,modGunCrippleEm,modGunMeleeTheHunter,modGunFlashlight,modGunLaserSight,modGunReflexSight,modGunChoke,modGunDuckbill,modGunShotgunTubeExtenderMagazine,modShotgunSawedOffBarrel</set>
+	<set xpath="/items/item[@name='tier04StrengthRanged02']//property[@name='Random_item']/@value">modGunSoundSuppressorSilencer,modGunBarrelExtender,modGunForegrip,modGunRetractingStock,modGunCrippleEm,modGunMeleeTheHunter,modGunMagazineExtender,modGunDrumMagazineExtender,modGunFlashlight,modGunTriggerGroupSemi,modGunTriggerGroupBurst3,modGunTriggerGroupAutomatic,modGunLaserSight,modGunReflexSight,modGunChoke,modGunDuckbill,modShotgunSawedOffBarrel</set>
+	<set xpath="/items/item[@name='tier04FortitudeMelee01']//property[@name='Random_item']/@value">modMeleeStructuralBrace,modMeleeFortifyingGrip,modMeleeErgonomicGrip,modMeleeWeightedHead,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier04FortitudeMelee02']//property[@name='Random_item']/@value">modMeleeStructuralBrace,modMeleeFortifyingGrip,modMeleeErgonomicGrip,modMeleeTemperedBlade,modMeleeDiamondTip,modMeleeWeightedHead,modMeleeSerratedBlade,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier04FortitudeRanged01']//property[@name='Random_item']/@value">modGunMuzzleBrake,modGunSoundSuppressorSilencer,modGunBarrelExtender,modGunForegrip,modGunBipod,modGunRetractingStock,modGunCrippleEm,modGunMeleeTheHunter,modGunMagazineExtender,modGunDrumMagazineExtender,modGunFlashlight,modGunTriggerGroupSemi,modGunTriggerGroupBurst3,modGunTriggerGroupAutomatic,modGunScopeSmall,modGunScopeMedium,modGunLaserSight,modGunReflexSight</set>
+	<set xpath="/items/item[@name='tier04FortitudeRanged02']//property[@name='Random_item']/@value">modGunMuzzleBrake,modGunSoundSuppressorSilencer,modGunBarrelExtender,modGunForegrip,modGunBipod,modGunCrippleEm,modGunMeleeTheHunter,modGunMagazineExtender,modGunDrumMagazineExtender,modGunFlashlight,modGunScopeSmall,modGunScopeMedium,modGunLaserSight,modGunReflexSight</set>
+	<set xpath="/items/item[@name='tier04AgilityMelee01']//property[@name='Random_item']/@value">modMeleeStructuralBrace,modMeleeFortifyingGrip,modMeleeErgonomicGrip,modMeleeTemperedBlade,modMeleeDiamondTip,modMeleeSerratedBlade,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier04AgilityMelee02']//property[@name='Random_item']/@value">modMeleeClubBurningShaft,modMeleeStructuralBrace,modMeleeFortifyingGrip,modMeleeErgonomicGrip,modMeleeTemperedBlade,modMeleeDiamondTip,modMeleeSerratedBlade,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier04AgilityRanged01']//property[@name='Random_item']/@value">modGunMuzzleBrake,modGunSoundSuppressorSilencer,modGunBarrelExtender,modGunForegrip,modGunCrippleEm,modGunMeleeTheHunter,modGunMagazineExtender,modGunDrumMagazineExtender,modGunFlashlight,modGunTriggerGroupSemi,modGunTriggerGroupBurst3,modGunTriggerGroupAutomatic,modGunScopeSmall,modGunLaserSight,modGunReflexSight</set>
+	<set xpath="/items/item[@name='tier04AgilityRanged02']//property[@name='Random_item']/@value">modGunMuzzleBrake,modGunSoundSuppressorSilencer,modGunBarrelExtender,modGunCrippleEm,modGunMeleeTheHunter,modGunFlashlight,modGunScopeSmall,modGunLaserSight,modGunReflexSight</set>
+	<set xpath="/items/item[@name='tier04AgilityRanged03']//property[@name='Random_item']/@value">modGunBowArrowRest,modGunBowPolymerString,modMeleeErgonomicGrip,modMeleeStructuralBrace,modGunCrippleEm,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier04AgilityRanged04']//property[@name='Random_item']/@value">modGunBowPolymerString,modMeleeStructuralBrace,modGunForegrip,modGunBipod,modGunCrippleEm,modGunMeleeTheHunter,modGunFlashlight,modGunScopeSmall,modGunScopeMedium,modGunLaserSight,modGunReflexSight</set>
+	<set xpath="/items/item[@name='tier04AgilityRanged05']//property[@name='Random_item']/@value">modGunBowArrowRest,modGunBowPolymerString,modMeleeErgonomicGrip,modMeleeStructuralBrace,modGunCrippleEm,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier04IntellectMelee01']//property[@name='Random_item']/@value">modMeleeStructuralBrace,modMeleeFortifyingGrip,modMeleeErgonomicGrip,modMeleeWeightedHead,modGunMeleeTheHunter,modMeleeStunBatonRepulsor</set>
+	<set xpath="/items/item[@name='tier04IntellectMelee02']//property[@name='Random_item']/@value">modMeleeClubBurningShaft,modMeleeStructuralBrace,modMeleeFortifyingGrip,modMeleeErgonomicGrip,modMeleeWeightedHead,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier04IntellectMelee03']//property[@name='Random_item']/@value">modGunMuzzleBrake,modGunBarrelExtender,modGunForegrip,modGunCrippleEm,modGunMeleeTheHunter,modGunMagazineExtender,modGunDrumMagazineExtender,modGunTriggerGroupBurst3,modGunTriggerGroupAutomatic,modGunChoke,modGunDuckbill</set>
+	<set xpath="/items/item[@name='tier05PerceptionMelee']//property[@name='Random_item']/@value">modMeleeClubBurningShaft,modMeleeStructuralBrace,modMeleeFortifyingGrip,modMeleeErgonomicGrip,modMeleeTemperedBlade,modMeleeDiamondTip,modMeleeWeightedHead,modMeleeSerratedBlade,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier05PerceptionRanged']//property[@name='Random_item']/@value">modGunMuzzleBrake,modGunSoundSuppressorSilencer,modGunBarrelExtender,modGunForegrip,modGunBipod,modGunRetractingStock,modGunCrippleEm,modGunMeleeTheHunter,modGunMagazineExtender,modGunFlashlight,modGunTriggerGroupSemi,modGunTriggerGroupBurst3,modGunTriggerGroupAutomatic,modGunScopeSmall,modGunScopeMedium,modGunScopeLarge,modGunLaserSight,modGunReflexSight</set>
+	<set xpath="/items/item[@name='tier05PerceptionWeapons']//property[@name='Random_item']/@value">modGunBowArrowRest,modGunBowPolymerString,modMeleeErgonomicGrip,modMeleeStructuralBrace,modGunCrippleEm,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier05StrengthMelee01']//property[@name='Random_item']/@value">modMeleeClubBurningShaft,modMeleeStructuralBrace,modMeleeFortifyingGrip,modMeleeErgonomicGrip,modMeleeWeightedHead,modGunMeleeTheHunter,modMeleeClubBarbedWire,modMeleeClubMetalSpikes,modMeleeClubMetalChain</set>
+	<set xpath="/items/item[@name='tier05StrengthMelee02']//property[@name='Random_item']/@value">modMeleeClubBurningShaft,modMeleeStructuralBrace,modMeleeFortifyingGrip,modMeleeErgonomicGrip,modMeleeWeightedHead,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier05StrengthRanged']//property[@name='Random_item']/@value">modGunSoundSuppressorSilencer,modGunBarrelExtender,modGunForegrip,modGunRetractingStock,modGunCrippleEm,modGunMeleeTheHunter,modGunMagazineExtender,modGunDrumMagazineExtender,modGunFlashlight,modGunTriggerGroupSemi,modGunTriggerGroupBurst3,modGunTriggerGroupAutomatic,modGunLaserSight,modGunReflexSight,modGunChoke,modGunDuckbill,modShotgunSawedOffBarrel</set>
+	<set xpath="/items/item[@name='tier05StrengthWeapons']//property[@name='Random_item']/@value">modGunBowArrowRest,modGunBowPolymerString,modMeleeErgonomicGrip,modMeleeStructuralBrace,modGunCrippleEm,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier05FortitudeMelee']//property[@name='Random_item']/@value">modMeleeStructuralBrace,modMeleeFortifyingGrip,modMeleeErgonomicGrip,modMeleeTemperedBlade,modMeleeDiamondTip,modMeleeWeightedHead,modMeleeSerratedBlade,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier05FortitudeRanged']//property[@name='Random_item']/@value">modGunMuzzleBrake,modGunSoundSuppressorSilencer,modGunBarrelExtender,modGunForegrip,modGunBipod,modGunCrippleEm,modGunMeleeTheHunter,modGunMagazineExtender,modGunDrumMagazineExtender,modGunFlashlight,modGunScopeSmall,modGunScopeMedium,modGunLaserSight,modGunReflexSight</set>
+	<set xpath="/items/item[@name='tier05FortitudeWeapons']//property[@name='Random_item']/@value">modGunBowArrowRest,modGunBowPolymerString,modMeleeErgonomicGrip,modMeleeStructuralBrace,modGunCrippleEm,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier05AgilityMelee']//property[@name='Random_item']/@value">modMeleeClubBurningShaft,modMeleeStructuralBrace,modMeleeFortifyingGrip,modMeleeErgonomicGrip,modMeleeTemperedBlade,modMeleeDiamondTip,modMeleeSerratedBlade,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier05AgilityRanged01']//property[@name='Random_item']/@value">modGunMuzzleBrake,modGunSoundSuppressorSilencer,modGunBarrelExtender,modGunForegrip,modGunCrippleEm,modGunMeleeTheHunter,modGunMagazineExtender,modGunDrumMagazineExtender,modGunFlashlight,modGunTriggerGroupSemi,modGunTriggerGroupBurst3,modGunTriggerGroupAutomatic,modGunScopeSmall,modGunLaserSight,modGunReflexSight</set>
+	<set xpath="/items/item[@name='tier05AgilityRanged02']//property[@name='Random_item']/@value">modGunMuzzleBrake,modGunSoundSuppressorSilencer,modGunBarrelExtender,modGunCrippleEm,modGunMeleeTheHunter,modGunMagazineExtender,modGunFlashlight,modGunTriggerGroupSemi,modGunTriggerGroupBurst3,modGunTriggerGroupAutomatic,modGunScopeSmall,modGunLaserSight,modGunReflexSight</set>
+	<set xpath="/items/item[@name='tier05AgilityRanged03']//property[@name='Random_item']/@value">modGunBowArrowRest,modGunBowPolymerString,modMeleeErgonomicGrip,modMeleeStructuralBrace,modGunCrippleEm,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier05AgilityRanged04']//property[@name='Random_item']/@value">modGunBowPolymerString,modMeleeStructuralBrace,modGunForegrip,modGunBipod,modGunCrippleEm,modGunMeleeTheHunter,modGunFlashlight,modGunScopeSmall,modGunScopeMedium,modGunLaserSight,modGunReflexSight</set>
+	<set xpath="/items/item[@name='tier05IntellectMelee01']//property[@name='Random_item']/@value">modMeleeStructuralBrace,modMeleeFortifyingGrip,modMeleeErgonomicGrip,modMeleeWeightedHead,modGunMeleeTheHunter,modMeleeStunBatonRepulsor</set>
+	<set xpath="/items/item[@name='tier05IntellectMelee02']//property[@name='Random_item']/@value">modMeleeClubBurningShaft,modMeleeStructuralBrace,modMeleeFortifyingGrip,modMeleeErgonomicGrip,modMeleeWeightedHead,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier05IntellectMelee03']//property[@name='Random_item']/@value">modGunMuzzleBrake,modGunBarrelExtender,modGunForegrip,modGunCrippleEm,modGunMeleeTheHunter,modGunMagazineExtender,modGunDrumMagazineExtender,modGunTriggerGroupBurst3,modGunTriggerGroupAutomatic,modGunChoke,modGunDuckbill</set>
+	<set xpath="/items/item[@name='tier05IntellectWeapons']//property[@name='Random_item']/@value">modGunBowArrowRest,modGunBowPolymerString,modMeleeErgonomicGrip,modMeleeStructuralBrace,modGunCrippleEm,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier06PerceptionMelee']//property[@name='Random_item']/@value">modMeleeClubBurningShaft,modMeleeStructuralBrace,modMeleeFortifyingGrip,modMeleeErgonomicGrip,modMeleeTemperedBlade,modMeleeDiamondTip,modMeleeWeightedHead,modMeleeSerratedBlade,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier06PerceptionRanged']//property[@name='Random_item']/@value">modGunMuzzleBrake,modGunSoundSuppressorSilencer,modGunBarrelExtender,modGunForegrip,modGunBipod,modGunRetractingStock,modGunCrippleEm,modGunMeleeTheHunter,modGunMagazineExtender,modGunFlashlight,modGunTriggerGroupSemi,modGunTriggerGroupBurst3,modGunTriggerGroupAutomatic,modGunScopeSmall,modGunScopeMedium,modGunScopeLarge,modGunLaserSight,modGunReflexSight</set>
+	<set xpath="/items/item[@name='tier06PerceptionWeapons']//property[@name='Random_item']/@value">modGunBowArrowRest,modGunBowPolymerString,modMeleeErgonomicGrip,modMeleeStructuralBrace,modGunCrippleEm,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier06StrengthMelee01']//property[@name='Random_item']/@value">modMeleeClubBurningShaft,modMeleeStructuralBrace,modMeleeFortifyingGrip,modMeleeErgonomicGrip,modMeleeWeightedHead,modGunMeleeTheHunter,modMeleeClubBarbedWire,modMeleeClubMetalSpikes,modMeleeClubMetalChain</set>
+	<set xpath="/items/item[@name='tier06StrengthMelee02']//property[@name='Random_item']/@value">modMeleeClubBurningShaft,modMeleeStructuralBrace,modMeleeFortifyingGrip,modMeleeErgonomicGrip,modMeleeWeightedHead,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier06StrengthRanged']//property[@name='Random_item']/@value">modGunSoundSuppressorSilencer,modGunBarrelExtender,modGunForegrip,modGunRetractingStock,modGunCrippleEm,modGunMeleeTheHunter,modGunMagazineExtender,modGunDrumMagazineExtender,modGunFlashlight,modGunTriggerGroupSemi,modGunTriggerGroupBurst3,modGunTriggerGroupAutomatic,modGunLaserSight,modGunReflexSight,modGunChoke,modGunDuckbill,modShotgunSawedOffBarrel</set>
+	<set xpath="/items/item[@name='tier06StrengthWeapons']//property[@name='Random_item']/@value">modGunBowArrowRest,modGunBowPolymerString,modMeleeErgonomicGrip,modMeleeStructuralBrace,modGunCrippleEm,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier06FortitudeMelee']//property[@name='Random_item']/@value">modMeleeStructuralBrace,modMeleeFortifyingGrip,modMeleeErgonomicGrip,modMeleeTemperedBlade,modMeleeDiamondTip,modMeleeWeightedHead,modMeleeSerratedBlade,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier06FortitudeRanged']//property[@name='Random_item']/@value">modGunMuzzleBrake,modGunSoundSuppressorSilencer,modGunBarrelExtender,modGunForegrip,modGunBipod,modGunCrippleEm,modGunMeleeTheHunter,modGunMagazineExtender,modGunDrumMagazineExtender,modGunFlashlight,modGunScopeSmall,modGunScopeMedium,modGunLaserSight,modGunReflexSight</set>
+	<set xpath="/items/item[@name='tier06FortitudeWeapons']//property[@name='Random_item']/@value">modGunBowArrowRest,modGunBowPolymerString,modMeleeErgonomicGrip,modMeleeStructuralBrace,modGunCrippleEm,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier06AgilityMelee']//property[@name='Random_item']/@value">modMeleeClubBurningShaft,modMeleeStructuralBrace,modMeleeFortifyingGrip,modMeleeErgonomicGrip,modMeleeTemperedBlade,modMeleeDiamondTip,modMeleeSerratedBlade,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier06AgilityRanged01']//property[@name='Random_item']/@value">modGunMuzzleBrake,modGunSoundSuppressorSilencer,modGunBarrelExtender,modGunForegrip,modGunCrippleEm,modGunMeleeTheHunter,modGunMagazineExtender,modGunDrumMagazineExtender,modGunFlashlight,modGunTriggerGroupSemi,modGunTriggerGroupBurst3,modGunTriggerGroupAutomatic,modGunScopeSmall,modGunLaserSight,modGunReflexSight</set>
+	<set xpath="/items/item[@name='tier06AgilityRanged02']//property[@name='Random_item']/@value">modGunMuzzleBrake,modGunSoundSuppressorSilencer,modGunBarrelExtender,modGunCrippleEm,modGunMeleeTheHunter,modGunMagazineExtender,modGunFlashlight,modGunTriggerGroupSemi,modGunTriggerGroupBurst3,modGunTriggerGroupAutomatic,modGunScopeSmall,modGunLaserSight,modGunReflexSight</set>
+	<set xpath="/items/item[@name='tier06AgilityRanged03']//property[@name='Random_item']/@value">modGunBowArrowRest,modGunBowPolymerString,modMeleeErgonomicGrip,modMeleeStructuralBrace,modGunCrippleEm,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier06AgilityRanged04']//property[@name='Random_item']/@value">modGunBowPolymerString,modMeleeStructuralBrace,modGunForegrip,modGunBipod,modGunCrippleEm,modGunMeleeTheHunter,modGunFlashlight,modGunScopeSmall,modGunScopeMedium,modGunLaserSight,modGunReflexSight</set>
+	<set xpath="/items/item[@name='tier06IntellectMelee01']//property[@name='Random_item']/@value">modMeleeStructuralBrace,modMeleeFortifyingGrip,modMeleeErgonomicGrip,modMeleeWeightedHead,modGunMeleeTheHunter,modMeleeStunBatonRepulsor</set>
+	<set xpath="/items/item[@name='tier06IntellectMelee02']//property[@name='Random_item']/@value">modMeleeClubBurningShaft,modMeleeStructuralBrace,modMeleeFortifyingGrip,modMeleeErgonomicGrip,modMeleeWeightedHead,modGunMeleeTheHunter</set>
+	<set xpath="/items/item[@name='tier06IntellectMelee03']//property[@name='Random_item']/@value">modGunMuzzleBrake,modGunBarrelExtender,modGunForegrip,modGunCrippleEm,modGunMeleeTheHunter,modGunMagazineExtender,modGunDrumMagazineExtender,modGunTriggerGroupBurst3,modGunTriggerGroupAutomatic,modGunChoke,modGunDuckbill</set>
+	<set xpath="/items/item[@name='tier06IntellectWeapons']//property[@name='Random_item']/@value">modGunBowArrowRest,modGunBowPolymerString,modMeleeErgonomicGrip,modMeleeStructuralBrace,modGunCrippleEm,modGunMeleeTheHunter</set>
+</configs>

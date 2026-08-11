@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+	<!-- Generated profession links for block recipes so the Skills/W shortcut opens the right profession. -->
+	<!-- FP_PROFESSION_BLOCK_UNLOCKEDBY_PATCHES -->
+	<set xpath="/blocks/block[@name='plantedCotton1']/property[@name='UnlockedBy']/@value">fpFarmer</set>
+	<set xpath="/blocks/block[@name='plantedGoldenrod1']/property[@name='UnlockedBy']/@value">fpFarmer</set>
+	<set xpath="/blocks/block[@name='plantedChrysanthemum1']/property[@name='UnlockedBy']/@value">fpFarmer</set>
+	<set xpath="/blocks/block[@name='plantedCoffee1']/property[@name='UnlockedBy']/@value">fpFarmer</set>
+	<set xpath="/blocks/block[@name='plantedYucca1']/property[@name='UnlockedBy']/@value">fpFarmer</set>
+	<set xpath="/blocks/block[@name='plantedAloe1']/property[@name='UnlockedBy']/@value">fpFarmer</set>
+	<set xpath="/blocks/block[@name='plantedBlueberry1']/property[@name='UnlockedBy']/@value">fpFarmer</set>
+	<set xpath="/blocks/block[@name='plantedHop1']/property[@name='UnlockedBy']/@value">fpFarmer</set>
+	<set xpath="/blocks/block[@name='plantedPumpkin1']/property[@name='UnlockedBy']/@value">fpFarmer</set>
+	<set xpath="/blocks/block[@name='plantedMushroom1']/property[@name='UnlockedBy']/@value">fpFarmer</set>
+	<set xpath="/blocks/block[@name='plantedCorn1']/property[@name='UnlockedBy']/@value">fpFarmer</set>
+	<set xpath="/blocks/block[@name='plantedPotato1']/property[@name='UnlockedBy']/@value">fpFarmer</set>
+	<set xpath="/blocks/block[@name='plantedGraceCorn1']/property[@name='UnlockedBy']/@value">fpFarmer</set>
+	<set xpath="/blocks/block[@name='cntApiary']/property[@name='UnlockedBy']/@value">fpFarmer</set>
+	<append xpath="/blocks/block[@name='mineCandyTin']">
+		<property name="UnlockedBy" value="fpDemolition" />
+	</append>
+	<set xpath="/blocks/block[@name='mineCookingPot']/property[@name='UnlockedBy']/@value">fpDemolition</set>
+	<set xpath="/blocks/block[@name='mineHubcap']/property[@name='UnlockedBy']/@value">fpDemolition</set>
+	<set xpath="/blocks/block[@name='mineAirFilter']/property[@name='UnlockedBy']/@value">fpDemolition</set>
+	<set xpath="/blocks/block[@name='forge']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<set xpath="/blocks/block[@name='workbench']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<set xpath="/blocks/block[@name='cementMixer']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<set xpath="/blocks/block[@name='generatorbank']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<set xpath="/blocks/block[@name='electricwirerelay']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<set xpath="/blocks/block[@name='switch']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<set xpath="/blocks/block[@name='tripwirepost']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<set xpath="/blocks/block[@name='ceilingLight01_player']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<append xpath="/blocks/block[@name='ceilingLight07_player']">
+		<property name="UnlockedBy" value="fpEngineer" />
+	</append>
+	<append xpath="/blocks/block[@name='industrialLight01_player']">
+		<property name="UnlockedBy" value="fpEngineer" />
+	</append>
+	<append xpath="/blocks/block[@name='industrialLight02_player']">
+		<property name="UnlockedBy" value="fpEngineer" />
+	</append>
+	<set xpath="/blocks/block[@name='chemistryStation']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<set xpath="/blocks/block[@name='batterybank']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<set xpath="/blocks/block[@name='motionsensor']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<set xpath="/blocks/block[@name='electrictimerrelay']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<set xpath="/blocks/block[@name='pressureplate']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<set xpath="/blocks/block[@name='pressureplateLong']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<set xpath="/blocks/block[@name='spotlightPlayer']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<set xpath="/blocks/block[@name='speaker']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<set xpath="/blocks/block[@name='electricfencepost']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<set xpath="/blocks/block[@name='dartTrap']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<set xpath="/blocks/block[@name='bladeTrap']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<append xpath="/blocks/block[@name='shotgunTurret']">
+		<property name="UnlockedBy" value="fpEngineer" />
+	</append>
+	<set xpath="/blocks/block[@name='autoTurret']/property[@name='UnlockedBy']/@value">fpEngineer</set>
+	<append xpath="/blocks/block[@name='frameShapes']">
+		<property name="UnlockedBy" value="fpBuilder" />
+	</append>
+	<append xpath="/blocks/block[@name='woodShapes']">
+		<property name="UnlockedBy" value="fpBuilder" />
+	</append>
+	<append xpath="/blocks/block[@name='cobblestoneShapes']">
+		<property name="UnlockedBy" value="fpBuilder" />
+	</append>
+	<append xpath="/blocks/block[@name='ironDoorBlockVariantHelper']">
+		<property name="UnlockedBy" value="fpBuilder" />
+	</append>
+	<append xpath="/blocks/block[@name='ironHatchBlockVariantHelper']">
+		<property name="UnlockedBy" value="fpBuilder" />
+	</append>
+	<append xpath="/blocks/block[@name='ladderMetal']">
+		<property name="UnlockedBy" value="fpBuilder" />
+	</append>
+	<append xpath="/blocks/block[@name='concreteShapes']">
+		<property name="UnlockedBy" value="fpBuilder" />
+	</append>
+	<append xpath="/blocks/block[@name='ironGarageDoorBlockVariantHelper']">
+		<property name="UnlockedBy" value="fpBuilder" />
+	</append>
+	<append xpath="/blocks/block[@name='metalReinforcedWoodDrawBridge']">
+		<property name="UnlockedBy" value="fpBuilder" />
+	</append>
+	<append xpath="/blocks/block[@name='steelShapes']">
+		<property name="UnlockedBy" value="fpBuilder" />
+	</append>
+	<append xpath="/blocks/block[@name='vaultDoor01']">
+		<property name="UnlockedBy" value="fpBuilder" />
+	</append>
+	<append xpath="/blocks/block[@name='vaultHatch01']">
+		<property name="UnlockedBy" value="fpBuilder" />
+	</append>
+	<append xpath="/blocks/block[@name='ironGarageDoor_PoweredBlockVariantHelper']">
+		<property name="UnlockedBy" value="fpBuilder" />
+	</append>
+	<append xpath="/blocks/block[@name='woodenGarageDoor3x3_PoweredBlockVariantHelper']">
+		<property name="UnlockedBy" value="fpBuilder" />
+	</append>
+	<append xpath="/blocks/block[@name='woodenGarageDoor4x3_PoweredBlockVariantHelper']">
+		<property name="UnlockedBy" value="fpBuilder" />
+	</append>
+	<append xpath="/blocks/block[@name='woodenGarageDoor5x3_PoweredBlockVariantHelper']">
+		<property name="UnlockedBy" value="fpBuilder" />
+	</append>
+	<append xpath="/blocks/block[@name='steelGarageDoor3x3_PoweredBlockVariantHelper']">
+		<property name="UnlockedBy" value="fpBuilder" />
+	</append>
+	<append xpath="/blocks/block[@name='steelGarageDoor4x3_PoweredBlockVariantHelper']">
+		<property name="UnlockedBy" value="fpBuilder" />
+	</append>
+	<append xpath="/blocks/block[@name='steelGarageDoor5x3_PoweredBlockVariantHelper']">
+		<property name="UnlockedBy" value="fpBuilder" />
+	</append>
+	<set xpath="/blocks/block[@name='vaultDoor01_Powered']/property[@name='UnlockedBy']/@value">fpBuilder</set>
+	<set xpath="/blocks/block[@name='vaultDoor01Double_Powered']/property[@name='UnlockedBy']/@value">fpBuilder</set>
+	<set xpath="/blocks/block[@name='vaultHatch01_Powered']/property[@name='UnlockedBy']/@value">fpBuilder</set>
+	<set xpath="/blocks/block[@name='metalReinforcedWoodDrawBridgePowered']/property[@name='UnlockedBy']/@value">fpBuilder</set>
+	<append xpath="/blocks/block[@name='bedroll']">
+		<property name="UnlockedBy" value="fpSurvivor" />
+	</append>
+	<append xpath="/blocks/block[@name='cntWoodWritableCrate']">
+		<property name="UnlockedBy" value="fpSurvivor" />
+	</append>
+	<append xpath="/blocks/block[@name='campfire']">
+		<property name="UnlockedBy" value="fpSurvivor" />
+	</append>
+	<set xpath="/blocks/block[@name='cntDewCollector']/property[@name='UnlockedBy']/@value">fpSurvivor</set>
+</configs>
